@@ -1,0 +1,24 @@
+<svg width="980" height="260" viewBox="0 0 980 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="a" x1="54" y1="216" x2="199" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1265FF"/><stop offset=".43" stop-color="#00E5FF"/><stop offset="1" stop-color="#A7FF4D"/>
+    </linearGradient>
+    <linearGradient id="b" x1="75" y1="198" x2="178" y2="114" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A46D9"/><stop offset="1" stop-color="#121A3B" stop-opacity=".35"/>
+    </linearGradient>
+    <filter id="glow" x="-40" y="-40" width="300" height="300" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10" result="blur"/><feColorMatrix in="blur" type="matrix" values="0 0 0 0 0 0 0 0 0 0.86 0 0 0 0 1 0 0 0 .35 0"/><feBlend in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="980" height="260" rx="0" fill="none"/>
+  <g filter="url(#glow)">
+    <path d="M53 206L118 53c8-19 35-18 43 1l66 152c6 15-5 31-21 31h-1c-9 0-17-5-21-14l-14-33h-74l-14 33c-4 9-12 14-21 14h-1c-16 0-27-16-21-31z" fill="url(#a)"/>
+    <path d="M98 190h73l-36-86-37 86z" fill="#08132B" fill-opacity=".72"/>
+    <path d="M70 216c34-55 74-88 124-101l21 50c-53 3-93 19-121 48-8 8-18 12-24 3z" fill="url(#b)"/>
+    <path d="M236 58l9 25 25 9-25 9-9 25-9-25-25-9 25-9 9-25z" fill="#A7FF4D"/>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" fill="#FFFFFF">
+    <text x="300" y="128" font-size="58" font-weight="850" letter-spacing="-2">JACKELINE</text>
+    <text x="304" y="170" font-size="20" font-weight="650" letter-spacing="8" opacity=".86">ASSISTENTE DE PROJETOS</text>
+  </g>
+</svg>
