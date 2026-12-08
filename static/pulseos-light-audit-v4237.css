@@ -1,0 +1,64 @@
+/* PulseOS V4237 — revisao de contraste do tema claro.
+   Corrige textos legados (principalmente strong) em cards com superficie clara.
+   Nao altera o tema escuro, dados, eventos, permissoes nem regras de negocio.
+   Seletor compativel com a alternancia global e com light-mode legado. */
+html[data-pulse-theme="light"] body.ae-body,
+body.ae-body.light-mode{
+  --audit-ink:#172b46;
+  --audit-soft:#405873;
+  --audit-border:#cbdced;
+  --audit-surface:#ffffff;
+  --audit-subtle:#f5f9fe;
+}
+/* Cadastro e listagem de pontos focais; a grade usa strong com cor noturna
+   definida por CSS gerado em tempo de execucao. */
+html[data-pulse-theme="light"] body.ae-body #focaisV2Section .acomp-focus-row,
+body.ae-body.light-mode #focaisV2Section .acomp-focus-row{
+  background:var(--audit-subtle)!important;
+  border-color:var(--audit-border)!important;
+  color:var(--audit-ink)!important;
+}
+html[data-pulse-theme="light"] body.ae-body #focaisV2Section .acomp-focus-row :is(strong,span:not(.acomp-section-label),a),
+body.ae-body.light-mode #focaisV2Section .acomp-focus-row :is(strong,span:not(.acomp-section-label),a){
+  color:var(--audit-ink)!important;
+}
+html[data-pulse-theme="light"] body.ae-body #focaisV2Section .acomp-focus-row .acomp-section-label,
+body.ae-body.light-mode #focaisV2Section .acomp-focus-row .acomp-section-label{
+  color:var(--audit-soft)!important;
+}
+html[data-pulse-theme="light"] body.ae-body #focaisV2Section .acomp-focus-form,
+body.ae-body.light-mode #focaisV2Section .acomp-focus-form{
+  background:var(--audit-subtle)!important;border-color:var(--audit-border)!important;
+}
+html[data-pulse-theme="light"] body.ae-body #focaisV2Section .acomp-focus-form :is(input,textarea,select),
+body.ae-body.light-mode #focaisV2Section .acomp-focus-form :is(input,textarea,select){
+  background:var(--audit-surface)!important;color:var(--audit-ink)!important;
+  border-color:var(--audit-border)!important;color-scheme:light!important;
+}
+/* Campos e textos de leitura presentes em outros componentes de projetos. */
+html[data-pulse-theme="light"] body.ae-body .acomp-detail :is(.acomp-focus-row,.acomp-history-entry,.acomp-detail-mini,.acomp-responsible-box,.acomp-update-box,.acomp-updated-box) :is(strong,b),
+body.ae-body.light-mode .acomp-detail :is(.acomp-focus-row,.acomp-history-entry,.acomp-detail-mini,.acomp-responsible-box,.acomp-update-box,.acomp-updated-box) :is(strong,b){
+  color:var(--audit-ink)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .acomp-detail :is(.acomp-focus-row,.acomp-history-entry,.acomp-detail-mini) :is(.acomp-section-label,.acomp-detail-help,small),
+body.ae-body.light-mode .acomp-detail :is(.acomp-focus-row,.acomp-history-entry,.acomp-detail-mini) :is(.acomp-section-label,.acomp-detail-help,small){
+  color:var(--audit-soft)!important;
+}
+/* Outras superficies claras de cards/listagens da aplicacao. */
+html[data-pulse-theme="light"] body.ae-body :is(.acomp-card,.acomp-history-card-v2,.acomp-focus-panel,.acomp-pending-panel) :is(.acomp-update-text,.acomp-history-text,.acomp-history-points li,.focus-contact,.acomp-updated-box),
+body.ae-body.light-mode :is(.acomp-card,.acomp-history-card-v2,.acomp-focus-panel,.acomp-pending-panel) :is(.acomp-update-text,.acomp-history-text,.acomp-history-points li,.focus-contact,.acomp-updated-box){
+  color:var(--audit-ink)!important;
+}
+/* Mantem acoes e alertas sem perda de semantica visual. */
+html[data-pulse-theme="light"] body.ae-body #focaisV2Section :is(.mini-action.primary,.mini-action.danger),
+body.ae-body.light-mode #focaisV2Section :is(.mini-action.primary,.mini-action.danger){
+  font-weight:750;
+}
+html[data-pulse-theme="light"] body.ae-body #focaisV2Section .mini-action.primary,
+body.ae-body.light-mode #focaisV2Section .mini-action.primary{color:#ffffff!important}
+html[data-pulse-theme="light"] body.ae-body #focaisV2Section .mini-action.danger,
+body.ae-body.light-mode #focaisV2Section .mini-action.danger{color:#a5223b!important;background:#fff1f3!important;border-color:#edb8c1!important}
+/* Teclado e selecao acessiveis nos dois modos, sem modificar layout. */
+#focaisV2Section :is(button,input,select,textarea):focus-visible{
+  outline:2px solid #0078bb;outline-offset:2px;
+}

@@ -1,0 +1,388 @@
+/* PulseOS V4215 — Design tokens GTF | apenas apresentacao, sem alterar fluxos ou dados.
+   Paleta corporativa: Azul #00358E, Verde #79D853, Ciano #00B6ED, Branco #FFFFFF.
+   Gellix: usar se licenciada/instalada. Alternativa oficial: Helvetica.
+*/
+:root{
+  --gtf-blue:#00358E;
+  --gtf-green:#79D853;
+  --gtf-cyan:#00B6ED;
+  --gtf-white:#FFFFFF;
+  --pulseos-font:"Gellix","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+html[data-pulse-theme="dark"]{color-scheme:dark}
+html[data-pulse-theme="light"]{color-scheme:light}
+body.ae-body,
+body.pulseos-admin,
+body.pulseos-login{
+  font-family:var(--pulseos-font)!important;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+body.ae-body h1,body.ae-body h2,body.ae-body h3,
+body.pulseos-admin h1,body.pulseos-admin h2,
+body.pulseos-login h1,body.pulseos-login h2{
+  font-family:var(--pulseos-font)!important;
+  font-weight:600;
+}
+
+/* Os tokens correspondem as variaveis reais usadas pelos modulos preexistentes. */
+html[data-pulse-theme="dark"] body.ae-body{
+  --bg:#061326; --bg2:#081a31;
+  --panel:#0b1c35; --panel2:#10243f;
+  --card:#0e233d; --card2:#112d4b;
+  --line:rgba(111,161,210,.20); --line2:rgba(0,182,237,.35);
+  --text:#f5f9ff; --muted:#a7bcd3; --soft:#dce9f7;
+  --title:#ffffff; --cyan:#00b6ed; --cyan2:#2e9ee9;
+  --green:#79d853; --amber:#eeb85f; --red:#f27986;
+  --pulseos-surface:#0b1c35;--pulseos-raised:#10243f;
+  --pulseos-field:#0b223e;--pulseos-border:rgba(111,161,210,.22);
+  --pulseos-body-text:#e6f0fb;--pulseos-caption:#adc3d9;
+  --pulseos-shadow:0 14px 36px rgba(0,0,0,.19);
+  background:radial-gradient(ellipse 72vw 42vh at 95% -12%,rgba(0,53,142,.24),transparent 70%),linear-gradient(150deg,#061326,#071a30 58%,#061326)!important;
+  color:var(--pulseos-body-text)!important;
+}
+html[data-pulse-theme="light"] body.ae-body{
+  --bg:#f4f8fd; --bg2:#eef4fa;
+  --panel:#ffffff; --panel2:#f7fbff;
+  --card:#ffffff; --card2:#f1f7fe;
+  --line:#d9e5f2; --line2:#bedbed;
+  --text:#12294b; --muted:#586c85; --soft:#405773;
+  --title:#00358e; --cyan:#007eb0; --cyan2:#00358e;
+  --green:#25834a; --amber:#a56b12; --red:#c53f4a;
+  --pulseos-surface:#ffffff;--pulseos-raised:#f4f8fd;
+  --pulseos-field:#ffffff;--pulseos-border:#d7e4f1;
+  --pulseos-body-text:#183154;--pulseos-caption:#5c6e83;
+  --pulseos-shadow:0 12px 29px rgba(0,53,142,.065);
+  background:radial-gradient(ellipse 55vw 42vh at 90% 0%,rgba(0,182,237,.07),transparent),linear-gradient(165deg,#f8fbff,#f0f5fb 68%,#f8fbff)!important;
+  color:var(--pulseos-body-text)!important;
+}
+
+/* Navegacao conserva identidade azul nos dois temas, como nas duas referencias. */
+html[data-pulse-theme] body.ae-body .ae-sidebar.pulseos-sidebar{
+  background:linear-gradient(177deg,#00358e 0%,#072e70 52%,#041c45 100%)!important;
+  border-right:1px solid rgba(0,182,237,.24)!important;
+  box-shadow:8px 0 32px rgba(0,30,75,.12)!important;
+}
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .pulseos-brand{
+  background:rgba(255,255,255,.065)!important;
+  border-color:rgba(255,255,255,.15)!important;
+}
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .pulseos-mark{
+  background:linear-gradient(135deg,#00358e 0%,#008ec5 58%,#00b6ed 100%)!important;
+}
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .pulseos-wordmark,
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .ae-nav a,
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .ae-nav b,
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .ae-user strong{color:#fff!important}
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .pulseos-wordmark span{color:#79d853!important}
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .ae-nav a small,
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .ae-user span,
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .pulseos-brand-copy small,
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .ae-nav-label{color:#bad4ee!important}
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .ae-nav .ico{
+  color:#e7f4ff!important;background:rgba(255,255,255,.08)!important;
+}
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .ae-nav a.active{
+  background:linear-gradient(90deg,rgba(0,182,237,.28),rgba(0,182,237,.08))!important;
+  border-color:rgba(0,182,237,.43)!important;
+  box-shadow:inset 4px 0 0 #79d853!important;
+}
+html[data-pulse-theme] body.ae-body .pulseos-sidebar .ae-nav a:hover:not(.active){
+  background:rgba(255,255,255,.09)!important;
+}
+
+/* Paineis, cards e campos: substitui tons legados sem alterar grade, medidas ou comportamento. */
+html[data-pulse-theme] body.ae-body .ae-main,
+html[data-pulse-theme] body.ae-body .acomp-main{color:var(--pulseos-body-text)!important}
+html[data-pulse-theme="light"] body.ae-body .ae-main,
+html[data-pulse-theme="light"] body.ae-body .acomp-main{
+  background:transparent!important;
+}
+html[data-pulse-theme] body.ae-body .ae-title h1,
+html[data-pulse-theme] body.ae-body .acomp-title,
+html[data-pulse-theme] body.ae-body .panel-head h2,
+html[data-pulse-theme] body.ae-body .panel-head h3{
+  color:var(--text)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-title h1{color:#00358e!important}
+html[data-pulse-theme] body.ae-body .ae-title p,
+html[data-pulse-theme] body.ae-body .panel-head small{
+  color:var(--pulseos-caption)!important;
+}
+html[data-pulse-theme] body.ae-body .panel,
+html[data-pulse-theme] body.ae-body .kpi,
+html[data-pulse-theme] body.ae-body .mini-panel,
+html[data-pulse-theme] body.ae-body .metrics-card,
+html[data-pulse-theme] body.ae-body .metrics-balance-panel,
+html[data-pulse-theme] body.ae-body .metrics-insight-panel,
+html[data-pulse-theme] body.ae-body .calendar-board,
+html[data-pulse-theme] body.ae-body .calendar-day-panel,
+html[data-pulse-theme] body.ae-body .acomp-card,
+html[data-pulse-theme] body.ae-body .acomp-focus-panel,
+html[data-pulse-theme] body.ae-body .acomp-pending-panel,
+html[data-pulse-theme] body.ae-body .acomp-detail-mini,
+html[data-pulse-theme] body.ae-body .acomp-history-entry{
+  background:var(--pulseos-surface)!important;
+  border-color:var(--pulseos-border)!important;
+  color:var(--pulseos-body-text)!important;
+  box-shadow:var(--pulseos-shadow)!important;
+}
+html[data-pulse-theme] body.ae-body .item-card,
+html[data-pulse-theme] body.ae-body .agenda-task-card,
+html[data-pulse-theme] body.ae-body .acomp-focus-row,
+html[data-pulse-theme] body.ae-body .acomp-pending-row{
+  background:var(--pulseos-raised)!important;
+  border-color:var(--pulseos-border)!important;
+  color:var(--pulseos-body-text)!important;
+}
+html[data-pulse-theme] body.ae-body .panel-head,
+html[data-pulse-theme] body.ae-body .acomp-focus-headline{border-color:var(--pulseos-border)!important}
+html[data-pulse-theme] body.ae-body .kpi .icon,
+html[data-pulse-theme] body.ae-body .agenda-group .group-icon{
+  color:var(--cyan)!important;
+  background:rgba(0,182,237,.11)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .kpi .icon,
+html[data-pulse-theme="light"] body.ae-body .agenda-group .group-icon{background:#e3f5fc!important}
+
+/* KPI da Agenda possui estilos legados !important para numeros: reforcar contraste no claro. */
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 .kpi.compact strong,
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 .kpi strong,
+html[data-pulse-theme="light"] body.ae-body .kpi strong{
+  color:#00358e!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 .kpi.compact small,
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 .kpi small{
+  color:#276640!important;
+}
+html[data-pulse-theme] body.ae-body .ae-sidebar.pulseos-sidebar .ae-user{
+  background:rgba(3,23,61,.37)!important;
+  border-color:rgba(255,255,255,.16)!important;
+  box-shadow:none!important;
+}
+html[data-pulse-theme] body.ae-body .ae-sidebar.pulseos-sidebar .ae-user strong,
+html[data-pulse-theme] body.ae-body .ae-sidebar.pulseos-sidebar .ae-user b{
+  color:#ffffff!important;
+}
+html[data-pulse-theme] body.ae-body .ae-sidebar.pulseos-sidebar .ae-user span{
+  color:#c2dbf4!important;
+}
+
+/* Barra de datas, botoes e estados de selecao. */
+html[data-pulse-theme] body.ae-body .agenda-daybar,
+html[data-pulse-theme] body.ae-body .week-day,
+html[data-pulse-theme] body.ae-body .day-nav-btn,
+html[data-pulse-theme] body.ae-body .day-today-btn{
+  border-color:var(--pulseos-border)!important;
+  color:var(--pulseos-body-text)!important;
+}
+html[data-pulse-theme] body.ae-body .agenda-daybar{
+  background:var(--pulseos-surface)!important;
+  box-shadow:var(--pulseos-shadow)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .week-day,
+html[data-pulse-theme="light"] body.ae-body .day-nav-btn,
+html[data-pulse-theme="light"] body.ae-body .day-today-btn{
+  background:#f5f9fe!important;
+}
+html[data-pulse-theme] body.ae-body .week-day.active,
+html[data-pulse-theme] body.ae-body .filter-btn.active,
+html[data-pulse-theme] body.ae-body .agenda-quick-filter.active{
+  background:#00358e!important;color:#fff!important;border-color:#00b6ed!important;
+}
+html[data-pulse-theme] body.ae-body .btn.primary,
+html[data-pulse-theme] body.ae-body .mini-action.primary,
+html[data-pulse-theme] body.ae-body .ae-ms-btn.primary,
+html[data-pulse-theme] body.ae-body .action-button.success-button{
+  background:#00358e!important;border-color:#1265ba!important;color:#fff!important;
+  box-shadow:0 8px 20px rgba(0,53,142,.14)!important;
+}
+html[data-pulse-theme] body.ae-body .btn.primary:hover,
+html[data-pulse-theme] body.ae-body .mini-action.primary:hover{background:#0046b8!important}
+html[data-pulse-theme="light"] body.ae-body .btn:not(.primary):not(.danger),
+html[data-pulse-theme="light"] body.ae-body .mini-action:not(.primary):not(.danger),
+html[data-pulse-theme="light"] body.ae-body .filter-btn:not(.active),
+html[data-pulse-theme="light"] body.ae-body .agenda-quick-filter:not(.active){
+  background:#fff!important;color:#00358e!important;border-color:#ccdae9!important;
+}
+html[data-pulse-theme="dark"] body.ae-body .btn:not(.primary):not(.danger),
+html[data-pulse-theme="dark"] body.ae-body .mini-action:not(.primary):not(.danger),
+html[data-pulse-theme="dark"] body.ae-body .filter-btn:not(.active),
+html[data-pulse-theme="dark"] body.ae-body .agenda-quick-filter:not(.active){
+  background:#10243f!important;color:#e7f3ff!important;border-color:rgba(111,161,210,.3)!important;
+}
+html[data-pulse-theme] body.ae-body .btn:focus-visible,
+html[data-pulse-theme] body.ae-body a:focus-visible,
+html[data-pulse-theme] body.ae-body input:focus-visible,
+html[data-pulse-theme] body.ae-body button:focus-visible{
+  outline:2px solid #00b6ed!important;outline-offset:2px!important;
+}
+html[data-pulse-theme] body.ae-body input:not([type="checkbox"]):not([type="radio"]),
+html[data-pulse-theme] body.ae-body textarea,
+html[data-pulse-theme] body.ae-body select,
+html[data-pulse-theme] body.ae-body .ae-search,
+html[data-pulse-theme] body.ae-body .ae-input,
+html[data-pulse-theme] body.ae-body .notebook-editor,
+html[data-pulse-theme] body.ae-body .agenda-filter-grid input{
+  background:var(--pulseos-field)!important;
+  color:var(--pulseos-body-text)!important;
+  border-color:var(--pulseos-border)!important;
+}
+html[data-pulse-theme] body.ae-body ::placeholder{color:var(--pulseos-caption)!important;opacity:.88}
+html[data-pulse-theme="light"] body.ae-body select option{background:#fff!important;color:#12294b!important}
+html[data-pulse-theme="dark"] body.ae-body select option{background:#0b1c35!important;color:#f5f9ff!important}
+html[data-pulse-theme] body.ae-body .badge.green{background:rgba(121,216,83,.15)!important;color:var(--green)!important;border-color:rgba(121,216,83,.35)!important}
+html[data-pulse-theme] body.ae-body .badge.blue{background:rgba(0,182,237,.13)!important;color:var(--cyan)!important;border-color:rgba(0,182,237,.3)!important}
+html[data-pulse-theme="light"] body.ae-body .badge.green{background:#ebf9e5!important;color:#216830!important;border-color:#cbe6bb!important}
+html[data-pulse-theme="light"] body.ae-body .badge.blue{background:#e4f6fc!important;color:#006a92!important;border-color:#b9e4f4!important}
+html[data-pulse-theme] body.ae-body .day-today-btn,
+html[data-pulse-theme] body.ae-body a.link-action{color:var(--cyan)!important}
+
+/* Sobreposicoes (modal, configuracao, historico, lembrete): mesmo tema. */
+html[data-pulse-theme] body.ae-body .ae-modal-card,
+html[data-pulse-theme] body.ae-body .settings-panel,
+html[data-pulse-theme] body.ae-body .acomp-settings-panel,
+html[data-pulse-theme] body.ae-body .reminder-panel,
+html[data-pulse-theme] body.ae-body .archive-panel,
+html[data-pulse-theme] body.ae-body .calendar-day-panel{
+  color:var(--pulseos-body-text)!important;
+  background:var(--pulseos-surface)!important;
+  border-color:var(--pulseos-border)!important;
+}
+html[data-pulse-theme="dark"] body.ae-body .ae-loading.pulseos-boot{
+  background:linear-gradient(140deg,#061326,#071f3c)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-loading.pulseos-boot{
+  background:linear-gradient(140deg,#f3f9ff,#fff)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .pulseos-boot .pulseos-boot-wordmark,
+html[data-pulse-theme="light"] body.ae-body .pulseos-boot h1{color:#00358e!important}
+
+/* Acesso independente ao tema: duas opcoes semanticamente identificadas. */
+.pulseos-theme-control{
+  display:flex;flex-direction:column;gap:8px;
+  padding:12px;margin:8px 4px 10px;
+  border:1px solid rgba(255,255,255,.16);border-radius:13px;
+  background:rgba(0,20,60,.17);
+}
+.pulseos-theme-label{font-family:var(--pulseos-font);color:#d7eaff!important;font-size:11px;font-weight:600;letter-spacing:.035em}
+.pulseos-theme-buttons{display:flex;gap:7px;width:100%}
+.pulseos-theme-option{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-width:0;min-height:36px;padding:7px 9px;
+  border-radius:9px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.07);color:#eaf4ff;
+  font:600 12px var(--pulseos-font);cursor:pointer;transition:background .15s,border-color .15s;
+}
+.pulseos-theme-option:hover{background:rgba(0,182,237,.18)}
+.pulseos-theme-option[aria-pressed="true"]{
+  color:#fff;background:#00358e;border-color:#00b6ed;
+  box-shadow:inset 0 -2px 0 #79d853;
+}
+.pulseos-theme-option:focus-visible{outline:2px solid #79d853;outline-offset:2px}
+/* Em admin/login o controle usa um painel claro/escuro da propria pagina. */
+body.pulseos-admin .pulseos-theme-control{
+  margin:22px 0 0;background:rgba(0,53,142,.18);border-color:rgba(255,255,255,.16);
+}
+body.pulseos-login .pulseos-theme-control{
+  position:fixed;top:20px;right:24px;z-index:50;width:218px;
+  margin:0;background:rgba(4,33,73,.94);border-color:rgba(0,182,237,.25);
+  box-shadow:0 10px 36px rgba(0,0,0,.12)
+}
+@media(max-width:700px){body.pulseos-login .pulseos-theme-control{top:10px;right:12px;width:184px;padding:9px}}
+
+/* Administracao: pagina legada em CSS inline; isolamento para evitar regressao no cadastro. */
+html[data-pulse-theme="dark"] body.pulseos-admin{
+  --bg:#061326;--panel:#0b1c35;--panel2:#10243f;--line:rgba(111,161,210,.24);
+  --text:#f5f9ff;--muted:#a7bcd3;--blue:#00358e;--blue2:#00b6ed;--green:#79d853;
+  background:linear-gradient(140deg,#061326,#081b33)!important;color:#e6f0fb!important;
+}
+html[data-pulse-theme="light"] body.pulseos-admin{
+  --bg:#f4f8fd;--panel:#fff;--panel2:#f5f9fe;--line:#d9e5f2;
+  --text:#12294b;--muted:#586c85;--blue:#00358e;--blue2:#00b6ed;--green:#25834a;
+  background:#f4f8fd!important;color:#12294b!important;
+}
+html[data-pulse-theme] body.pulseos-admin .side{
+  background:linear-gradient(170deg,#00358e,#041f4b)!important;
+  border-color:rgba(0,182,237,.24)!important;
+}
+html[data-pulse-theme] body.pulseos-admin .side .nav a,
+html[data-pulse-theme] body.pulseos-admin .side .brand,
+html[data-pulse-theme] body.pulseos-admin .side .pulseos-wordmark,
+html[data-pulse-theme] body.pulseos-admin .side strong{color:#fff!important}
+html[data-pulse-theme] body.pulseos-admin .side .nav a.active{
+  color:#fff!important;background:rgba(0,182,237,.22)!important;
+  box-shadow:inset 4px 0 0 #79d853!important;
+}
+html[data-pulse-theme] body.pulseos-admin .card,
+html[data-pulse-theme] body.pulseos-admin .table-wrap{
+  background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important;
+}
+html[data-pulse-theme="light"] body.pulseos-admin input,
+html[data-pulse-theme="light"] body.pulseos-admin select{
+  background:#fff!important;color:#12294b!important;border-color:#d0e0f0!important;
+}
+html[data-pulse-theme="dark"] body.pulseos-admin input,
+html[data-pulse-theme="dark"] body.pulseos-admin select{
+  background:#10243f!important;color:#f5f9ff!important;border-color:rgba(111,161,210,.24)!important;
+}
+html[data-pulse-theme] body.pulseos-admin .btn.primary{background:#00358e!important;color:#fff!important;border-color:#00b6ed!important}
+
+/* A pagina de Administracao tem cabeçalhos e checks com cores fixas da fase antiga. */
+html[data-pulse-theme="light"] body.pulseos-admin .card-head{
+  background:#f2f7fd!important;
+  border-color:#d7e4f1!important;
+}
+html[data-pulse-theme="light"] body.pulseos-admin .card-head h2,
+html[data-pulse-theme="light"] body.pulseos-admin .top h1{color:#00358e!important}
+html[data-pulse-theme="light"] body.pulseos-admin label span,
+html[data-pulse-theme="light"] body.pulseos-admin .table th,
+html[data-pulse-theme="light"] body.pulseos-admin .pill{color:#506680!important}
+html[data-pulse-theme="light"] body.pulseos-admin .check{
+  color:#183154!important;background:#f3f8fe!important;
+  border-color:#d6e4f1!important;
+}
+html[data-pulse-theme="light"] body.pulseos-admin .check input{accent-color:#00358e!important}
+html[data-pulse-theme="light"] body.pulseos-admin .badge{
+  background:#fff!important;color:#506680!important;border-color:#d6e4f1!important;
+}
+html[data-pulse-theme="light"] body.pulseos-admin .btn:not(.primary):not(.danger){
+  background:#fff!important;color:#00358e!important;border-color:#d0e0f0!important;
+}
+html[data-pulse-theme="light"] body.pulseos-admin .msg:not(.err){
+  background:#edf7ff!important;color:#17395c!important;border-color:#d6e4f1!important;
+}
+
+/* Login: modo claro/escuro sem tocar em autenticacao ou campos do formulario. */
+html[data-pulse-theme="dark"] body.pulseos-login{
+  background:radial-gradient(circle at 15% 0%,rgba(0,182,237,.16),transparent 35%),linear-gradient(150deg,#061326,#071a30)!important;
+}
+html[data-pulse-theme="light"] body.pulseos-login{
+  --pulse-text:#13365d;--pulse-muted:#607795;
+  color:#153658!important;
+  background:radial-gradient(circle at 10% 0%,rgba(0,182,237,.12),transparent 34%),linear-gradient(135deg,#f3f9ff,#fff)!important;
+}
+html[data-pulse-theme="light"] body.pulseos-login .login-brand h2,
+html[data-pulse-theme="light"] body.pulseos-login .pulse-login-wordmark,
+html[data-pulse-theme="light"] body.pulseos-login .login-card h1{color:#00358e!important}
+html[data-pulse-theme="light"] body.pulseos-login .login-brand>p,
+html[data-pulse-theme="light"] body.pulseos-login .login-card>p,
+html[data-pulse-theme="light"] body.pulseos-login .pulse-login-kicker{color:#566d86!important}
+html[data-pulse-theme="light"] body.pulseos-login .login-card,
+html[data-pulse-theme="light"] body.pulseos-login .pulse-login-product{
+  background:#fff!important;border-color:#d8e5f2!important;
+  box-shadow:0 20px 56px rgba(0,53,142,.12)!important;
+}
+html[data-pulse-theme="light"] body.pulseos-login .pulse-login-product-head strong,
+html[data-pulse-theme="light"] body.pulseos-login .pulse-login-metric b{color:#0e3261!important}
+html[data-pulse-theme="light"] body.pulseos-login .pulse-login-metric{
+  background:#f3f9ff!important;border-color:#dceaf5!important;
+}
+html[data-pulse-theme="light"] body.pulseos-login .login-card input:not([type="checkbox"]){
+  background:#fff!important;color:#153658!important;border-color:#cadbeb!important;
+}
+html[data-pulse-theme="light"] body.pulseos-login .login-card label,
+html[data-pulse-theme="light"] body.pulseos-login .security-note{color:#375573!important}
+html[data-pulse-theme] body.pulseos-login .login-card .btn.primary{background:#00358e!important;color:#fff!important;border-color:#00358e!important}
+
+@media(prefers-reduced-motion:reduce){.pulseos-theme-option{transition:none!important}}

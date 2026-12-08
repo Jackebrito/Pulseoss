@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administração | Agenda Executiva</title>
+  <link rel="icon" href="/static/favicon.svg?v=0ae919d04c490ee2">
+  <style>
+    :root{--bg:#07111f;--panel:#0d1828;--panel2:#111f33;--line:#22344d;--text:#eef5ff;--muted:#91a4bd;--blue:#2f7df6;--blue2:#22b8ff;--green:#79f2ad;--red:#ff6b75;--yellow:#ffd166}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top left,#102a52 0,#07111f 38%,#040914 100%);color:var(--text);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+    a{color:inherit}.shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh}.side{border-right:1px solid var(--line);background:rgba(4,12,24,.85);padding:24px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:20px;padding:18px;background:#0d1c34}.logo{font-size:34px;font-weight:900;letter-spacing:-3px}.brand small,.muted{color:var(--muted)}.nav{margin-top:28px;display:grid;gap:10px}.nav a{text-decoration:none;padding:14px 16px;border-radius:14px;background:#0c1728;border:1px solid transparent}.nav a.active,.nav a:hover{border-color:#2e82ff;background:#12305a}.main{padding:28px;max-width:1500px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px}.top h1{margin:0;font-size:32px}.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#0d1828;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr;gap:18px}.card{background:rgba(13,24,40,.92);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.2);overflow:hidden}.card h2{margin:0;font-size:19px}.card-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);background:rgba(17,31,51,.72)}.card-body{padding:18px 20px}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form .full{grid-column:1/-1}label span{display:block;margin-bottom:6px;color:#bcd0e8;font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.04em}input,select{width:100%;border:1px solid #29405f;background:#091426;color:var(--text);border-radius:12px;padding:12px 13px;outline:none}input:focus,select:focus{border-color:#2e82ff;box-shadow:0 0 0 3px rgba(46,130,255,.18)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:#091426}.check input{width:auto}.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid #2d4160;background:#15233a;color:var(--text);padding:11px 14px;border-radius:12px;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(1.15)}.btn.primary{background:linear-gradient(135deg,var(--blue),var(--blue2));border-color:#46a0ff}.btn.danger{background:#3b1420;border-color:#753040}.btn.warn{background:#3b2c12;border-color:#7b5d21}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.table th{font-size:12px;text-transform:uppercase;color:#aabbd0}.pill{border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:12px;color:#c9dbf0}.pill.ok{color:var(--green);border-color:#2e7250}.pill.off{color:var(--red);border-color:#7a3440}.msg{margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0a1424;color:#cfe0f4}.msg.ok{border-color:#285d42;color:var(--green)}.msg.err{border-color:#7a3440;color:#ffb4ba}.password-wrap{display:flex;gap:8px;align-items:center}.password-wrap input{flex:1}.btn.eye{min-width:92px;padding:11px 12px;white-space:nowrap}.hidden{display:none!important}@media(max-width:1100px){.shell{grid-template-columns:1fr}.side{position:relative;height:auto}.grid{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+  </style>
+  <link rel="stylesheet" href="/static/pulseos-sidebar.css?v=a427abf93e4aba95">
+<link rel="stylesheet" href="/static/pulseos-theme-gtf-v4215.css?v=70f8c92dd5e7db8e">
+<link rel="stylesheet" href="/static/pulseos-light-contrast-v4217.css?v=63b22f97930feab8">
+<link rel="stylesheet" href="/static/pulseos-light-full-v4218.css?v=4ca48010e2c42845">
+<link rel="stylesheet" href="/static/pulseos-light-audit-v4237.css?v=6bd2d31591820328">
+<script src="/static/pulseos-theme-gtf-v4215.js?v=21dd3eed343071bd"></script>
+<link rel="stylesheet" href="/static/pulseos-signature-v4244.css?v=c0a4ea7bd6be9aca">
+<link rel="stylesheet" href="/static/pulseos-ux-04a.css?v=3ac78a4ea0b0aa2e"><link rel="stylesheet" href="/static/pulseos-tipografia-04a2.css?v=3fec6354618f015a">
+</head>
+<body class="pulseos-admin">
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><div class="logo">PulseOS</div><div><strong>Pulse<span>OS</span></strong><br><small>Projetos • Agenda • Indicadores</small></div></div>
+    <nav class="nav">
+      <a href="/">Agenda Executiva</a>
+      <a href="/contatos">Contatos</a>
+      <a class="active" href="/admin">Administração</a>
+      <a href="/logout">Sair</a>
+    </nav>
+    <p class="muted" style="margin-top:24px">PulseOS • 5.0 RC1</p>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div><h1>Administração</h1><small>Versão 5.0 RC1</small><p class="muted">Gerenciamento de usuários e consulta de auditoria.</p></div>
+      <div class="badge" id="meBadge">Carregando sessão...</div>
+    </header>
+
+    <div id="message" class="msg hidden"></div>
+
+    <section id="auditPanel" class="card" style="display:block!important;margin-bottom:16px">
+      <div class="card-head"><h2>Auditoria de operações</h2><button class="btn" id="auditRefresh" type="button">Consultar / atualizar</button></div>
+      <div class="card-body"><p class="muted">Últimas 100 operações registradas. A auditoria registra requisições, não o conteúdo alterado.</p><p id="auditStatus" role="status">Clique em Consultar para carregar.</p><div style="overflow:auto"><table style="width:100%;text-align:left"><thead><tr><th>Data e hora</th><th>Usuário</th><th>Método</th><th>Rota</th><th>HTTP</th></tr></thead><tbody id="auditRows"></tbody></table></div></div>
+    </section>
+    <section class="grid">
+      <div class="card">
+        <div class="card-head"><h2>Usuários</h2><button class="btn" id="newUserBtn">+ Novo</button></div>
+        <div class="card-body">
+          <form id="userForm" class="form">
+            <input type="hidden" id="userId">
+            <label><span>Nome</span><input id="userNome" required placeholder="Nome do usuário"></label>
+            <label><span>Login</span><input id="userLogin" required placeholder="ex.: gabriel"></label>
+            <label><span>E-mail</span><input id="userEmail" type="email" placeholder="nome@empresa.com.br"></label>
+            <label><span>Perfil</span><select id="userPerfil"><option value="usuario">Colaborador</option><option value="admin">Administrador</option></select></label>
+            <label><span>Senha</span><div class="password-wrap"><input id="userSenha" type="password" autocomplete="new-password" placeholder="Obrigatória só para novo usuário"><button class="btn eye" type="button" id="toggleSenhaBtn" aria-label="Mostrar senha">Mostrar</button></div></label>
+            <label><span>Status</span><select id="userAtivo"><option value="1">Ativo</option><option value="0">Inativo</option></select></label>
+            <div class="full btns"><button class="btn primary" type="submit">Salvar usuário</button><button class="btn" type="button" id="clearUserBtn">Limpar</button></div>
+          </form>
+          <div class="table-wrap" style="margin-top:18px"><table class="table"><thead><tr><th>Usuário</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead><tbody id="usersRows"></tbody></table></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+let USERS = [];
+let CURRENT_LOGIN = "";
+const isSelf = u => String(u.login||"").trim().toLowerCase()===String(CURRENT_LOGIN||"").trim().toLowerCase();
+const profileLabel = p => p === "admin" ? "Administrador" : p === "usuario" ? "Colaborador" : p;
+
+function esc(v){return String(v??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function msg(text,type='ok'){const el=$('#message'); el.textContent=text; el.className='msg '+(type==='err'?'err':'ok'); setTimeout(()=>el.classList.add('hidden'),5200)}
+async function api(url,opt={}){const res=await fetch(url,{headers:{'Content-Type':'application/json'},...opt}); let data={}; try{data=await res.json()}catch(e){} if(!res.ok||data.ok===false){throw new Error(data.detail||data.error||('Falha HTTP '+res.status))} return data}
+function userName(login){const u=USERS.find(x=>x.login===login); return u ? `${u.nome||u.login} (${u.login})` : login}
+function resetUser(){userForm.reset(); $('#userAtivo').disabled=false; $('#userId').value=''; $('#userAtivo').value='1'; $('#userPerfil').value='usuario'}
+function fillUser(u){$('#userId').value=u.id; $('#userNome').value=u.nome||''; $('#userLogin').value=u.login||''; $('#userEmail').value=u.email||''; $('#userPerfil').value=u.perfil==='delegado'?'usuario':u.perfil||'usuario'; $('#userAtivo').value=String(u.ativo?1:0); $('#userSenha').value=''; $('#userAtivo').disabled=String(u.login).toLowerCase()===String(CURRENT_LOGIN).toLowerCase(); window.scrollTo({top:0,behavior:'smooth'})}
+function renderUsers(){
+  $('#usersRows').innerHTML = USERS.map(u=>`<tr><td><strong>${esc(u.nome||u.login)}</strong><br><small class="muted">${esc(u.login)} ${u.email?'• '+esc(u.email):''}</small></td><td><span class="pill">${esc(profileLabel(u.perfil))}</span></td><td><span class="pill ${u.ativo?'ok':'off'}">${u.ativo?'Ativo':'Inativo'}</span></td><td><button class="btn" data-edit-user="${u.id}">Editar</button> ${isSelf(u)?'<span class="muted">Seu acesso</span>':`<button class="btn ${u.ativo?'warn':'primary'}" data-toggle-user="${u.id}" data-active="${u.ativo?0:1}">${u.ativo?'Inativar':'Ativar'}</button>`}</td></tr>`).join('') || '<tr><td colspan="4">Nenhum usuário cadastrado.</td></tr>';
+  document.querySelectorAll('[data-edit-user]').forEach(b=>b.onclick=()=>fillUser(USERS.find(u=>String(u.id)===b.dataset.editUser)));
+  document.querySelectorAll('[data-toggle-user]').forEach(b=>b.onclick=async()=>{try{await api('/api/admin/usuarios/'+b.dataset.toggleUser+'/status',{method:'PATCH',body:JSON.stringify({ativo:Number(b.dataset.active)})}); msg('Status atualizado.'); await loadAll()}catch(e){msg(e.message,'err')}});
+}
+async function loadAll(){
+  const me=await api('/api/auth/me'); if(!me.is_admin){location.href='/'} CURRENT_LOGIN=me.login;  $('#meBadge').textContent=`${me.nome||me.login} • ${profileLabel(me.perfil)}`;
+  const u=await api('/api/admin/usuarios'); USERS=u.items||[]; renderUsers();
+}
+userForm.onsubmit=async e=>{e.preventDefault(); const payload={id:Number($('#userId').value||0),nome:$('#userNome').value.trim(),login:$('#userLogin').value.trim().toLowerCase(),email:$('#userEmail').value.trim(),perfil:$('#userPerfil').value,senha:$('#userSenha').value,ativo:Number($('#userAtivo').value)}; const isNew=!payload.id; try{await api('/api/admin/usuarios',{method:'POST',body:JSON.stringify(payload)}); resetUser(); msg(isNew?'Usuário incluído no banco. Atualizando página...':'Usuário salvo no banco.'); if(isNew){setTimeout(()=>location.reload(),450); return} await loadAll()}catch(err){msg(err.message,'err')}};
+$('#newUserBtn').onclick=resetUser; $('#clearUserBtn').onclick=resetUser;
+$('#toggleSenhaBtn').onclick=()=>{const input=$('#userSenha'); const visible=input.type==='text'; input.type=visible?'password':'text'; $('#toggleSenhaBtn').textContent=visible?'Mostrar':'Ocultar'; $('#toggleSenhaBtn').setAttribute('aria-label',visible?'Mostrar senha':'Ocultar senha')};
+loadAll().catch(e=>msg(e.message,'err'));
+</script>
+<script src="/static/pulseos-sidebar-brand.js?v=e040ce3a3484563c"></script><script>
+document.getElementById('auditRefresh').addEventListener('click', async () => {
+ const status = document.getElementById('auditStatus'), rows = document.getElementById('auditRows');
+ rows.replaceChildren(); status.textContent = 'Carregando...';
+ try {
+   const response = await fetch('/api/admin/auditoria?limite=100', {credentials:'same-origin', cache:'no-store'});
+   if (!response.ok) throw new Error(response.status === 401 ? 'Sessão expirada. Entre novamente.' : 'Consulta indisponível ('+response.status+').');
+   const data = await response.json();
+   for (const item of data.items) { const tr = document.createElement('tr'); for (const key of ['ocorrido_em','usuario','metodo','rota','status_http']) { const td = document.createElement('td'); td.textContent = String(item[key] ?? ''); tr.append(td); } rows.append(tr); }
+   status.textContent = data.items.length ? data.items.length+' operação(ões).' : 'Nenhuma operação registrada.';
+ } catch (e) { status.textContent = e.message; }
+});
+</script></body>
+</html>

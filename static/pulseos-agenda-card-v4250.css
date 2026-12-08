@@ -1,0 +1,18 @@
+/* PulseOS 4250 - parity between creation form and activity detail card */
+.item-summary-panel .pulse-edit-extended{border-top:1px solid var(--border,rgba(122,114,203,.22));margin-top:14px;padding-top:16px;display:grid;gap:13px}
+.item-summary-panel .pulse-edit-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item-summary-panel .pulse-edit-extra-grid label{display:flex;flex-direction:column;gap:7px;min-width:0}
+.item-summary-panel .pulse-edit-extra-grid label>span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.025em}
+.item-summary-panel #editCreateMode{opacity:.83;cursor:default}
+.item-summary-panel .pulse-edit-tags-block{border:1px solid rgba(124,90,248,.22);border-radius:15px;padding:12px;background:rgba(121,96,242,.045);min-width:0}
+.item-summary-panel .pulse-tags-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.item-summary-panel .pulse-tag-entry{display:flex;gap:8px;margin-top:9px;align-items:center}
+.item-summary-panel .pulse-tag-entry>input{min-width:0;flex:1}
+.item-summary-panel .pulse-tag-entry>.btn{white-space:nowrap}
+.item-summary-panel .pulse-tag-selected,.item-summary-panel .pulse-tag-suggestions{display:flex;gap:6px;flex-wrap:wrap}
+.item-summary-panel .pulse-tag-suggestions{margin-top:8px}
+.item-summary-panel .pulse-edit-reminder-guide{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;font-size:12px;line-height:1.5;padding:10px 12px;border-radius:12px;border:1px solid rgba(56,185,229,.18);background:rgba(42,175,239,.055)}
+.item-summary-panel .pulse-edit-reminder-guide>span:first-child{white-space:nowrap}
+.item-summary-panel #editTagCount{font-weight:700;opacity:.7}
+.item-summary-panel .pulse-tag-chip,.item-summary-panel .pulse-tag-suggestion{font-size:12px}
+@media(max-width:720px){.item-summary-panel .pulse-edit-extra-grid{grid-template-columns:1fr}.item-summary-panel .pulse-tag-entry{flex-wrap:wrap}.item-summary-panel .pulse-edit-reminder-guide{display:grid}}

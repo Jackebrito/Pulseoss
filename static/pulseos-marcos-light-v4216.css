@@ -1,0 +1,277 @@
+/* PulseOS V4216 - Plano de Entregas | somente modo claro.
+   Correcao isolada da paleta dos marcos da versao V4215.
+   O CSS dos marcos e injetado dinamicamente; por isso os overrides
+   sao escopados a #aeMilestonesPanel e usam !important.
+   Modo escuro, Javascript, APIs e banco de dados nao sao alterados.
+*/
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel{
+  color:#183451 !important;
+  background:#ffffff !important;
+  border-color:#d6e4f1 !important;
+  box-shadow:0 9px 26px rgba(0,53,142,.055) !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-head{
+  background:linear-gradient(110deg,#ffffff 0%,#f4faff 100%) !important;
+  border-bottom-color:#dbe7f3 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-title h2{
+  color:#00358e !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-title p{
+  color:#58718e !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-collapse{
+  background:#eaf5ff !important;
+  border-color:#b6d7f3 !important;
+  color:#00358e !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-collapse:hover{
+  background:#d9edff !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-kpi{
+  background:#f2f7fd !important;
+  border-color:#cddfed !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-kpi strong{
+  color:#00358e !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-kpi span{
+  color:#546d85 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-kpi.danger strong{
+  color:#bf3650 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-kpi.warn strong{
+  color:#935b0c !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-add,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-btn.primary{
+  background:#00358e !important;
+  border-color:#00358e !important;
+  color:#ffffff !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-add:hover,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-btn.primary:hover{
+  background:#0047b4 !important;
+  border-color:#0047b4 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-body{
+  background:#ffffff !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-tablehead{
+  color:#516b86 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-row{
+  background:#f8fbff !important;
+  border-color:#d8e5f1 !important;
+  box-shadow:0 2px 8px rgba(0,53,142,.035) !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-row:hover{
+  background:#f3f9ff !important;
+  border-color:#b7d7ec !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-row.overdue{
+  border-left:4px solid #c53f4a !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-name strong,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-name strong{
+  color:#14365d !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-name small,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-name small{
+  color:#5a7089 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-date,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-owner{
+  color:#254361 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-date small{
+  color:#667f98 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-hcount{
+  color:#516b86 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-hcount strong{
+  color:#173d69 !important;
+}
+
+/* Situacoes e alertas: chips claros, com contraste em todos os estados. */
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-status.todo{
+  background:#edf2f8 !important;
+  color:#39536f !important;
+  border-color:#ccdae8 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-status.doing{
+  background:#e2f6fd !important;
+  color:#006a91 !important;
+  border-color:#a6dff2 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-status.done{
+  background:#e8f9e8 !important;
+  color:#236835 !important;
+  border-color:#addcae !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-status.paused{
+  background:#fff3dc !important;
+  color:#885509 !important;
+  border-color:#edcf93 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-overdue{
+  background:#fff0f1 !important;
+  color:#b92943 !important;
+  border-color:#efc1ca !important;
+}
+
+/* Controles dos marcos (Editar, Atividades, Historico, Excluir). */
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-btn{
+  background:#ffffff !important;
+  color:#00358e !important;
+  border-color:#c2d6e9 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-btn:hover{
+  background:#eaf5ff !important;
+  border-color:#8fc7e8 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-btn.children{
+  background:#eaf8f0 !important;
+  color:#17623e !important;
+  border-color:#a6d8bf !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-btn.children:hover{
+  background:#ddf5e7 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-btn.danger{
+  background:#fff3f4 !important;
+  color:#b52f45 !important;
+  border-color:#efc5cd !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-btn.danger:hover{
+  background:#ffe5e9 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel button:focus-visible{
+  outline:2px solid #00b6ed !important;
+  outline-offset:2px !important;
+}
+
+/* Inclusao/edicao de marcos e justificativas de reprogramacao. */
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-form{
+  background:#f3f8fe !important;
+  border-color:#ccddeb !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-form label,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-form label{
+  color:#314e6c !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-form input,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-form textarea,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-form select,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-form input,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-form select{
+  background:#ffffff !important;
+  color:#173655 !important;
+  border-color:#c8d9e8 !important;
+  color-scheme:light;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-reason{
+  background:#fff8e9 !important;
+  border-color:#eed5a0 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-reason-note{
+  color:#805308 !important;
+}
+
+/* Atividades filhas, hierarquia e controles de cada atividade. */
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-children{
+  background:#f6fbf9 !important;
+  border-top-color:#d4e8df !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-children::before{
+  background:#79d853 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-children-title strong{
+  color:#1b6242 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-children-title span,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-loading{
+  color:#517766 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-add{
+  background:#e8f9ed !important;
+  color:#1e6b40 !important;
+  border-color:#a4d7b9 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-add:hover{
+  background:#daf3e3 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-head{
+  color:#516f86 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-row{
+  border-top-color:#dce9e5 !important;
+  color:#24415d !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-code{
+  color:#23734a !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-priority.critical{
+  color:#ad2641 !important;
+  background:#fff1f3 !important;
+  border-color:#edb9c3 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-priority.high{
+  color:#875307 !important;
+  background:#fff4db !important;
+  border-color:#ebd299 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-priority.medium{
+  color:#006d97 !important;
+  background:#e4f5fb !important;
+  border-color:#b2dfef !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-priority.low{
+  color:#3c546e !important;
+  background:#eef3f8 !important;
+  border-color:#cfdae7 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-form{
+  background:#edf9f3 !important;
+  border-color:#b9dfca !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-form-note{
+  color:#386950 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-empty{
+  background:#ffffff !important;
+  border-color:#bcdccb !important;
+  color:#567567 !important;
+}
+
+/* Historico de reprogramacoes do marco. */
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-history{
+  background:#f3f8fd !important;
+  border-top-color:#d6e5f2 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-history-head strong,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-history-dates b{
+  color:#00358e !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-history-item{
+  background:#ffffff !important;
+  border-color:#d7e5f0 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-history-item time,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-history-empty{
+  color:#5b7088 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-history-dates,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-history-reason{
+  color:#2b4664 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-empty{
+  background:#f8fbff !important;
+  border-color:#bed8eb !important;
+  color:#536d87 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-empty strong{
+  color:#00358e !important;
+}

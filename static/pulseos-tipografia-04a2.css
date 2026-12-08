@@ -1,0 +1,47 @@
+/* PulseOS 04A.2 - operational typography. No external fonts or business rules. */
+@media screen {
+html:root { --pulseos-ui-font: Inter, "Segoe UI", system-ui, Arial, sans-serif; --pulseos-font:var(--pulseos-ui-font); --ae-font:var(--pulseos-ui-font); --font:var(--pulseos-ui-font); }
+html body, html body.ae-body, html body.pulseos-admin, html body.pulseos-login, html body.clean-pautas-page {font-family:var(--pulseos-ui-font)!important;font-size:15px!important;line-height:1.5;}
+/* Specific selectors are intentional: older theme files use !important. */
+html:root body:is(.ae-body,.pulseos-admin,.pulseos-login,.clean-pautas-page) :is(.ae-main,.main,.login-card,.login-brand,.left-rail,.ae-sidebar,.side,.ae-modal-card,.pulse-task-modal,.ct-dialog,.settings-panel) {font-family:var(--pulseos-ui-font)!important;}
+html:root body :is(button,input,select,textarea,label,th,td,summary) {font-family:var(--pulseos-ui-font)!important;}
+html:root body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea,[contenteditable=true]) {font-size:15px!important;line-height:1.45;}
+html:root body :is(.btn,.filter-btn,.ct-btn,.product-detail-tabs button,.pulse-tag-chip,.pulse-tag-suggestion) {font-size:14px!important;font-weight:600!important;line-height:1.35!important;}
+html:root body :is(.btn,.filter-btn,.ct-btn) {height:auto!important;min-height:36px;white-space:normal;}
+html:root body :is(.ae-main,.main,.login-card,.login-brand) :is(h1,h2,h3,h4) {font-family:var(--pulseos-ui-font)!important;line-height:1.25!important;letter-spacing:-.025em;}
+html:root body :is(.ae-title h1,.top h1,.login-card h1) {font-size:clamp(26px,2.5vw,34px)!important;font-weight:750!important;}
+html:root body :is(.panel-head h2,.panel-head h3,.product-summary-heading h2,.ct-detail-title h2,.pulse-task-head h3) {font-size:22px!important;font-weight:700!important;}
+html:root body :is(.item-title,.acomp-card h3,.acomp-history-title-v2,.ct-card-title,.quick-card strong) {font-size:17px!important;font-weight:650!important;line-height:1.4!important;}
+html:root body :is(.ae-title p,.top p,.login-card p,.item-meta,.acomp-history-meta-v2,.ct-card-meta,.product-summary-foot p,.pulse-task-head p) {font-size:14px!important;font-weight:400!important;line-height:1.5!important;}
+html:root body :is(.ae-main,.main,.ae-modal-card,.pulse-task-modal,.ct-dialog,.login-card,.settings-panel,.shell) :is(label,th,summary) {font-size:14px!important;font-weight:600!important;line-height:1.4!important;}
+html:root body :is(.ae-main,.main,.shell) td {font-size:14px!important;line-height:1.5!important;overflow-wrap:anywhere;}
+html:root body :is(.badge,.ct-chip,.acomp-section-label,.product-eyebrow,.ct-kicker,.kpi small,.kpi span,.product-summary-card>span,.product-summary-card small,.pulse-create-mode small,.pulse-reminder-label small,.pulse-tags-head small,.pulse-more-details summary,.pulse-status-choice,.pulse-status-trigger) {font-size:13px!important;font-weight:600!important;line-height:1.45!important;}
+html:root body :is(.pulse-task-grid label>span,.pulse-tags-head strong,.pulse-task-foot .btn,.pulse-tag-entry button,.pulse-task-head #closeModalBtn) {font-size:14px!important;font-weight:600!important;}
+html:root body :is(.pulse-status-choice,.pulse-status-trigger) {min-height:38px!important;}
+/* The signature sidebar is dark in both content themes. */
+html:root body.ae-body .ae-sidebar.pulseos-sidebar {overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin;gap:12px!important; padding:16px 10px!important;}
+html:root body.ae-body .pulseos-sidebar :is(.ae-nav,.pulseos-brand,.pulseos-theme-control,.ae-user) {flex-shrink:0!important;}
+html:root body.ae-body .pulseos-sidebar .ae-nav {gap:7px!important;}
+html:root body.ae-body .pulseos-sidebar .ae-nav a {height:auto!important;min-height:57px!important;padding:9px 10px!important;gap:10px!important;line-height:1.35!important;}
+html:root body.ae-body .pulseos-sidebar .ae-nav a>span:not(.ico) {flex:1;min-width:0!important;}
+html:root body.ae-body .pulseos-sidebar .ae-nav a b {font-family:var(--pulseos-ui-font)!important;font-size:15px!important;font-weight:650!important;color:#f1f5f9!important;display:block;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3!important;}
+html:root body.ae-body .pulseos-sidebar .ae-nav a small {font-family:var(--pulseos-ui-font)!important;font-size:13px!important;font-weight:400!important;color:#c7d2e5!important;display:block;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.4!important;margin-top:3px!important;}
+html:root body.ae-body .pulseos-sidebar .ae-nav a.active small {color:#fff!important;}
+html:root body.ae-body .pulseos-sidebar .ae-nav-label {font-size:12px!important;font-weight:600!important;letter-spacing:.08em!important;color:#c7d2e5!important;margin:6px 10px!important;}
+html:root body.ae-body .pulseos-sidebar .ae-nav .ico {font-size:20px!important;flex:0 0 34px!important;}
+html:root body :is(.pulseos-sidebar,.pulseos-admin-sidebar) .pulseos-brand-copy small {font-size:11px!important;font-weight:400!important;line-height:1.4!important;white-space:normal!important;color:#c7d2e5!important;}
+html:root body :is(.pulseos-sidebar,.pulseos-admin-sidebar) .pulseos-brand-meta {font-size:10px!important;font-weight:600!important;letter-spacing:.045em!important;color:#c7d2e5!important;}
+html:root body.ae-body .pulseos-sidebar .ae-user {margin-top:auto!important;min-height:62px!important;position:relative!important;z-index:1!important;}
+html:root body.ae-body .pulseos-sidebar .ae-user strong {font-size:14px!important;font-weight:650!important;color:#f1f5f9!important;overflow-wrap:anywhere;}
+html:root body.ae-body .pulseos-sidebar .ae-user span:not(.ae-avatar) {font-size:13px!important;font-weight:400!important;color:#c7d2e5!important;}
+html:root body :is(.pulseos-sidebar,.pulseos-admin-sidebar) :is(.pulseos-theme-label,.pulseos-theme-control button) {font-family:var(--pulseos-ui-font)!important;font-size:13px!important;font-weight:600!important;}
+html:root body.pulseos-admin .side {overflow-y:auto!important;overflow-x:hidden!important;}
+html:root body.pulseos-admin .side .nav a {font-family:var(--pulseos-ui-font)!important;font-size:15px!important;font-weight:600!important;line-height:1.4!important;min-height:46px!important;}
+html:root body.pulseos-admin .side>.muted {font-size:13px!important;color:#c7d2e5!important;}
+@media(min-width:981px){
+ html:root body #app > .ae-app,html:root body #app:has(> .ae-sidebar),html:root body .ae-app:has(> .ae-sidebar) {grid-template-columns:260px minmax(0,1fr)!important;}
+ html:root body #app > .ae-app > .ae-sidebar,html:root body #app:has(> .ae-sidebar) > .ae-sidebar,html:root body .ae-app>.ae-sidebar {width:260px!important;min-width:260px!important;max-width:260px!important;}
+}
+@media(max-width:980px){html:root body .ae-app>.ae-sidebar {max-width:none!important;} html:root body.ae-body .ae-sidebar.pulseos-sidebar {max-height:none!important;overflow:visible!important;} }
+@media(max-width:650px){html:root body :is(.panel-head,.ae-actions,.product-summary-heading) {height:auto!important;min-height:52px;flex-wrap:wrap;} html:root body :is(.ae-title h1,.top h1) {font-size:26px!important;} }
+}

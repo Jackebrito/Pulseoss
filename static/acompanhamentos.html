@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Acompanhamentos | PulseOS</title>
+  <link rel="icon" href="/static/favicon.svg?v=0ae919d04c490ee2">
+  <link rel="stylesheet" href="/static/ae-suite.css?v=d97e37f9486fde51"><link rel="stylesheet" href="/static/ae-hybrid-v4133.css?v=63c00e2e4bb39d68"><link rel="stylesheet" href="/static/pulseos-sidebar.css?v=a427abf93e4aba95"><link rel="stylesheet" href="/static/pulseos-boot-v4213.css?v=17bab391e202e80c">
+  <meta name="theme-color" content="#04111f">
+  <meta name="ae-build-version" content="4030-test-health-agenda">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <style id="acomp-pending-native-layout-v3982">
+    /* Pendências: layout nativo estável. Evita campos/labels colados e linhas sem card. */
+    .acomp-pending-panel .panel-body{padding:18px 20px!important}
+    .acomp-pending-panel .acomp-focus-headline{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:18px!important;margin-bottom:16px!important}
+    .acomp-pending-panel .acomp-focus-title{display:flex!important;align-items:flex-start!important;gap:12px!important;min-width:0!important;padding:0!important;background:transparent!important;border:0!important;color:inherit!important;text-align:left!important;cursor:pointer!important}
+    .acomp-pending-panel .acomp-focus-title h2{margin:0 0 4px!important;font-size:22px!important;line-height:1.15!important}
+    .acomp-pending-panel .acomp-focus-title .acomp-detail-help{margin:0!important;font-size:12px!important;line-height:1.4!important;color:var(--muted,#9fb0c8)!important}
+    .acomp-pending-panel .acomp-focus-toggle-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:30px!important;height:30px!important;flex:0 0 30px!important;border:1px solid rgba(64,143,255,.4)!important;border-radius:10px!important;background:rgba(20,67,123,.28)!important;color:#9ec9ff!important}
+    .acomp-pending-panel .acomp-focus-head-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;flex-wrap:wrap!important}
+    .acomp-pending-panel .acomp-focus-counter{min-width:112px!important;padding:10px 14px!important;border:1px solid rgba(73,133,221,.35)!important;border-radius:15px!important;background:rgba(8,25,48,.55)!important;text-align:center!important}
+    .acomp-pending-panel .acomp-focus-counter strong{display:block!important;font-size:28px!important;line-height:1!important;margin-bottom:5px!important}
+    .acomp-pending-panel .acomp-focus-counter span{display:block!important;font-size:10px!important;text-transform:uppercase!important;letter-spacing:.05em!important;color:var(--muted,#9fb0c8)!important}
+
+    .acomp-pending-form{margin:0 0 16px!important;padding:12px!important;border:1px solid rgba(73,133,221,.28)!important;border-radius:14px!important;background:rgba(5,18,34,.38)!important}
+    .acomp-pending-form-row{display:grid!important;grid-template-columns:minmax(260px,2.1fr) minmax(180px,1.15fr) 140px 120px minmax(220px,1.4fr) auto!important;gap:10px!important;align-items:end!important}
+    .acomp-pending-form-row label{display:flex!important;flex-direction:column!important;gap:6px!important;min-width:0!important;margin:0!important;font-size:11px!important;font-weight:700!important;letter-spacing:.02em!important;color:var(--muted,#a9b7ca)!important}
+    .acomp-pending-form-row label>span{display:block!important;white-space:nowrap!important}
+    .acomp-pending-form-row input,.acomp-pending-form-row select{box-sizing:border-box!important;width:100%!important;height:42px!important;margin:0!important;padding:0 12px!important;border:1px solid rgba(112,139,184,.32)!important;border-radius:10px!important;background:#071323!important;color:#edf5ff!important;font:inherit!important;outline:none!important}
+    .acomp-pending-form-row input:focus,.acomp-pending-form-row select:focus{border-color:#2d8cff!important;box-shadow:0 0 0 2px rgba(45,140,255,.12)!important}
+    .acomp-pending-form-actions{display:flex!important;align-items:center!important;gap:8px!important;min-height:42px!important;white-space:nowrap!important}
+    .acomp-pending-form-actions .mini-action{height:42px!important}
+
+    .acomp-pending-list{display:flex!important;flex-direction:column!important;gap:10px!important}
+    .acomp-pending-row{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto!important;gap:12px!important;align-items:flex-start!important;padding:13px 14px!important;border:1px solid rgba(73,133,221,.24)!important;border-left:3px solid #2d8cff!important;border-radius:13px!important;background:rgba(7,21,39,.68)!important}
+    .acomp-pending-row.is-overdue{border-left-color:#ffb020!important}
+    .acomp-pending-row.is-done{border-left-color:#35c979!important;opacity:.82!important}
+    .acomp-pending-row.is-canceled{border-left-color:#778399!important;opacity:.72!important}
+    .acomp-pending-check{padding-top:2px!important}
+    .acomp-pending-check input{width:18px!important;height:18px!important;margin:0!important}
+    .acomp-pending-main{min-width:0!important}
+    .acomp-pending-title{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;margin-bottom:6px!important}
+    .acomp-pending-title strong{font-size:14px!important;line-height:1.35!important}
+    .acomp-pending-meta{font-size:12px!important;line-height:1.45!important;color:#c2cde0!important}
+    .acomp-pending-note{margin-top:5px!important;font-size:12px!important;line-height:1.4!important;color:var(--muted,#9fb0c8)!important}
+    .acomp-pending-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:7px!important;flex-wrap:wrap!important}
+    .acomp-pending-row .badge{white-space:nowrap!important}
+
+    body.light-mode .acomp-pending-form{background:#f8fbff!important;border-color:rgba(15,23,42,.10)!important}
+    body.light-mode .acomp-pending-form-row input,body.light-mode .acomp-pending-form-row select{background:#fff!important;color:#172033!important;border-color:rgba(15,23,42,.16)!important}
+    body.light-mode .acomp-pending-row{background:#fff!important;border-color:rgba(15,23,42,.10)!important}
+    body.light-mode .acomp-pending-meta{color:#526178!important}
+
+    @media(max-width:1280px){
+      .acomp-pending-form-row{grid-template-columns:minmax(240px,2fr) minmax(170px,1fr) 145px 120px minmax(200px,1.2fr)!important}
+      .acomp-pending-form-actions{grid-column:1/-1!important;justify-content:flex-end!important}
+    }
+    @media(max-width:900px){
+      .acomp-pending-panel .acomp-focus-headline{flex-direction:column!important}
+      .acomp-pending-panel .acomp-focus-head-actions{width:100%!important;justify-content:flex-start!important}
+      .acomp-pending-form-row{grid-template-columns:1fr 1fr!important}
+      .acomp-pending-form-row .pending-observation{grid-column:1/-1!important}
+      .acomp-pending-form-actions{grid-column:1/-1!important;justify-content:flex-start!important}
+      .acomp-pending-row{grid-template-columns:24px minmax(0,1fr)!important}
+      .acomp-pending-actions{grid-column:2!important;justify-content:flex-start!important}
+    }
+    @media(max-width:600px){
+      .acomp-pending-form-row{grid-template-columns:1fr!important}
+      .acomp-pending-form-row .pending-observation,.acomp-pending-form-actions{grid-column:1!important}
+    }
+  </style>
+<style id="ae-hide-legacy-reprogramacoes">a[href="/reprogramacoes"],a[href^="/reprogramacoes?"]{display:none!important}</style><link rel="stylesheet" href="/static/pulseos-theme-gtf-v4215.css?v=70f8c92dd5e7db8e">
+<link rel="stylesheet" href="/static/pulseos-marcos-light-v4216.css?v=4581216ef6a9392a">
+<link rel="stylesheet" href="/static/pulseos-light-contrast-v4217.css?v=63b22f97930feab8">
+<link rel="stylesheet" href="/static/pulseos-light-full-v4218.css?v=4ca48010e2c42845">
+<link rel="stylesheet" href="/static/pulseos-light-audit-v4237.css?v=6bd2d31591820328">
+<link rel="stylesheet" href="/static/pulseos-marcos-controles-v4223.css?v=f12e7ad6b23cfd72">
+<link rel="stylesheet" href="/static/pulseos-report-executivo-v4229.css?v=761b7c2d8256ac39">
+<link rel="stylesheet" href="/static/pulseos-produto-v4230.css?v=ed827e90f1122731">
+<script src="/static/pulseos-theme-gtf-v4215.js?v=21dd3eed343071bd"></script>
+
+<style id="pulseos-history-filter-v4224">
+/* PulseOS V4224: filtro de consulta do Historico, sem interferir nas demais telas. */
+.acomp-history-panel-v3 .acomp-history-filter-v4224{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 17px;padding:13px 15px;border:1px solid rgba(96,165,250,.22);border-radius:14px;background:rgba(11,31,56,.62)}
+.acomp-history-panel-v3 .acomp-history-filter-fields-v4224{display:flex;align-items:flex-end;gap:11px;flex-wrap:wrap;min-width:0}
+.acomp-history-panel-v3 .acomp-history-filter-fields-v4224 label{display:grid;gap:5px;min-width:178px;color:#c1d2e9}
+.acomp-history-panel-v3 .acomp-history-filter-fields-v4224 label span{font-size:11px;font-weight:850;letter-spacing:.045em;text-transform:uppercase;color:#9cb4d0}
+.acomp-history-panel-v3 .acomp-history-filter-fields-v4224 input[type=date]{box-sizing:border-box;width:100%;min-height:42px;margin:0;border:1px solid rgba(145,174,207,.32);border-radius:10px;background:#0c1f38;color:#e7f2ff;padding:9px 11px;font:inherit;font-size:13px;outline:0;color-scheme:dark}
+.acomp-history-panel-v3 .acomp-history-filter-fields-v4224 input[type=date]:focus{border-color:#00b6ed;box-shadow:0 0 0 3px rgba(0,182,237,.14)}
+.acomp-history-panel-v3 .acomp-history-filter-clear-v4224{height:42px;margin:0;white-space:nowrap}
+.acomp-history-panel-v3 .acomp-history-filter-summary-v4224{margin-left:auto;min-height:42px;display:flex;align-items:center;font-size:12px;font-weight:800;color:#b6d0ed}
+.acomp-history-panel-v3 .acomp-history-filter-empty-v4224{display:grid;gap:6px;justify-items:center;text-align:center;padding:28px 16px;border:1px dashed rgba(96,165,250,.36);border-radius:14px;color:#bed1e7;background:rgba(8,24,44,.44)}
+.acomp-history-panel-v3 .acomp-history-filter-empty-v4224 strong{color:#e4f3ff}
+html[data-pulse-theme="light"] .acomp-history-panel-v3 .acomp-history-filter-v4224,body.light-mode .acomp-history-panel-v3 .acomp-history-filter-v4224{background:#f5f9ff;border-color:#cbdcf0}
+html[data-pulse-theme="light"] .acomp-history-panel-v3 .acomp-history-filter-fields-v4224 label span,body.light-mode .acomp-history-panel-v3 .acomp-history-filter-fields-v4224 label span{color:#38567b}
+html[data-pulse-theme="light"] .acomp-history-panel-v3 .acomp-history-filter-fields-v4224 input[type=date],body.light-mode .acomp-history-panel-v3 .acomp-history-filter-fields-v4224 input[type=date]{background:#fff;border-color:#bfd2e8;color:#17365f;color-scheme:light}
+html[data-pulse-theme="light"] .acomp-history-panel-v3 .acomp-history-filter-summary-v4224,body.light-mode .acomp-history-panel-v3 .acomp-history-filter-summary-v4224{color:#34557d}
+html[data-pulse-theme="light"] .acomp-history-panel-v3 .acomp-history-filter-empty-v4224,body.light-mode .acomp-history-panel-v3 .acomp-history-filter-empty-v4224{background:#f9fbff;color:#48678d;border-color:#cbdcf0}
+html[data-pulse-theme="light"] .acomp-history-panel-v3 .acomp-history-filter-empty-v4224 strong,body.light-mode .acomp-history-panel-v3 .acomp-history-filter-empty-v4224 strong{color:#00358e}
+@media(max-width:650px){.acomp-history-panel-v3 .acomp-history-filter-fields-v4224{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.acomp-history-panel-v3 .acomp-history-filter-fields-v4224 label{min-width:0}.acomp-history-panel-v3 .acomp-history-filter-clear-v4224{grid-column:1/-1}.acomp-history-panel-v3 .acomp-history-filter-summary-v4224{margin:0;min-height:24px}}
+@media(max-width:380px){.acomp-history-panel-v3 .acomp-history-filter-fields-v4224{grid-template-columns:1fr}}
+</style>
+  <style id="pulseos-update-editor-v4225">
+    #acompUpdateDrawer .acomp-update-toolbar-v3 [data-au-cmd]{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;white-space:nowrap;}
+    #acompUpdateDrawer .acomp-update-toolbar-v3 [data-au-cmd][aria-pressed="true"]{border-color:#00b6ed;box-shadow:inset 0 0 0 1px #00b6ed;background:rgba(0,182,237,.20);}
+    body.light-mode #acompUpdateDrawer .acomp-update-toolbar-v3 [data-au-cmd][aria-pressed="true"]{background:#e5f6ff;color:#00358e;}
+    #auDesc ul,.acomp-history-card-v2 .acomp-history-text ul{list-style-type:disc!important;list-style-position:outside!important;padding-left:1.7rem!important;margin:.45rem 0!important;}
+    #auDesc ol,.acomp-history-card-v2 .acomp-history-text ol{list-style-type:decimal!important;list-style-position:outside!important;padding-left:1.7rem!important;margin:.45rem 0!important;}
+    #auDesc li,.acomp-history-card-v2 .acomp-history-text li{display:list-item!important;margin:.15rem 0!important;}
+    #auDesc b,#auDesc strong,.acomp-history-card-v2 .acomp-history-text b,.acomp-history-card-v2 .acomp-history-text strong{font-weight:800!important;}
+    #auDesc i,#auDesc em,.acomp-history-card-v2 .acomp-history-text i,.acomp-history-card-v2 .acomp-history-text em{font-style:italic!important;}
+    #auDesc u,.acomp-history-card-v2 .acomp-history-text u{text-decoration:underline!important;text-underline-offset:2px;}
+    /* PulseOS V4226 — o historico em modo claro deve exibir negrito escuro.
+       A regra dinamica .acomp-history-text strong,b ainda forca #f7fbff (modo escuro).
+       Limitar a sobrescrita ao corpo do texto, sem alterar datas, titulos ou badges. */
+    html[data-pulse-theme="light"] .acomp-history-card-v2 .acomp-history-text :is(strong,b),
+    html.light-mode .acomp-history-card-v2 .acomp-history-text :is(strong,b),
+    body.light-mode .acomp-history-card-v2 .acomp-history-text :is(strong,b){
+      color:#17365f!important;
+      font-weight:800!important;
+    }
+    body.light-mode #acompUpdateDrawer [data-au-cmd]:focus-visible{outline:2px solid #00358e;outline-offset:2px;}
+    @media(max-width:680px){#acompUpdateDrawer .acomp-update-toolbar-v3 [data-au-cmd]{flex:1 1 auto;}}
+  </style>
+
+<style id="pulseos-descoberta-v4240">
+/* V4240: Descoberta precede projetos formais; cinco etapas sem comprimir no mobile. */
+#portfolioTabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#portfolioTabs .portfolio-tab{min-width:0;gap:6px;padding:12px 12px}
+#portfolioTabs .portfolio-tab[data-portfolio="descoberta"]{border-color:rgba(0,182,237,.34)}
+#portfolioTabs .portfolio-tab[data-portfolio="descoberta"]:not(.active) b{background:rgba(0,182,237,.13);color:#74dfff}
+#portfolioTabs .portfolio-tab[data-portfolio="descoberta"].active{border-color:#00b6ed;background:linear-gradient(135deg,rgba(0,182,237,.33),rgba(0,53,142,.22));color:#fff}
+#portfolioTabs .portfolio-tab[data-portfolio="descoberta"].active b{background:#00b6ed;color:#06223e}
+.portfolio-context-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px}
+.portfolio-context-actions .portfolio-context-count{font-size:12px;text-transform:none;letter-spacing:normal}
+.acomp-discovery-intro{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border-radius:13px;border:1px solid rgba(0,182,237,.34);background:rgba(0,182,237,.085);margin:0 0 16px;font-size:12px;line-height:1.5;color:#c4e5fa}
+.acomp-discovery-intro strong{flex:0 0 auto;color:#79d853;font-size:12px}
+.acomp-discovery-intro span{flex:1 1 auto}
+.acomp-discovery-intro.hidden,#newDiscoveryBtn.hidden{display:none!important}
+.acomp-card.portfolio-descoberta{border-color:rgba(0,182,237,.46)}
+.acomp-tag.discovery{border-color:rgba(0,182,237,.52);background:rgba(0,182,237,.14);color:#aff0ff}
+body.light-mode #portfolioTabs .portfolio-tab[data-portfolio="descoberta"]:not(.active){background:#f1fbff;color:#075881;border-color:#adddf5}
+body.light-mode #portfolioTabs .portfolio-tab[data-portfolio="descoberta"]:not(.active) b{color:#055880}
+body.light-mode #portfolioTabs .portfolio-tab[data-portfolio="descoberta"].active{background:#d6f4ff;color:#00358e;border-color:#00b6ed}
+body.light-mode .acomp-discovery-intro{background:#effaff;border-color:#bde6fa;color:#164368}
+body.light-mode .acomp-discovery-intro strong{color:#08723d}
+body.light-mode .acomp-tag.discovery{background:#e3f6ff;border-color:#9ddff7;color:#005580}
+@media(max-width:1150px){#portfolioTabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:670px){#portfolioTabs{grid-template-columns:repeat(2,minmax(0,1fr))}.acomp-discovery-intro{flex-direction:column;gap:4px}.portfolio-context-actions{justify-content:flex-start;width:100%}}
+</style>
+<link rel="stylesheet" href="/static/pulseos-signature-v4244.css?v=c0a4ea7bd6be9aca">
+<link rel="stylesheet" href="/static/pulseos-wbs-v4254.css?v=8a40b484f4094018">
+<link rel="stylesheet" href="/static/pulseos-ux-04a.css?v=3ac78a4ea0b0aa2e"><link rel="stylesheet" href="/static/pulseos-tipografia-04a2.css?v=3fec6354618f015a">
+</head>
+<body class="ae-body">
+  <div id="app"></div>
+  <script>
+    window.AE_ACOMP_HTML_BUILD_VERSION='4240-descoberta';
+    console.info('ACOMP_HTML_BUILD=4232-torniquetes-visibilidade');
+  </script>
+  <script src="/static/ae-navigation-boost.js?v=6cfb0bc736d0e5a5"></script>
+  <script src="/static/ae-suite.js?v=b5adc67e56dd387f"></script>
+  <script>
+(function(){
+console.info('ACOMP_JS_BUILD=4232-torniquetes-visibilidade');
+window.__ACOMP_FOCUS_VERSION='v1.1-acompanhamentos-actions-repair';
+window.AE_ACOMP_BUILD_VERSION='4240-descoberta';
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=d=>{if(!d)return '—'; const s=String(d).slice(0,10); if(/^\d{4}-\d{2}-\d{2}/.test(s)){const [y,m,dd]=s.split('-');return `${dd}/${m}/${y}`} return s};
+function plain(v){const d=document.createElement('div'); d.innerHTML=String(v||''); return (d.textContent||d.innerText||'').replace(/\s+/g,' ').trim();}
+function normalizeType(v){const t=String(v||'').toLowerCase(); if(t.includes('acomp'))return 'Acompanhamento'; if(t.includes('tarefa'))return 'Tarefa'; return 'Reunião';}
+function normalizeItem(x){const a=x.reunião||x; const desc=x.descricao||x['descrição']||x.description||x.observacao||x.observacoes||x['observações']||x.anotacoes||x['anotações']||x.pauta||x.historico||x.historico_atualizacoes||x.detalhes||x.conteudo||a.descricao||a['descrição']||a.description||a.observacao||a.observacoes||a['observações']||a.anotacoes||a['anotações']||a.pauta||a.historico||a.historico_atualizacoes||a.detalhes||a.conteudo||''; return {id:String(x.id||a.id||Date.now()+Math.random()),atividade_id:x.atividade_id||a.atividade_id||a.id,titulo:x.titulo||a.titulo||x.nome||a.nome||'Registro sem título',projeto:x.projeto||a.projeto||x.nome_projeto||a.nome_projeto||'Projeto não informado',tipo:normalizeType(x.tipo||a.tipo||x.origem||'Reunião'),data:String(x.data||a.data||x.data_atualizacao||a.data_atualizacao||today()).slice(0,10),hora:a.hora_inicio||a.hora||x.hora_inicio||x.hora||'',status:x.status||a.status||'Em acompanhamento',descricao:desc,anotacoes:x.anotacoes||x['anotações']||a.anotacoes||a['anotações']||'',pauta:x.pauta||a.pauta||'',responsaveis:x.responsaveis||x.pessoas||x.responsavel||a.responsaveis||a.pessoas||a.responsavel||'',origem:x.origem||a.fonte||x.fonte||'Agenda Executiva',criado_em:x.criado_em||a.criado_em||'',atualizado_em:x.atualizado_em||a.atualizado_em||x.updated_at||a.updated_at||x.updatedAt||a.updatedAt||x.ultima_atualizacao_real||a.ultima_atualizacao_real||x.data_atualizacao||a.data_atualizacao||x.ultima_atualizacao||a.ultima_atualizacao||'',ultima_atualizacao_real:x.ultima_atualizacao_real||a.ultima_atualizacao_real||'',status_calculado:x.status_calculado||a.status_calculado||'',dias_sem_atualizacao:x.dias_sem_atualizacao??a.dias_sem_atualizacao??null,tags:Array.isArray(x.tags)?x.tags:(Array.isArray(a.tags)?a.tags:[]),ordem_painel:Number(x.ordem_painel??a.ordem_painel??0)};}
+async function api(url,fallback,opts){try{const clean=Object.assign({},opts||{}); const method=String(clean.method||'GET').toUpperCase(); const timeoutMs=Number(clean.timeoutMs||0); delete clean.timeoutMs; let controller=null,timer=null; if(method==='GET'&&timeoutMs>0){controller=new AbortController(); clean.signal=controller.signal; timer=setTimeout(()=>controller.abort(),timeoutMs);} const r=await fetch(url,Object.assign({cache:'no-store'},clean)); if(timer)clearTimeout(timer); const t=await r.text(); let j={}; try{j=t?JSON.parse(t):{}}catch(e){j={}}; if(!r.ok)throw new Error(j.detail||j.erro||t||r.statusText); return j;}catch(e){console.warn('Acompanhamentos API fallback',url,e); return fallback;}}
+const ACOMP_CACHE_KEY='ae-cache-acompanhamentos-v4000';
+function acompCacheRead(){try{return JSON.parse(localStorage.getItem(ACOMP_CACHE_KEY)||'[]')||[]}catch(e){return []}}
+function acompCacheWrite(v){try{localStorage.setItem(ACOMP_CACHE_KEY,JSON.stringify(v||[]))}catch(e){}}
+function applyAcompTheme(){const theme=localStorage.getItem('ae-theme')||localStorage.getItem('agenda-theme')||''; document.body.classList.toggle('light-mode',theme==='light'); document.documentElement.classList.toggle('light-mode',theme==='light');}
+// PulseOS V4220: configuracoes do acompanhamento sem seletor de tema redundante.
+function openAcompSettings(){
+  let el=$('#acompSettingsDrawer');
+  if(el){el.classList.remove('hidden');return;}
+  document.body.insertAdjacentHTML('beforeend',`<aside class="acomp-settings-drawer" id="acompSettingsDrawer"><div class="acomp-settings-panel" role="dialog" aria-modal="true" aria-labelledby="acompSettingsHeading"><button type="button" class="settings-close" id="closeAcompSettings" aria-label="Fechar configurações">×</button><h2 id="acompSettingsHeading">Configurações</h2><p>Gerencie a sua sessão no PulseOS.</p><div class="settings-section" data-ae-logout-section="1"><h3>Conta</h3><button type="button" class="btn" id="acompLogoutBtn">Sair do sistema</button><small>Encerra a sessão e retorna à tela de login.</small></div><p class="acomp-settings-help">Para alterar a aparência, use Claro ou Escuro no menu lateral.</p><div class="ae-modal-foot"><button type="button" class="btn" id="cancelAcompSettings">Fechar</button></div></div></aside>`);
+  el=$('#acompSettingsDrawer');
+  const close=()=>el.classList.add('hidden');
+  $('#closeAcompSettings').onclick=close;
+  $('#cancelAcompSettings').onclick=close;
+  $('#acompLogoutBtn').onclick=()=>{try{localStorage.removeItem('ae-session');localStorage.removeItem('agenda-session');localStorage.removeItem('sessionMe');}catch(e){} window.location.href='/logout';};
+  el.addEventListener('click',event=>{if(event.target===el)close();});
+}
+function setupAcompSettingsAccess(){
+  const button=$('#settingsNavBtn');
+  if(!button)return;
+  button.addEventListener('click',function(event){event.preventDefault();openAcompSettings();});
+}
+function noteHtml(v){return String(v||'').trim()||'<p>Sem histórico registrado.</p>';}
+function descRoot(v){const box=document.createElement('div'); box.innerHTML=String(v||''); return box;}
+function firstFilled(){for(const v of arguments){if(String(v??'').trim())return String(v).trim()} return ''}
+function textWithoutLabel(v,labelRegex){return String(v||'').replace(labelRegex,'').replace(/\s+/g,' ').trim()}
+function readAcompMeta(it){const root=descRoot(it?.descricao||''); const metaNode=root.querySelector('[data-acomp-meta="1"]'); let scope='',summary=''; if(metaNode){scope=metaNode.getAttribute('data-scope')||''; summary=metaNode.getAttribute('data-summary')||'';} const paragraphs=[...root.querySelectorAll('p')].map(p=>plain(p.innerHTML)).filter(Boolean); if(!scope){const line=paragraphs.find(t=>/^escopo\s*\/?\s*objetivo\s*:/i.test(t)); if(line)scope=textWithoutLabel(line,/^escopo\s*\/?\s*objetivo\s*:\s*/i);} if(!summary){const line=paragraphs.find(t=>/^resumo\s*:/i.test(t)); if(line)summary=textWithoutLabel(line,/^resumo\s*:\s*/i);} if(!summary){const extra=paragraphs.find(t=>!/^escopo\s*\/?\s*objetivo\s*:/i.test(t)&&!/^pr[oó]ximo passo\s*:/i.test(t)&&!/^respons[aá]vel/i.test(t)&&!/^resumo\s*:/i.test(t)); if(extra)summary=extra;} return {scope:firstFilled(scope,'Não informado.'),summary:firstFilled(summary,''),root};}
+function upsertAcompMeta(desc,meta){const root=descRoot(desc); let node=root.querySelector('[data-acomp-meta="1"]'); if(!node){node=document.createElement('section'); node.setAttribute('data-acomp-meta','1'); root.insertBefore(node,root.firstChild);} node.className='acomp-structured-meta'; node.setAttribute('data-scope',String(meta?.scope||'')); node.setAttribute('data-summary',String(meta?.summary||'')); node.setAttribute('style','display:none'); node.innerHTML=''; return root.innerHTML.trim();}
+function textToFormattedHtml(v){return esc(String(v||'')).replace(/\r\n/g,'\n').replace(/\n/g,'<br>')}
+function htmlToEditableText(html){const root=descRoot(html); root.querySelectorAll('br').forEach(br=>br.replaceWith('\n')); return (root.textContent||'').replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n').trim()}
+function parseAnyDateTs(value){const s=String(value||'').trim(); if(!s)return 0; const iso=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2})(?::(\d{2}))?)?/); if(iso){const ts=new Date(Number(iso[1]),Number(iso[2])-1,Number(iso[3]),Number(iso[4]||'0'),Number(iso[5]||'0'),Number(iso[6]||'0')).getTime(); return Number.isFinite(ts)?ts:0;} const br=s.match(/(\d{2})\/(\d{2})\/(\d{4})(?:,?\s*(\d{2}):(\d{2})(?::(\d{2}))?)?/); if(br){const ts=new Date(Number(br[3]),Number(br[2])-1,Number(br[1]),Number(br[4]||'0'),Number(br[5]||'0'),Number(br[6]||'0')).getTime(); return Number.isFinite(ts)?ts:0;} const ts=Date.parse(s); return Number.isFinite(ts)?ts:0;}
+function itemDateTs(it){return parseAnyDateTs(String(it?.data||'').slice(0,10));}
+function fieldUpdateTs(it){return Math.max(parseAnyDateTs(it?.ultima_atualizacao_real),parseAnyDateTs(it?.atualizado_em),parseAnyDateTs(it?.updated_at),parseAnyDateTs(it?.updatedAt),parseAnyDateTs(it?.ultima_atualizacao),parseAnyDateTs(it?.data_atualizacao));}
+function latestHistoryTs(it){try{const segs=descricaoSegments(it); let max=0; segs.forEach((seg,idx)=>{const ts=historySortValue(seg,idx); if(Number.isFinite(ts)&&ts>max)max=ts;}); const plainText=plain(it?.descricao||it?.pauta||it?.anotacoes||''); const matches=plainText.match(/\d{2}\/\d{2}\/\d{4}(?:,?\s*\d{2}:\d{2}(?::\d{2})?)?/g)||[]; matches.forEach(v=>{const ts=parseAnyDateTs(v); if(ts>max)max=ts;}); return max||0;}catch(e){return 0;}}
+const ACOMP_FRESH_KEY='ae-acompanhamentos-freshness-v2';
+function normKey(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+function semanticKey(it){const t=normKey(titleOf(it)||it?.titulo||it?.projeto||''); return t?('semantic:'+t):'';}
+function recordKeys(it){const keys=[]; if(it?.id)keys.push('id:'+String(it.id)); if(it?.atividade_id)keys.push('atividade:'+String(it.atividade_id)); const sk=semanticKey(it); if(sk)keys.push(sk); return [...new Set(keys)];}
+function freshnessRead(){try{return JSON.parse(localStorage.getItem(ACOMP_FRESH_KEY)||'{}')||{}}catch(e){return {}}}
+function freshnessWrite(v){try{localStorage.setItem(ACOMP_FRESH_KEY,JSON.stringify(v||{}))}catch(e){}}
+function freshnessTs(it){const map=freshnessRead(); let max=0; recordKeys(it).forEach(k=>{const v=map[k]; const ts=typeof v==='number'?v:parseAnyDateTs(v?.atualizado_em||v?.data||v?.ts||''); if(ts>max)max=ts;}); return max||0;}
+function recordFreshness(it,descricao,status){try{const ts=Math.max(Date.now(),parseAnyDateTs(today()),latestHistoryTs(Object.assign({},it,{descricao}))); const map=freshnessRead(); recordKeys(it).forEach(k=>{map[k]={ts,atualizado_em:new Date(ts).toISOString(),data:today(),status:status||'Em acompanhamento'};}); freshnessWrite(map);}catch(e){console.warn('Acompanhamentos: não foi possível registrar atualização local',e);}}
+let renderDateMemo=null;
+function effectiveUpdateTs(it){if(renderDateMemo?.has(it))return renderDateMemo.get(it);const ts=Math.max(itemDateTs(it),fieldUpdateTs(it),latestHistoryTs(it),freshnessTs(it));if(renderDateMemo)renderDateMemo.set(it,ts);return ts;}
+function effectiveUpdateDateKey(it){const ts=effectiveUpdateTs(it); if(!ts)return String(it?.data||today()).slice(0,10)||today(); const d=new Date(ts); const y=d.getFullYear(); const m=String(d.getMonth()+1).padStart(2,'0'); const day=String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`;}
+function daysSince(it){const d=effectiveUpdateDateKey(it); if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return 0; return Math.max(0,Math.floor((new Date(today()+'T00:00:00')-new Date(d+'T00:00:00'))/86400000));}
+function statusOf(it){const raw=String(it?.status_calculado||it?.status||'').trim(); const s=plain(raw); if(/aguard/i.test(s))return 'Aguardando retorno'; const d=daysSince(it); if(d>=15)return 'Atenção'; if(d>=7)return 'Precisa atualização'; if(/aten|alta/i.test(s))return 'Atenção'; if(s&&!/^(em andamento|em acompanhamento|precisa atualiza[cç][aã]o)$/i.test(s))return raw; return 'Em acompanhamento';}
+function statusClass(st){if(/aten|alta|aguard/i.test(st))return 'red'; if(/precisa|pend/i.test(st))return 'orange'; if(/concl/i.test(st))return 'green'; return 'green';}
+function isAcompanhamento(i){return /acomp/i.test(String(i.tipo||''));}
+function isArchived(i){return /arquiv|conclu|cancel|finaliz/i.test(String(i.status||''));}
+function titleOf(i){return i.projeto&&i.projeto!=='Projeto não informado'?i.projeto:i.titulo;}
+function responsibleList(v){return String(v||'').split(/(?:;|\n|,)+/).map(x=>x.trim()).filter(Boolean);}
+function initialsFromName(n){return String(n||'').split(/\s+/).filter(Boolean).slice(0,2).map(p=>p[0]).join('').toUpperCase()||'--';}
+function responsibleHtml(v){const list=responsibleList(v); if(!list.length)return '<div class="acomp-responsible-row is-empty"><span class="muted">Nenhum responsável informado</span></div>'; return list.slice(0,4).map(n=>`<div class="acomp-responsible-row"><span class="acomp-avatar">${esc(initialsFromName(n))}</span><strong>${esc(n)}</strong></div>`).join('')+(list.length>4?`<div class="acomp-more">+${list.length-4} envolvido(s)</div>`:'');}
+function cleanUpdateText(v){let p=plain(v); p=p.replace(/\b\d{2}\/\d{2}\/\d{4},?\s*\d{2}:\d{2}\s*[—-]\s*Jackeline\b/gi,' '); p=p.replace(/\bAtualizaç(?:ão|ões)\s*:/gi,' '); p=p.replace(/\bRegistro inicial\b/gi,' '); p=p.replace(/\s+/g,' ').trim(); return p;}
+function latestHistoryText(i){try{const segs=descricaoSegments(i); if(!segs.length)return ''; const rows=segs.map((html,idx)=>({html,idx,sort:historySortValue(html,idx)})).filter(r=>r.sort>0); rows.sort((a,b)=>(b.sort-a.sort)||(b.idx-a.idx)); if(!rows.length)return ''; const info=entryInfo(rows[0].html); return cleanUpdateText(info.desc||info.prox||plain(rows[0].html));}catch(e){return '';}}
+function lastUpdateText(i){const latest=latestHistoryText(i); const p=latest||cleanUpdateText(i.descricao); return p ? (p.length>135?p.slice(0,135).trim()+'...':p) : 'Registro criado manualmente.';}
+function deleteEntryNote(){return `<hr><section class="note-history-entry"><div class="note-history-entry-body"><strong>${new Date().toLocaleString('pt-BR')} — Agenda Executiva</strong><p><span class="badge red">Acompanhamento excluído</span></p><p>Projeto removido do painel de acompanhamentos.</p></div></section>`}
+const ACOMP_DELETED_KEY='ae-acompanhamentos-deleted-v1';
+function hiddenKey(i){return String(i?.atividade_id||i?.id||[i?.titulo,i?.projeto].join('|')).trim()}
+function readHidden(){try{return JSON.parse(localStorage.getItem(ACOMP_DELETED_KEY)||'{}')||{}}catch(e){return {}}}
+function writeHidden(m){try{localStorage.setItem(ACOMP_DELETED_KEY,JSON.stringify(m||{}))}catch(e){}}
+function isHiddenLocal(i){const m=readHidden(); const k=hiddenKey(i); return !!(k&&m[k])}
+// V4232: um marcador de exclusao local nao pode ocultar eternamente
+// um projeto que a API confirma estar ativo. Aguardar 20s protege uma
+// exclusao otimista em curso; depois o servidor e a fonte autoritativa.
+function reconcileHiddenWithServer(confirmed){
+  const hidden=readHidden(); let changed=false; const now=Date.now();
+  (confirmed||[]).forEach(i=>{
+    if(isArchived(i))return;
+    const key=hiddenKey(i), mark=key?hidden[key]:null;
+    if(!mark)return;
+    const at=Date.parse(mark.deleted_at||'');
+    if(!Number.isFinite(at)||now-at>=20000){delete hidden[key];changed=true;}
+  });
+  if(changed)writeHidden(hidden);
+}
+function markHiddenLocal(i){const m=readHidden(); const k=hiddenKey(i); if(k){m[k]={id:i.id,atividade_id:i.atividade_id,titulo:i.titulo,projeto:i.projeto,deleted_at:new Date().toISOString()}; writeHidden(m)}}
+function unmarkHiddenLocal(i){const m=readHidden(); const k=hiddenKey(i); if(k&&m[k]){delete m[k]; writeHidden(m)}}
+let deletingAcomp=false;
+async function deleteAcompanhamento(it,fromDetail=false){
+  if(!it||deletingAcomp)return;
+  const id=Number(acompRecordId(it)||0);
+  if(!id){alert('Não foi possível identificar o acompanhamento para exclusão.');return;}
+  const nome=titleOf(it)||it.titulo||'este acompanhamento';
+  if(!window.confirm(`Deseja excluir o acompanhamento "${nome}"?\n\nO projeto e seus registros consolidados sairão da lista ativa, mas o histórico será preservado.`))return;
+  deletingAcomp=true;
+  try{
+    if(reloadPromise)await reloadPromise;
+    const r=await api(`/api/acompanhamentos/${id}`,null,{method:'DELETE'});
+    if(!r||r.ok!==true||!r.arquivada){alert('Não foi possível confirmar a exclusão no servidor.');return;}
+    unmarkHiddenLocal(it);
+    const ids=new Set((r.arquivados_ids||[id]).map(String));
+    items=items.filter(x=>!ids.has(String(acompRecordId(x))));
+    acompCacheWrite(items);selected=null;render();
+    if(reloadPromise)await reloadPromise;
+    const ok=await reload();
+    if(!ok)alert('Exclusão registrada, mas não foi possível conferir a lista atualizada.');
+    else if(items.some(x=>ids.has(String(acompRecordId(x)))||mergeKey(x)===mergeKey(it)))alert('O servidor ainda retornou um registro deste projeto. A exclusão precisa ser revisada.');
+  }finally{deletingAcomp=false;}
+}
+
+async function concludeAcompanhamento(it){
+  if(!it)return;
+  if(window.AE_openProjectClosure){return window.AE_openProjectClosure(it);}
+  alert('O módulo de encerramento ainda está carregando. Tente novamente em alguns segundos.');
+}
+
+
+function acompRecordId(it){const raw=Number(it?.atividade_id||it?.id||0); return Number.isFinite(raw)&&raw>0?raw:0;}
+// Build 3993: Responsaveis de projeto removidos da interface; Pontos Focais passam a concentrar essa informacao.
+// Os modulos ativos sao /static/acompanhamentos-pendencias.js?v=e6a617f5f7dc93d9 e /static/acompanhamentos-focais-v2.js.
+
+function shell(){return `<div class="ae-app">${window.AE?.nav?window.AE.nav('acompanhamentos'):''}<main class="ae-main"><header class="ae-header"><div class="ae-title"><h1>Painel de Acompanhamentos</h1><p>Centralize o acompanhamento dos projetos estratégicos, decisões importantes, próximos passos e atualizações relevantes.</p></div><div class="ae-actions"><button class="btn" id="projectHistoryBtn">▣ Histórico de projetos</button><button class="btn" id="refreshAcompBtn">⟳ Atualizar dados</button><button class="btn primary" id="newAcompBtn">+ Novo acompanhamento</button></div></header><section class="grid-kpis" id="acompKpis"></section><section class="portfolio-nav panel"><div class="portfolio-nav-head"><div><span class="portfolio-eyebrow">Visão do portfólio</span><strong>Solicitações e projetos por situação</strong></div><small>Descoberta é anterior à formalização e à priorização. A classificação é definida pela Tag.</small></div><div class="portfolio-tabs" id="portfolioTabs"><button type="button" class="portfolio-tab" data-portfolio="descoberta"><span>Descoberta</span><b data-portfolio-count="descoberta">0</b></button><button type="button" class="portfolio-tab" data-portfolio="backlog"><span>Backlog</span><b data-portfolio-count="backlog">0</b></button><button type="button" class="portfolio-tab active" data-portfolio="ativo"><span>Ativos</span><b data-portfolio-count="ativo">0</b></button><button type="button" class="portfolio-tab" data-portfolio="pausado"><span>Pausados</span><b data-portfolio-count="pausado">0</b></button><button type="button" class="portfolio-tab" data-portfolio="descartado"><span>Descartados</span><b data-portfolio-count="descartado">0</b></button></div></section><div id="portfolioMilestonesSection"></div><section class="acomp-layout"><div><section class="panel"><div class="panel-body"><div class="portfolio-context"><div><span id="portfolioContextEyebrow">Projetos ativos</span><h2 id="portfolioContextTitle">Em acompanhamento</h2></div><div class="portfolio-context-actions"><span class="portfolio-context-count" id="portfolioContextCount">0 projetos</span><button type="button" class="btn primary hidden" id="newDiscoveryBtn">+ Nova solicitação</button></div></div><div class="acomp-discovery-intro hidden" id="discoveryIntro" role="note"><strong>Antes de virar projeto</strong><span>Registre o problema, os levantamentos e os próximos passos. Use <b>Histórico</b> para as reuniões e <b>Entregas e pendências</b> para as atividades da solicitação. Depois da avaliação, use <b>Classificar</b> para encaminhar ao Backlog ou aos Ativos, conforme a decisão de priorização.</span></div><div class="acomp-filters"><input class="ae-search" id="acompSearch" placeholder="Buscar nesta categoria..."><button class="filter-btn active" data-tab="todos">Todos</button><button class="filter-btn" data-tab="pendentes">Pendentes</button><button class="filter-btn" data-tab="sem_atualizacao">Sem atualização</button><button class="filter-btn" data-tab="alta">Alta prioridade</button><button class="filter-btn" data-tab="prioritario">Prioritários</button></div><div class="acomp-grid" id="acompGrid"></div></div></section></div><aside class="panel acomp-attention"><h2>Itens que precisam atenção</h2><div id="acompAttentionList"></div></aside></section>${newModal()}${tagModal()}${updateDrawer()}</main></div>`}
+function newModal(){return `<div class="ae-modal hidden" id="newAcompModal"><div class="ae-modal-backdrop" data-close="new"></div><div class="ae-modal-card"><div class="ae-modal-head"><div><h3 id="newAcompModalTitle">+ Novo acompanhamento</h3><p id="newAcompModalSubtitle">Crie um acompanhamento de projeto independente da agenda do dia.</p></div><button class="btn ghost" id="closeNewAcompBtn">Fechar</button></div><div class="ae-modal-body"><div class="form-grid"><label><span id="newAcompNameLabel">Projeto</span><input id="naProjeto" placeholder="Nome do projeto"></label><label><span>Status inicial</span><select id="naStatus"><option>Em acompanhamento</option><option>Precisa atualização</option><option>Aguardando retorno</option><option>Atenção</option></select></label><label class="full"><span>Escopo / Objetivo</span><textarea id="naEscopo" rows="4" placeholder="Descreva o objetivo deste acompanhamento..."></textarea></label><label><span>Próximo passo</span><input id="naProximo" placeholder="Qual é o próximo passo?"></label><label><span>Prazo do próximo passo</span><input id="naPrazo" type="date"></label><label class="full"><span>Observação inicial</span><textarea id="naObs" rows="4" placeholder="Informações adicionais, contexto ou observações relevantes..."></textarea></label></div><div class="acomp-info-box" id="newAcompModeHelp">Este item será salvo em <strong>Acompanhamentos</strong> como módulo independente da Agenda Executiva.</div></div><div class="ae-modal-foot"><button class="btn" id="cancelNewAcompBtn">Cancelar</button><button class="btn primary" id="saveNewAcompBtn">Criar acompanhamento</button></div></div></div>`}
+function tagModal(){return `<div class="ae-modal hidden" id="tagAcompModal"><div class="ae-modal-backdrop" data-close="tags"></div><div class="ae-modal-card acomp-tag-modal-card"><div class="ae-modal-head"><div><h3>Classificar acompanhamento</h3><p id="tagModalSubtitle">Selecione uma ou mais opções.</p></div><button class="btn ghost" id="closeTagModalBtn" type="button" aria-label="Fechar">✕</button></div><div class="ae-modal-body"><div class="acomp-tag-picker" id="acompTagPicker"></div></div><div class="ae-modal-foot"><button class="btn" id="cancelTagModalBtn" type="button">Cancelar</button><button class="btn primary" id="saveTagModalBtn" type="button">Aplicar</button></div></div></div>`}
+function updateDrawer(){return `<section class="acomp-update-inline-v3 hidden" id="acompUpdateDrawer" aria-live="polite"><div class="acomp-update-inline-head-v3"><div><span class="badge blue">Histórico</span><h3 id="acompUpdateTitle">Nova atualização</h3><p id="acompUpdateSubtitle">Registre a atualização do projeto com clareza e objetividade.</p></div><button class="mini-action" id="closeAcompUpdateBtn" type="button">Recolher</button></div><div class="acomp-update-toolbar-v3" role="toolbar" aria-label="Formatação do texto"><strong>Formatação</strong><button type="button" data-au-cmd="bold" title="Negrito (Ctrl+B)" aria-label="Negrito" aria-pressed="false"><b>B</b><span>Negrito</span></button><button type="button" data-au-cmd="italic" title="Itálico (Ctrl+I)" aria-label="Itálico" aria-pressed="false"><i>I</i><span>Itálico</span></button><button type="button" data-au-cmd="underline" title="Sublinhado (Ctrl+U)" aria-label="Sublinhado" aria-pressed="false"><u>U</u><span>Sublinhado</span></button><span class="acomp-toolbar-sep" aria-hidden="true"></span><button type="button" data-au-cmd="insertUnorderedList" title="Lista com marcadores" aria-label="Lista" aria-pressed="false"><span aria-hidden="true">•</span> Lista</button><button type="button" data-au-cmd="insertOrderedList" title="Lista numerada" aria-label="Lista numerada" aria-pressed="false"><span aria-hidden="true">1.</span> Lista numerada</button></div><div class="acomp-update-form-v3"><div class="acomp-update-row-v3"><label><span>Tipo da atualização</span><select id="auTipo"><option>Atualização geral</option><option>Decisão</option><option>Próximo passo</option><option>Risco / impedimento</option><option>Conclusão</option></select></label></div><label class="acomp-update-desc-v3"><span>Descrição</span><div id="auDesc" class="acomp-rich-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Digite a atualização e formate como em um editor de texto..."></div></label><div class="acomp-update-tip-v3">Selecione uma palavra ou trecho e aplique negrito, itálico ou sublinhado. Para listas, posicione o cursor ou selecione os itens e escolha o tipo de lista.</div><div class="acomp-update-actions-v3"><button class="btn" id="cancelAcompUpdateBtn" type="button">Cancelar</button><button class="btn primary" id="saveAcompUpdateBtn" type="button">Salvar atualização</button></div></div></section>`}
+function styles(){if($('#acompStyles'))return; document.head.insertAdjacentHTML('beforeend',`<style id="acompStyles">
+html,body{max-width:100%;overflow-x:hidden}.ae-main{min-width:0;overflow-x:hidden;padding-right:clamp(16px,2vw,32px)}.ae-header{gap:16px;align-items:flex-start}.ae-title{min-width:0}.ae-title h1{line-height:1.05}.ae-title p{max-width:920px}.ae-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;min-width:0}.grid-kpis{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.acomp-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,320px);gap:18px;align-items:start;max-width:100%}.acomp-layout>div,.panel,.panel-body{min-width:0}.acomp-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center}.acomp-filters .ae-search{flex:1 1 320px;min-width:220px;max-width:100%}.acomp-filters .filter-btn{white-space:nowrap;flex:0 0 auto}.acomp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(390px,1fr));gap:16px;min-width:0;align-items:stretch}.acomp-card{min-width:0;border:1px solid rgba(91,143,255,.3);border-radius:22px;padding:18px;background:linear-gradient(180deg,rgba(13,29,55,.9),rgba(7,16,31,.96));box-shadow:0 18px 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.03);overflow:hidden;display:flex;flex-direction:column;gap:14px}.acomp-card.attention{border-color:rgba(255,111,132,.55);box-shadow:0 0 0 1px rgba(255,111,132,.14),0 18px 36px rgba(0,0,0,.24)}.acomp-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}.acomp-card-head-left{display:flex;align-items:center;gap:9px;min-width:0}.acomp-card-top .badge{max-width:58%;white-space:normal;line-height:1.15;height:auto;min-height:24px;text-align:center}.acomp-title-row{display:flex;align-items:center;gap:12px;min-width:0}.acomp-project-icon{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:linear-gradient(145deg,rgba(33,129,255,.28),rgba(10,29,56,.75));border:1px solid rgba(91,143,255,.28);color:#8cc5ff;font-size:22px;font-weight:900}.acomp-card h3{margin:0;color:#f5f9ff;font-size:22px;line-height:1.15;overflow-wrap:anywhere}.acomp-section-label{display:block;color:#91a4bd;line-height:1.25;margin-bottom:7px;font-weight:900;text-transform:uppercase;font-size:11px;letter-spacing:.06em}.acomp-responsible-box,.acomp-update-box,.acomp-updated-box{border:1px solid rgba(145,174,207,.16);border-radius:14px;background:rgba(4,13,26,.38);padding:12px;min-width:0}.acomp-responsible-box{display:grid;gap:8px}.acomp-responsible-row{display:flex;align-items:center;gap:10px;min-width:0}.acomp-responsible-row strong{font-size:14px;color:#eaf2ff;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.acomp-responsible-row.is-empty{color:#9fb2c9}.acomp-more{font-size:12px;color:#9fb2c9;margin-left:34px}.acomp-avatar{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:linear-gradient(145deg,rgba(128,91,255,.9),rgba(70,45,145,.75));border:1px solid rgba(190,166,255,.48);box-shadow:0 6px 14px rgba(77,49,180,.2);font-size:10px;font-weight:900;color:#fff;flex:0 0 auto}.acomp-update-date{display:flex;align-items:center;gap:9px;font-size:18px;color:#f4f8ff;font-weight:800;line-height:1.2;margin-bottom:10px}.acomp-update-date .ico,.acomp-updated-box .ico{color:#4da0ff;font-size:18px}.acomp-update-text{border-top:1px solid rgba(145,174,207,.13);padding-top:10px;color:#cdd9ea;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.acomp-updated-box{display:flex;align-items:center;gap:9px;color:#f0f6ff;font-size:16px;font-weight:800}.acomp-card-actions{display:flex;gap:10px;margin-top:auto;padding-top:2px;flex-wrap:wrap}.acomp-card-actions .mini-action{min-width:0;white-space:nowrap;height:36px;border-radius:10px}.acomp-card-actions .archive{border-color:rgba(255,195,90,.55);color:#ffd66e;background:rgba(255,176,32,.08)}.acomp-card-actions .danger,.mini-action.danger{border-color:rgba(255,98,122,.48);color:#ff9cad;background:rgba(255,80,108,.08)}.btn.danger{border-color:rgba(255,98,122,.45);color:#ffb1bd;background:rgba(255,80,108,.08)}.acomp-attention{min-height:260px;min-width:0;overflow:hidden}.acomp-attention h2{font-size:22px;line-height:1.08;overflow-wrap:anywhere}.acomp-alert{border:1px solid rgba(255,195,90,.25);border-radius:14px;padding:12px;margin:0 0 10px;background:rgba(255,176,32,.08);display:grid;gap:5px;min-width:0}.acomp-alert.red{border-color:rgba(255,92,117,.38);background:rgba(255,92,117,.09)}.acomp-alert small,.acomp-alert strong{min-width:0;overflow-wrap:anywhere}.acomp-alert small{color:#b9c8dc}.acomp-info-box{padding:14px;border:1px solid rgba(66,182,245,.28);background:rgba(66,182,245,.08);border-radius:12px;color:#bfd6f3;margin-top:12px}.acomp-detail{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}.acomp-detail-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}.acomp-detail-mini{border:1px solid rgba(91,143,255,.22);border-radius:14px;padding:14px;background:rgba(8,18,34,.58);min-width:0;overflow-wrap:anywhere;display:grid;gap:10px}.acomp-detail-mini h3{margin:0}.acomp-detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.acomp-detail-head .badge{flex:0 0 auto}.acomp-detail-editor{width:100%;min-height:120px;background:rgba(5,16,31,.78);border:1px solid rgba(145,174,207,.2);color:#eef4ff;border-radius:12px;padding:12px 13px;resize:vertical;line-height:1.45}.acomp-detail-editor.small{min-height:96px}.acomp-detail-editor:focus{outline:none;border-color:rgba(77,160,255,.7);box-shadow:0 0 0 3px rgba(77,160,255,.12)}.acomp-detail-help{font-size:12px;color:#9fb2c9;line-height:1.35}.acomp-detail-save{display:flex;justify-content:flex-end}.acomp-detail-save .mini-action{min-width:140px}.acomp-history-entry{border:1px solid rgba(91,143,255,.18);border-radius:14px;padding:14px;margin:10px 0;background:rgba(7,16,31,.7);min-width:0;overflow-wrap:anywhere}.acomp-history-entry-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#9fb2c9}.acomp-history-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.acomp-history-actions .danger{border-color:rgba(255,98,122,.48);color:#ff9cad;background:rgba(255,80,108,.08)}.acomp-history-actions{display:flex;gap:8px;align-items:center}.acomp-history-actions .mini-action{height:30px;padding:0 10px}.acomp-history-text{white-space:pre-wrap;line-height:1.42;color:#e8f1ff;margin:16px 0}.acomp-history-text p{margin:.35rem 0}.acomp-history-text strong,.acomp-history-text b{font-weight:850!important;color:#f7fbff}.acomp-history-text em,.acomp-history-text i{font-style:italic}.acomp-history-text u{text-decoration:underline;text-underline-offset:2px}.acomp-update-panel h2{margin-right:36px}.acomp-update-drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:flex;justify-content:flex-end}.acomp-update-drawer.hidden{display:none}.acomp-update-panel{width:min(420px,calc(100vw - 28px));height:100%;background:rgba(8,18,34,.96);border-left:1px solid rgba(91,143,255,.25);padding:26px;overflow:auto;box-shadow:-24px 0 50px rgba(0,0,0,.35)}.acomp-update-panel label{display:grid;gap:8px;margin:16px 0}.acomp-update-panel input,.acomp-update-panel textarea,.acomp-update-panel select{width:100%;min-width:0;background:rgba(11,21,39,.88);border:1px solid rgba(145,174,207,.22);color:#e8f1ff;border-radius:12px;padding:12px 13px}.acomp-update-panel textarea{resize:vertical}@media(max-width:1680px){.acomp-grid{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}.acomp-layout{grid-template-columns:minmax(0,1fr) minmax(280px,300px)}}@media(max-width:1380px){.acomp-layout,.acomp-detail{grid-template-columns:1fr}.acomp-attention{order:2}.acomp-grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.acomp-filters .ae-search{flex-basis:100%}}@media(max-width:980px){.acomp-grid{grid-template-columns:1fr}.grid-kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.acomp-filters{display:grid;grid-template-columns:1fr 1fr}.acomp-filters .ae-search{grid-column:1/-1;min-width:0}.acomp-filters .filter-btn{white-space:normal;line-height:1.15}}@media(max-width:760px){.ae-header{display:grid}.ae-actions{justify-content:flex-start}.acomp-filters{grid-template-columns:1fr}.grid-kpis{grid-template-columns:1fr}.acomp-card{padding:14px;border-radius:18px}.acomp-card-top{display:grid}.acomp-card-top .badge{max-width:100%;justify-self:start}.acomp-title-row{align-items:flex-start}.acomp-card h3{font-size:20px}.acomp-card-actions{display:grid;grid-template-columns:1fr}.acomp-card-actions .mini-action{width:100%}.acomp-update-panel{width:100%;padding:20px}.acomp-detail-cards{grid-template-columns:1fr}}
+.acomp-focus-headline{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap}.acomp-focus-headline h2{margin:0}.acomp-focus-counter{min-width:150px;padding:14px 16px;border-radius:16px;border:1px solid rgba(91,143,255,.24);background:linear-gradient(180deg,rgba(11,22,40,.92),rgba(6,14,27,.96));display:grid;justify-items:center;gap:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}.acomp-focus-counter strong{font-size:30px;line-height:1;color:#f5f9ff}.acomp-focus-counter span{font-size:12px;color:#9fb2c9;text-transform:uppercase;letter-spacing:.06em;text-align:center}.acomp-focus-form{border:1px solid rgba(91,143,255,.16);border-radius:16px;padding:14px;background:rgba(8,18,34,.45);margin-bottom:14px}.acomp-focus-form-row{display:grid;grid-template-columns:minmax(180px,1.3fr) minmax(150px,1fr) minmax(220px,1.2fr) auto;gap:12px;align-items:end}.acomp-focus-form label{display:grid;gap:8px;min-width:0}.acomp-focus-form label span{font-size:11px;font-weight:900;color:#91a4bd;text-transform:uppercase;letter-spacing:.06em}.acomp-focus-form input{width:100%;min-width:0;background:rgba(5,16,31,.78);border:1px solid rgba(145,174,207,.2);color:#eef4ff;border-radius:12px;padding:12px 13px}.acomp-focus-form input:focus{outline:none;border-color:rgba(77,160,255,.7);box-shadow:0 0 0 3px rgba(77,160,255,.12)}.acomp-focus-form-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}.acomp-focus-form-actions .mini-action{height:42px}.acomp-focus-table{display:grid;gap:10px}.acomp-focus-row{display:grid;grid-template-columns:minmax(180px,1.25fr) minmax(140px,1fr) minmax(200px,1.2fr) auto;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid rgba(91,143,255,.14);background:rgba(7,16,31,.66)}.acomp-focus-row.acomp-focus-head{padding:0 16px;border:none;background:transparent;color:#91a4bd;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.07em}.acomp-focus-row strong{font-size:14px;color:#eef4ff}.acomp-focus-row small{display:block;color:#9fb2c9;margin-top:4px}.acomp-focus-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.acomp-focus-actions .mini-action{height:32px;padding:0 10px}.focus-cell{min-width:0;overflow-wrap:anywhere}.focus-contact{color:#cfe2ff}.focus-empty{color:#8fa2ba}.acomp-focus-table-wrap .empty{margin-top:6px}@media(max-width:1180px){.acomp-focus-form-row,.acomp-focus-row{grid-template-columns:1fr 1fr}.acomp-focus-row>div:last-child,.acomp-focus-form-actions{grid-column:1/-1;justify-content:flex-start}.acomp-focus-row.acomp-focus-head{display:none}}@media(max-width:760px){.acomp-focus-headline{flex-direction:column}.acomp-focus-counter{width:100%}.acomp-focus-form-row,.acomp-focus-row{grid-template-columns:1fr}.acomp-focus-row{padding:12px}.acomp-focus-row>div{position:relative}.acomp-focus-row[data-focal-id] .focus-cell::before{content:attr(data-label);display:block;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#91a4bd;margin-bottom:5px}.acomp-focus-actions{justify-content:stretch}.acomp-focus-actions .mini-action{flex:1 1 0}}.acomp-focus-panel{transition:border-color .2s ease,background .2s ease}.acomp-focus-panel.is-collapsed .panel-body{padding-bottom:16px}.acomp-focus-title{appearance:none;border:0;background:transparent;color:inherit;display:flex;gap:12px;align-items:flex-start;text-align:left;padding:0;cursor:pointer;min-width:0}.acomp-focus-title h2{margin:0}.acomp-focus-toggle-icon{width:34px;height:34px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:rgba(37,99,235,.18);border:1px solid rgba(91,143,255,.32);color:#a9cfff;font-weight:900;line-height:1}.acomp-focus-head-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.acomp-focus-head-actions .mini-action{height:42px;min-width:96px}.acomp-focus-collapsed-note{margin-top:12px;border:1px dashed rgba(145,174,207,.22);background:rgba(7,16,31,.42);border-radius:14px;padding:12px 14px;color:#9fb2c9;font-size:13px;line-height:1.35}.acomp-focus-panel.is-collapsed .acomp-focus-headline{margin-bottom:0}.acomp-focus-panel.is-collapsed{background:linear-gradient(180deg,rgba(14,29,52,.72),rgba(7,16,31,.8))}@media(max-width:760px){.acomp-focus-title{width:100%}.acomp-focus-head-actions{width:100%;justify-content:stretch}.acomp-focus-head-actions .mini-action,.acomp-focus-counter{flex:1 1 100%;width:100%}}
+.acomp-settings-drawer{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:90;display:flex;justify-content:flex-end}.acomp-settings-drawer.hidden{display:none}.acomp-settings-panel{width:min(420px,calc(100vw - 28px));height:100%;background:rgba(8,18,34,.97);border-left:1px solid rgba(91,143,255,.25);padding:26px;overflow:auto;box-shadow:-24px 0 50px rgba(0,0,0,.35);color:#eaf2ff}.acomp-settings-panel label{display:grid;gap:8px;margin:16px 0}.acomp-settings-panel select{width:100%;background:rgba(11,21,39,.88);border:1px solid rgba(145,174,207,.22);color:#e8f1ff;border-radius:12px;padding:12px 13px}body.light-mode{background:#f4f7fb;color:#172033}body.light-mode .ae-main{background:linear-gradient(135deg,#f6f9ff,#eef4fb 55%,#f8fbff);color:#172033}body.light-mode .ae-title h1,body.light-mode .acomp-card h3,body.light-mode .panel h2,body.light-mode .acomp-detail-mini h3,body.light-mode .acomp-settings-panel h2{color:#142033}body.light-mode .ae-title p,body.light-mode .acomp-detail-help,body.light-mode .acomp-section-label,body.light-mode .acomp-focus-row.acomp-focus-head,body.light-mode .acomp-history-entry-top{color:#5e6d82}body.light-mode .panel,body.light-mode .kpi,body.light-mode .acomp-card,body.light-mode .acomp-detail-mini,body.light-mode .acomp-attention,body.light-mode .acomp-update-box,body.light-mode .acomp-updated-box,body.light-mode .acomp-responsible-box,body.light-mode .acomp-history-entry,body.light-mode .acomp-focus-form,body.light-mode .acomp-focus-row,body.light-mode .acomp-focus-counter,body.light-mode .acomp-settings-panel{background:#ffffff;border-color:#d9e3f0;box-shadow:0 12px 28px rgba(25,42,70,.08),inset 0 1px 0 rgba(255,255,255,.8)}body.light-mode .acomp-card{background:linear-gradient(180deg,#ffffff,#f7fbff)}body.light-mode .acomp-focus-panel.is-collapsed{background:#fff}body.light-mode .acomp-update-text,body.light-mode .acomp-responsible-row strong,body.light-mode .acomp-update-date,body.light-mode .acomp-updated-box,body.light-mode .focus-contact,body.light-mode .acomp-history-text,body.light-mode .acomp-info-box{color:#223049}body.light-mode input,body.light-mode textarea,body.light-mode select,body.light-mode .ae-search,body.light-mode .acomp-detail-editor,body.light-mode .acomp-focus-form input,body.light-mode .acomp-update-panel input,body.light-mode .acomp-update-panel textarea,body.light-mode .acomp-update-panel select,body.light-mode .acomp-settings-panel select{background:#f8fbff;color:#172033;border-color:#cad7e8}body.light-mode input::placeholder,body.light-mode textarea::placeholder{color:#75859a}body.light-mode .empty,body.light-mode .focus-empty{color:#6e7e92}body.light-mode .acomp-update-panel{background:#ffffff;color:#172033;border-left-color:#d9e3f0}body.light-mode .acomp-settings-drawer,body.light-mode .acomp-update-drawer{background:rgba(20,32,51,.22)}body.light-mode .acomp-info-box{background:#eef7ff;border-color:#b9dcff}body.light-mode .acomp-collapsed-note,body.light-mode .acomp-focus-collapsed-note{background:#f8fbff;border-color:#cfdae9;color:#5e6d82}body.light-mode .mini-action:not(.danger),body.light-mode .btn:not(.primary):not(.danger),body.light-mode .filter-btn{background:#f8fbff;color:#1d2b44;border-color:#cad7e8}body.light-mode .filter-btn.active,body.light-mode .btn.primary,body.light-mode .mini-action.primary{background:linear-gradient(135deg,#2563eb,#31a8ff);color:#fff;border-color:#2d8fff}body.light-mode .badge.purple{background:#efe9ff;color:#5b3cb5;border-color:#d8c9ff}body.light-mode .badge.green{background:#e9fbf1;color:#08723d;border-color:#bceccd}body.light-mode .badge.blue{background:#eaf3ff;color:#1e5da8;border-color:#c8def8}
+
+.acomp-update-drawer-v2{z-index:120}.acomp-update-panel-v2{width:min(760px,calc(100vw - 34px));padding:28px 30px}.acomp-update-head-v2{display:grid;gap:8px;margin-bottom:18px}.acomp-update-head-v2 h2{margin:0;font-size:28px;line-height:1.05}.acomp-update-head-v2 p{margin:0;color:#b9c8dc;line-height:1.35}.acomp-update-grid-v2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.acomp-update-grid-v2 label,.acomp-update-desc-v2{display:grid;gap:8px}.acomp-update-grid-v2 label span,.acomp-update-desc-v2 span{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#91a4bd}.acomp-update-panel-v2 input,.acomp-update-panel-v2 textarea,.acomp-update-panel-v2 select{width:100%;background:rgba(5,16,31,.78);border:1px solid rgba(145,174,207,.22);color:#eef4ff;border-radius:14px;padding:13px 14px;line-height:1.45}.acomp-update-panel-v2 textarea{min-height:230px;resize:vertical}.acomp-update-panel-v2 input:focus,.acomp-update-panel-v2 textarea:focus,.acomp-update-panel-v2 select:focus{outline:none;border-color:rgba(77,160,255,.72);box-shadow:0 0 0 3px rgba(77,160,255,.13)}.acomp-update-tip-v2{border:1px solid rgba(66,182,245,.22);background:rgba(66,182,245,.08);border-radius:12px;padding:10px 12px;color:#bfd6f3;font-size:13px;line-height:1.35;margin-top:10px}.acomp-update-foot-v2{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(8,18,34,.72),rgba(8,18,34,.98));padding-top:16px;margin-top:18px}.acomp-history-card-v2{border-radius:18px;background:linear-gradient(180deg,rgba(10,22,41,.82),rgba(7,16,31,.92));border:1px solid rgba(91,143,255,.18);padding:16px 18px;margin-top:10px}.acomp-history-head-v2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}.acomp-history-title-v2{margin:12px 0 10px;color:#f5f9ff;font-size:18px;line-height:1.25}.acomp-history-card-v2 .acomp-history-text{color:#dbe7f7;line-height:1.58;display:block;-webkit-line-clamp:unset;overflow:visible;border-top:0;padding-top:0}.acomp-history-points{margin:10px 0 0 22px;padding:0;display:grid;gap:8px}.acomp-history-points li{line-height:1.5;color:#dbe7f7}.acomp-history-meta-v2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}.acomp-history-meta-v2 div{border:1px solid rgba(145,174,207,.16);border-radius:12px;padding:10px 12px;background:rgba(4,13,26,.36)}.acomp-history-meta-v2 span{display:block;color:#91a4bd;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}.acomp-history-meta-v2 strong{color:#eef4ff;font-size:14px;line-height:1.35}.acomp-history-meta-v2 em{font-style:normal;color:#9fc7ff;margin-left:8px;white-space:nowrap}.badge.amber{background:rgba(255,190,80,.18);color:#ffdb8a;border-color:rgba(255,190,80,.32)}@media(max-width:760px){.acomp-update-panel-v2{width:100%;padding:22px}.acomp-update-grid-v2{grid-template-columns:1fr}.acomp-update-panel-v2 textarea{min-height:200px}.acomp-history-head-v2{align-items:flex-start}.acomp-history-meta-v2{grid-template-columns:1fr}}
+body.light-mode .acomp-history-card-v2{background:#ffffff;border-color:#d9e3f0}body.light-mode .acomp-history-title-v2,body.light-mode .acomp-history-meta-v2 strong,body.light-mode .acomp-history-points li{color:#172033}body.light-mode .acomp-history-card-v2 .acomp-history-text{color:#26384f}body.light-mode .acomp-history-meta-v2 div{background:#f8fbff;border-color:#d9e3f0}body.light-mode .acomp-update-tip-v2{background:#eef7ff;color:#23415f;border-color:#b9dcff}
+
+
+.acomp-history-titlebar-v3{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}.acomp-history-titlebar-v3 h2{margin:0}.acomp-history-titlebar-v3 .mini-action{white-space:nowrap}.acomp-update-inline-v3{border:1px solid rgba(77,160,255,.32);border-radius:18px;background:linear-gradient(180deg,rgba(9,25,48,.86),rgba(6,15,30,.95));box-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 18px 36px rgba(0,0,0,.18);padding:16px;margin:0 0 18px}.acomp-update-inline-v3.hidden{display:none}.acomp-update-inline-head-v3{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}.acomp-update-inline-head-v3 h3{font-size:24px;margin:8px 0 4px;color:#f7fbff}.acomp-update-inline-head-v3 p{margin:0;color:#b8c7dc;line-height:1.35}.acomp-update-toolbar-v3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid rgba(145,174,207,.16);background:rgba(7,18,34,.72);border-radius:14px;padding:10px 12px;margin:12px 0 14px}.acomp-update-toolbar-v3 strong{color:#dce9fb;margin-right:4px}.acomp-update-toolbar-v3 button{border:1px solid rgba(145,174,207,.22);background:rgba(16,31,54,.85);color:#e7f1ff;border-radius:10px;padding:8px 11px;font-weight:800;cursor:pointer}.acomp-update-toolbar-v3 button:hover{border-color:rgba(77,160,255,.55);background:rgba(37,94,174,.24)}.acomp-toolbar-sep{width:1px;height:26px;background:rgba(145,174,207,.18);margin:0 2px}.acomp-rich-editor{width:100%;min-height:190px;max-height:440px;overflow:auto;border-radius:14px;border:1px solid rgba(145,174,207,.22);background:rgba(4,13,26,.72);color:#eaf2ff;padding:13px 14px;font:inherit;line-height:1.5;outline:none;white-space:normal}.acomp-rich-editor:focus{border-color:rgba(77,160,255,.72);box-shadow:0 0 0 3px rgba(77,160,255,.12)}.acomp-rich-editor:empty:before{content:attr(data-placeholder);color:rgba(184,199,220,.56);pointer-events:none}.acomp-rich-editor p{margin:0 0 8px}.acomp-rich-editor ul,.acomp-rich-editor ol{margin:6px 0 10px 24px;padding-left:16px}.acomp-rich-editor li{margin:3px 0}.acomp-rich-editor strong,.acomp-rich-editor b{font-weight:800}.acomp-rich-editor u{text-underline-offset:2px}.acomp-update-form-v3 label{display:grid;gap:7px}.acomp-update-form-v3 label > span{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#9fb2c9;font-weight:900}.acomp-update-row-v3{display:grid;gap:12px;margin-bottom:12px}.acomp-update-row-v3.two{grid-template-columns:minmax(220px,.75fr) minmax(260px,1.25fr)}.acomp-update-row-v3.three{grid-template-columns:1.2fr 1fr minmax(180px,.55fr);align-items:end}.acomp-update-form-v3 input,.acomp-update-form-v3 select,.acomp-update-form-v3 textarea{width:100%;border-radius:14px;border:1px solid rgba(145,174,207,.22);background:rgba(4,13,26,.72);color:#eaf2ff;padding:13px 14px;font:inherit;outline:none}.acomp-update-form-v3 textarea{min-height:170px;resize:vertical;line-height:1.45}.acomp-update-form-v3 input:focus,.acomp-update-form-v3 select:focus,.acomp-update-form-v3 textarea:focus{border-color:rgba(77,160,255,.72);box-shadow:0 0 0 3px rgba(77,160,255,.12)}.acomp-update-tip-v3{border:1px solid rgba(0,182,237,.25);background:rgba(0,182,237,.08);border-radius:12px;color:#cfefff;padding:10px 12px;margin:-2px 0 14px;font-size:13px;font-weight:700}.acomp-update-actions-v3{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid rgba(145,174,207,.12);padding-top:14px;margin-top:2px}.acomp-history-panel-v3 #historyList{display:grid;gap:12px}@media(max-width:1100px){.acomp-update-row-v3.two,.acomp-update-row-v3.three{grid-template-columns:1fr}.acomp-history-titlebar-v3{flex-direction:column}.acomp-update-actions-v3{justify-content:flex-start;flex-wrap:wrap}}
+.acomp-drag-handle{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(96,165,250,.28);border-radius:9px;background:rgba(24,63,118,.36);color:#9fc7ff;cursor:grab;font-size:18px;line-height:1;user-select:none}.acomp-drag-handle:active{cursor:grabbing}.acomp-card.dragging{opacity:.48;transform:scale(.985)}.acomp-card.drop-before,.acomp-card.drop-after{position:relative}.acomp-card.drop-before:before,.acomp-card.drop-after:after{content:'';position:absolute;left:10px;right:10px;height:4px;border-radius:999px;background:#4da0ff;box-shadow:0 0 0 3px rgba(77,160,255,.16);z-index:8;pointer-events:none}.acomp-card.drop-before:before{top:-10px}.acomp-card.drop-after:after{bottom:-10px}.acomp-card.is-priority{box-shadow:inset 0 3px 0 #ffb020,0 18px 42px rgba(0,0,0,.14)}.acomp-tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 2px 52px}.acomp-tag{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;border:1px solid rgba(148,163,184,.25);background:rgba(71,85,105,.2);color:#dbe7f7;font-size:10px;font-weight:900;line-height:1.15}.acomp-tag.priority{background:rgba(255,176,32,.15);border-color:rgba(255,176,32,.45);color:#ffd477}.acomp-tag.risk{background:rgba(255,92,92,.14);border-color:rgba(255,92,92,.38);color:#ffb2b2}.acomp-tag.waiting{background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.38);color:#b2d2ff}.acomp-tag.supplier{background:rgba(168,85,247,.15);border-color:rgba(168,85,247,.36);color:#ddbaff}.acomp-tag.paused{background:rgba(100,116,139,.18);border-color:rgba(148,163,184,.34);color:#d4deeb}.acomp-tag.planned{background:rgba(14,165,233,.14);border-color:rgba(56,189,248,.34);color:#b9e9ff}.acomp-tag.backlog{background:rgba(99,102,241,.14);border-color:rgba(129,140,248,.34);color:#c9ccff}.acomp-tag.low-priority{background:rgba(34,197,94,.11);border-color:rgba(74,222,128,.30);color:#b8f7cb}.acomp-tag.more{background:rgba(15,23,42,.58);color:#aebdd1}body.light-mode .acomp-tag{color:#24364e;background:#edf3fa;border-color:#cfdbea}body.light-mode .acomp-tag.priority{color:#7a4a00;background:#fff5d9;border-color:#f1cc72}body.light-mode .acomp-drag-handle{background:#eef6ff;color:#1d5d9d;border-color:#c4dcf5}
+/* v3969: posicionamento manual por ponto de insercao + classificacao Prioridade baixa */
+.acomp-card-top{align-items:flex-start;min-height:30px}
+.acomp-card-head-left{flex:1 1 auto;display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.acomp-card-top>.badge{flex:0 0 auto;max-width:48%;margin-left:auto;white-space:nowrap;min-height:22px;padding:4px 9px;font-size:10px}
+.acomp-tags{display:flex;gap:6px;flex-wrap:wrap;margin:0;min-width:0;align-items:center}
+.acomp-tag{padding:4px 9px;font-size:10px}
+.acomp-title-row{display:block;margin-top:-2px}
+.acomp-title-row h3{font-size:23px;line-height:1.12}
+.acomp-project-icon{display:none!important}
+@media(max-width:760px){.acomp-card-top{display:flex;align-items:flex-start}.acomp-card-top>.badge{max-width:55%;justify-self:auto}.acomp-card-head-left{flex-wrap:wrap}.acomp-title-row{margin-top:0}}
+.acomp-tag.dev-interno{border-color:rgba(77,160,255,.45);background:rgba(37,94,174,.2);color:#b9dcff}.acomp-tag.dev-externo{border-color:rgba(0,182,237,.45);background:rgba(0,182,237,.14);color:#b8efff}
+.acomp-tag.active-portfolio{border-color:rgba(34,197,94,.36);background:rgba(34,197,94,.12);color:#b8f7cb}.acomp-tag.discarded{border-color:rgba(244,63,94,.34);background:rgba(244,63,94,.11);color:#ffc1cb}
+.portfolio-nav{margin:0 0 16px;padding:16px 18px}.portfolio-nav-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:13px}.portfolio-nav-head>div{display:flex;flex-direction:column;gap:2px}.portfolio-nav-head strong{font-size:16px;color:#f3f7ff}.portfolio-nav-head small{color:#8799af;font-size:12px}.portfolio-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.11em;font-weight:900;color:#70b7ff}.portfolio-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.portfolio-tab{appearance:none;border:1px solid rgba(145,174,207,.22);background:rgba(5,16,31,.48);color:#c6d3e4;border-radius:13px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:inherit;font-weight:850;cursor:pointer;transition:.16s ease}.portfolio-tab:hover{border-color:rgba(77,160,255,.52);transform:translateY(-1px)}.portfolio-tab b{min-width:27px;height:27px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:rgba(148,163,184,.12);color:#d9e6f7;font-size:12px}.portfolio-tab.active{border-color:#4da0ff;background:linear-gradient(135deg,rgba(37,94,174,.34),rgba(29,78,216,.14));color:#fff;box-shadow:inset 0 0 0 1px rgba(77,160,255,.1)}.portfolio-tab.active b{background:#2f85e8;color:white}.portfolio-context{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 14px;padding-bottom:13px;border-bottom:1px solid rgba(145,174,207,.12)}.portfolio-context>div{display:flex;flex-direction:column;gap:2px}.portfolio-context span:first-child{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:900;color:#7891ad}.portfolio-context h2{margin:0;color:#f0f5fc;font-size:17px}.portfolio-context-count{font-size:12px;font-weight:850;color:#8fbff3;background:rgba(37,94,174,.16);border:1px solid rgba(77,160,255,.2);border-radius:999px;padding:6px 10px}.acomp-card.portfolio-descartado{opacity:.72}.acomp-card.portfolio-pausado{border-style:dashed}@media(max-width:760px){.portfolio-tabs{grid-template-columns:1fr 1fr}.portfolio-nav-head{align-items:flex-start;flex-direction:column}.portfolio-nav-head small{display:none}.portfolio-context{align-items:flex-start;flex-direction:column}}
+body.light-mode .portfolio-nav-head strong,body.light-mode .portfolio-context h2{color:#20324a}body.light-mode .portfolio-tab{background:#f6f9fd;color:#3b4b60;border-color:#d8e2ee}body.light-mode .portfolio-tab.active{background:#e8f3ff;color:#154e87;border-color:#91c7f8}body.light-mode .portfolio-context-count{color:#1e5f9e;background:#eef7ff;border-color:#cbe4fb}
+
+.acomp-tag-modal-card{width:min(480px,calc(100vw - 28px))}.acomp-tag-modal-card .ae-modal-head{padding-bottom:14px}.acomp-tag-modal-card .ae-modal-body{padding-top:8px;padding-bottom:18px}.acomp-tag-picker{display:flex;flex-wrap:wrap;gap:9px}.acomp-tag-option{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid rgba(145,174,207,.2);border-radius:999px;background:rgba(7,18,34,.62);cursor:pointer;transition:.16s ease;user-select:none}.acomp-tag-option:hover{border-color:rgba(77,160,255,.5);background:rgba(37,94,174,.12)}.acomp-tag-option.is-selected{border-color:#4da0ff;background:rgba(37,94,174,.28);box-shadow:0 0 0 2px rgba(77,160,255,.1)}.acomp-tag-option input{position:absolute;opacity:0;pointer-events:none}.acomp-tag-option-text{display:block}.acomp-tag-option-text strong{color:#eef5ff;font-size:13px}.acomp-tag-option-text small{display:none}.acomp-tag-option.is-selected .acomp-tag-option-text strong:before{content:'✓ ';color:#7ec1ff}.acomp-tag-empty{display:none}@media(max-width:640px){.acomp-tags{margin-left:0}.acomp-tag-picker{display:grid;grid-template-columns:1fr 1fr}.acomp-tag-option{justify-content:center;border-radius:12px;padding:11px 8px}.acomp-tag-option-text strong{font-size:12px}}
+</style>`)}
+let items=[], tab='todos', portfolio='ativo', newItemPortfolio='ativo', selected=null, editingHistoryIndex=null, focalPointEditingId=null, pendingEditingId=null, dragKey='', tagEditingItem=null; const focalPointsMap=new Map(); const pendingMap=new Map();
+function mergeKey(it){return semanticKey(it)||('id:'+String(it?.id||it?.atividade_id||titleOf(it)||Math.random()));}
+function mergeBetterItem(a,b){if(!a)return b; if(!b)return a; const ta=effectiveUpdateTs(a), tb=effectiveUpdateTs(b); const winner=tb>ta?b:a; const other=tb>ta?a:b; const merged=Object.assign({},other,winner); if(ta===tb){merged.descricao=String(winner.descricao||'').length>=String(other.descricao||'').length?winner.descricao:other.descricao; merged.atualizado_em=winner.atualizado_em||other.atualizado_em;}
+  const d=daysSince(merged); const raw=String(merged.status||''); if(d<7 && /precisa atualiza/i.test(raw))merged.status='Em acompanhamento'; return merged;}
+function mergeAcompLists(primary,secondary){const map=new Map(); [...(secondary||[]),...(primary||[])].filter(Boolean).forEach(it=>{const n=normalizeItem(it); const k=mergeKey(n); map.set(k,mergeBetterItem(map.get(k),n));}); return [...map.values()];}
+function painelId(it){const value=Number(it?.atividade_id||it?.id||0); return Number.isFinite(value)&&value>0?value:0;}
+const PORTFOLIO_TAGS=[
+  {key:'descoberta',name:'Descoberta',label:'Descoberta',title:'Solicitações em descoberta',description:'Solicitações em levantamento; ainda não são projetos oficiais nem foram priorizadas.'},
+  {key:'ativo',name:'Ativo',label:'Ativos',title:'Em acompanhamento',description:'Projetos em execução ou acompanhamento ativo.'},
+  {key:'backlog',name:'Backlog',label:'Backlog',title:'Aguardando priorização',description:'Projetos registrados para priorização futura.'},
+  {key:'pausado',name:'Pausado',label:'Pausados',title:'Temporariamente pausados',description:'Projetos interrompidos temporariamente.'},
+  {key:'descartado',name:'Descartado',label:'Descartados',title:'Fora da carteira ativa',description:'Projetos retirados da carteira sem exclusão do histórico.'}
+];
+const PORTFOLIO_TAG_NAMES=new Set(PORTFOLIO_TAGS.map(x=>x.name.toLocaleLowerCase('pt-BR')));
+const PREDEFINED_TAGS=[
+  {name:'Descoberta',description:'Solicitação em levantamento, antes da formalização e priorização.',portfolio:true},
+  {name:'Ativo',description:'Projeto em execução ou acompanhamento ativo.',portfolio:true},
+  {name:'Backlog',description:'Projeto registrado para priorização futura.',portfolio:true},
+  {name:'Pausado',description:'Projeto temporariamente interrompido.',portfolio:true},
+  {name:'Descartado',description:'Projeto retirado da carteira ativa, preservando o histórico.',portfolio:true},
+  {name:'Prioritário',description:'Demanda com prioridade de acompanhamento.'},
+  {name:'Prioridade baixa',description:'Demanda de menor urgência no momento.'},
+  {name:'Risco',description:'Possui risco ou impedimento relevante.'},
+  {name:'Aguardando retorno',description:'Depende de retorno interno ou externo.'},
+  {name:'Fornecedor',description:'Existe ação ou dependência de fornecedor.'},
+  {name:'Decisão pendente',description:'Necessita decisão para avançar.'},
+  {name:'Bloqueado',description:'Não pode avançar no momento.'},
+  {name:'Planejado',description:'Acompanhamento previsto e ainda não iniciado.'},
+  {name:'Dev interno',description:'Desenvolvimento realizado pela equipe interna.'},
+  {name:'Dev Externo',description:'Desenvolvimento realizado por fornecedor ou parceiro externo.'}
+];
+function tagList(it){return Array.isArray(it?.tags)?it.tags.map(x=>String(x||'').trim()).filter(Boolean):[];}
+function hasTag(it,name){const wanted=String(name||'').toLocaleLowerCase('pt-BR'); return tagList(it).some(t=>t.toLocaleLowerCase('pt-BR')===wanted);}
+function portfolioBucket(it){if(hasTag(it,'Descoberta'))return 'descoberta'; if(hasTag(it,'Descartado'))return 'descartado'; if(hasTag(it,'Pausado'))return 'pausado'; if(hasTag(it,'Backlog'))return 'backlog'; return 'ativo';}
+function portfolioInfo(key=portfolio){return PORTFOLIO_TAGS.find(x=>x.key===key)||PORTFOLIO_TAGS[0];}
+function ensurePortfolioTag(tags){const clean=(tags||[]).filter(Boolean); if(clean.some(t=>PORTFOLIO_TAG_NAMES.has(String(t).toLocaleLowerCase('pt-BR'))))return clean; return ['Ativo',...clean];}
+function priorityTagRank(it){if(hasTag(it,'Prioritário'))return 0; if(hasTag(it,'Prioridade baixa'))return 1; return 2;}
+function tagDisplayRank(tag){const t=String(tag||'').toLocaleLowerCase('pt-BR'); if(PORTFOLIO_TAG_NAMES.has(t))return 0; if(t==='prioritário')return 1; if(t==='prioridade baixa')return 2; return 3;}
+function tagClass(tag){const t=String(tag||'').toLowerCase(); if(t.includes('prioridade baixa'))return 'low-priority'; if(t.includes('prior'))return 'priority'; if(t.includes('risco')||t.includes('bloque'))return 'risk'; if(t.includes('aguard'))return 'waiting'; if(t.includes('fornecedor'))return 'supplier'; if(t.includes('descoberta'))return 'discovery'; if(t.includes('descart'))return 'discarded'; if(t==='ativo')return 'active-portfolio'; if(t.includes('pausado'))return 'paused'; if(t.includes('planejado'))return 'planned'; if(t.includes('backlog'))return 'backlog'; if(t.includes('dev interno'))return 'dev-interno'; if(t.includes('dev externo'))return 'dev-externo'; return 'default';}
+function tagsHtml(it){const tags=tagList(it).filter(t=>PREDEFINED_TAGS.some(p=>p.name.toLocaleLowerCase('pt-BR')===t.toLocaleLowerCase('pt-BR'))).sort((a,b)=>tagDisplayRank(a)-tagDisplayRank(b)); if(!tags.length)return ''; return `<div class="acomp-tags">${tags.slice(0,3).map(t=>`<span class="acomp-tag ${tagClass(t)}">${esc(t)}</span>`).join('')}${tags.length>3?`<span class="acomp-tag more">+${tags.length-3}</span>`:''}</div>`;}
+function closeTagModal(){tagEditingItem=null; $('#tagAcompModal')?.classList.add('hidden');}
+function renderTagPicker(){const currentTags=ensurePortfolioTag(tagList(tagEditingItem)); const current=new Set(currentTags.map(t=>t.toLocaleLowerCase('pt-BR'))); const picker=$('#acompTagPicker'); if(!picker)return; picker.innerHTML=PREDEFINED_TAGS.map(tag=>{const checked=current.has(tag.name.toLocaleLowerCase('pt-BR')); return `<label class="acomp-tag-option ${checked?'is-selected':''}" data-tag-option data-portfolio-option="${tag.portfolio?'1':'0'}"><input type="checkbox" value="${esc(tag.name)}" ${checked?'checked':''}><span class="acomp-tag-option-text"><strong>${esc(tag.name)}</strong><small>${esc(tag.description)}</small></span></label>`}).join(''); $$('[data-tag-option]',picker).forEach(label=>label.addEventListener('change',()=>{const input=$('input',label); if(label.dataset.portfolioOption==='1'&&input?.checked){$$('[data-tag-option][data-portfolio-option="1"]',picker).forEach(other=>{if(other!==label){const oi=$('input',other); if(oi)oi.checked=false; other.classList.remove('is-selected');}});} label.classList.toggle('is-selected',!!input?.checked);}));}
+function editTags(it){tagEditingItem=it; $('#tagModalSubtitle').textContent=titleOf(it); renderTagPicker(); $('#tagAcompModal')?.classList.remove('hidden');}
+async function saveSelectedTags(){if(!tagEditingItem)return; const id=painelId(tagEditingItem); if(!id){alert('Não foi possível identificar este acompanhamento.');return;} const tags=ensurePortfolioTag($$('#acompTagPicker input:checked').map(input=>input.value)); const btn=$('#saveTagModalBtn'); if(btn){btn.disabled=true;btn.textContent='Salvando...';} try{const r=await api(`/api/acompanhamentos/${id}/tags`,null,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tags})}); if(!r||r.ok!==true){alert('Não foi possível salvar as tags.');return;} items=items.map(x=>painelId(x)===id?Object.assign({},x,{tags:r.tags||tags}):x); acompCacheWrite(items); closeTagModal(); render();}finally{if(btn){btn.disabled=false;btn.textContent='Aplicar';}}}
+async function fetchPainelPreferences(){return await api('/api/acompanhamentos/painel-preferencias',null,{timeoutMs:60000});}
+function applyPainelPreferences(baseItems,r){const map=new Map(((r&&r.items)||[]).map(p=>[Number(p.acompanhamento_id||0),p])); const next=(baseItems||[]).map(it=>{const p=map.get(painelId(it)); return p?Object.assign({},it,{ordem_painel:Number(p.ordem||0),tags:Array.isArray(p.tags)?p.tags:[]}):Object.assign({},it,{ordem_painel:Number(it.ordem_painel||0),tags:tagList(it)});}); next.sort((a,b)=>{const ao=Number(a.ordem_painel||0),bo=Number(b.ordem_painel||0); if(ao&&bo&&ao!==bo)return ao-bo; if(ao&&!bo)return -1; if(!ao&&bo)return 1; return titleOf(a).localeCompare(titleOf(b),'pt-BR',{sensitivity:'base'});}); return next;}
+async function loadPainelPreferences(){const r=await fetchPainelPreferences(); items=applyPainelPreferences(items,r);}
+async function savePanelOrder(){const ids=items.map(painelId).filter(Boolean); if(!ids.length)return; const r=await api('/api/acompanhamentos/painel-reordenar',null,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids})}); if(!r||r.ok!==true)alert('A nova ordem foi aplicada na tela, mas não pôde ser salva no banco.');}
+function clearDropIndicators(grid){$$('.acomp-card.drop-before,.acomp-card.drop-after',grid).forEach(card=>card.classList.remove('drop-before','drop-after'));}
+function bindCardDrag(list){
+  const grid=$('#acompGrid'); if(!grid)return;
+  const canReorder=tab==='todos'&&!($('#acompSearch')?.value||'').trim();
+  $$('.acomp-drag-handle',grid).forEach(handle=>{
+    handle.style.display=canReorder?'inline-flex':'none';
+    handle.addEventListener('dragstart',e=>{
+      if(!canReorder){e.preventDefault();return;}
+      dragKey=handle.dataset.dragKey||'';
+      handle.closest('.acomp-card')?.classList.add('dragging');
+      e.dataTransfer.effectAllowed='move';
+      e.dataTransfer.setData('text/plain',dragKey);
+    });
+    handle.addEventListener('dragend',()=>{
+      handle.closest('.acomp-card')?.classList.remove('dragging');
+      clearDropIndicators(grid);
+      dragKey='';
+    });
+  });
+  $$('.acomp-card',grid).forEach(card=>{
+    card.addEventListener('dragover',e=>{
+      if(!dragKey||!canReorder||card.dataset.key===dragKey)return;
+      e.preventDefault();
+      clearDropIndicators(grid);
+      const rect=card.getBoundingClientRect();
+      const position=e.clientY < rect.top + rect.height/2 ? 'before' : 'after';
+      card.classList.add(position==='before'?'drop-before':'drop-after');
+      card.dataset.dropPosition=position;
+      e.dataTransfer.dropEffect='move';
+    });
+    card.addEventListener('dragleave',e=>{
+      if(card.contains(e.relatedTarget))return;
+      card.classList.remove('drop-before','drop-after');
+      delete card.dataset.dropPosition;
+    });
+    card.addEventListener('drop',async e=>{
+      if(!dragKey||!canReorder)return;
+      e.preventDefault();
+      const targetKey=card.dataset.key||'';
+      const position=card.dataset.dropPosition||'before';
+      clearDropIndicators(grid);
+      if(!targetKey||targetKey===dragKey)return;
+      const from=items.findIndex(x=>String(painelId(x))===dragKey);
+      if(from<0)return;
+      const moved=items.splice(from,1)[0];
+      let targetIndex=items.findIndex(x=>String(painelId(x))===targetKey);
+      if(targetIndex<0){items.splice(from,0,moved);return;}
+      if(position==='after')targetIndex+=1;
+      items.splice(targetIndex,0,moved);
+      items=items.map((x,idx)=>Object.assign({},x,{ordem_painel:idx+1}));
+      acompCacheWrite(items);
+      render();
+      await savePanelOrder();
+    });
+  });
+}
+
+async function fetchItems(){
+  // Build 3991: o backend e a fonte autoritativa. Cache local e usado somente
+  // como contingencia quando a API realmente falha; nunca e mesclado com uma
+  // resposta valida, evitando ressuscitar cards excluidos/arquivados.
+  let r=await api('/api/acompanhamentos/listar',null,{timeoutMs:60000});
+  if(r&&r.ok===true){
+    const raw=(r.items||r.atividades||[]);
+    const confirmed=raw.map(normalizeItem).map(i=>Object.assign(i,{tipo:'Acompanhamento'})).filter(i=>!isArchived(i));
+    reconcileHiddenWithServer(confirmed);
+    return confirmed.filter(i=>!isHiddenLocal(i)).sort((a,b)=>titleOf(a).localeCompare(titleOf(b),'pt-BR',{sensitivity:'base'}));
+  }
+  throw new Error('Não foi possível consultar os acompanhamentos.');
+}
+function filtered(bucket=portfolio){const currentBucket=PORTFOLIO_TAGS.some(x=>x.key===bucket)?bucket:'ativo'; const q=($('#acompSearch')?.value||'').toLowerCase().trim(); const list=items.filter(i=>{if(portfolioBucket(i)!==currentBucket)return false; const st=statusOf(i), d=daysSince(i); if(tab==='pendentes'&&!/(pend|aguard|precisa|aten)/i.test(st))return false; if(tab==='sem_atualizacao'&&d<7)return false; if(tab==='alta'&&d<15&&!/aten|alta|aguard/i.test(st))return false; if(tab==='prioritario'&&!hasTag(i,'Prioritário'))return false; if(!q)return true; const hay=`${i.titulo} ${i.projeto} ${i.responsaveis} ${i.status} ${tagList(i).join(' ')} ${plain(i.descricao)}`.toLowerCase(); return !q||hay.includes(q);}); return list.sort((a,b)=>{const pr=priorityTagRank(a)-priorityTagRank(b); if(pr!==0)return pr; const ao=Number(a.ordem_painel||0),bo=Number(b.ordem_painel||0); if(ao&&bo&&ao!==bo)return ao-bo; if(ao&&!bo)return -1; if(!ao&&bo)return 1; return titleOf(a).localeCompare(titleOf(b),'pt-BR',{sensitivity:'base'});});}
+let portfolioReady=false, portfolioLoading=false, portfolioError=false;
+function render(requestedPortfolio=portfolio){if(!$('#acompGrid'))return;renderDateMemo=new WeakMap();try{renderPortfolio(requestedPortfolio);}finally{renderDateMemo=null;}}
+function renderPortfolio(requestedPortfolio=portfolio){const currentPortfolio=PORTFOLIO_TAGS.some(x=>x.key===requestedPortfolio)?requestedPortfolio:'ativo'; portfolio=currentPortfolio; if(!portfolioReady){$$('[data-portfolio]').forEach(btn=>{const active=btn.dataset.portfolio===currentPortfolio;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',String(active));});const grid=$('#acompGrid');grid.setAttribute('aria-busy',String(!portfolioError));grid.innerHTML=`<div class="empty" role="status">${portfolioError?'Não foi possível carregar a carteira e suas classificações. Clique em Atualizar para tentar novamente.':'Carregando projetos e classificações...'}</div>`;return;}$('#acompGrid').setAttribute('aria-busy','false');const list=filtered(currentPortfolio); const activeItems=items.filter(i=>portfolioBucket(i)==='ativo'); const upd=activeItems.filter(i=>daysSince(i)>=7).length; const high=activeItems.filter(i=>daysSince(i)>=15||/aten|aguard/i.test(statusOf(i))).length; $('#acompKpis').innerHTML=[['Projetos ativos',activeItems.length,'acompanhamentos','▣'],['Precisa atualização',upd,'há mais de 7 dias','!'],['Decisões pendentes',activeItems.filter(i=>/decis/i.test(plain(i.descricao))).length,'registradas','✓'],['Em atenção',high,'prioridade alta','⚑']].map(k=>`<div class="kpi"><div class="icon">${k[3]}</div><div><span>${k[0]}</span><strong>${k[1]}</strong><small>${k[2]}</small></div></div>`).join(''); const counts={descoberta:0,backlog:0,ativo:0,pausado:0,descartado:0}; items.forEach(i=>{const k=portfolioBucket(i); counts[k]=(counts[k]||0)+1;}); Object.entries(counts).forEach(([k,v])=>{const el=$(`[data-portfolio-count="${k}"]`); if(el)el.textContent=String(v);}); $$('[data-portfolio]').forEach(btn=>{const isCurrent=btn.dataset.portfolio===currentPortfolio; btn.classList.toggle('active',isCurrent); btn.setAttribute('aria-selected',isCurrent?'true':'false');}); const pinfo=portfolioInfo(currentPortfolio); const portfolioBase=items.filter(i=>portfolioBucket(i)===currentPortfolio); if($('#portfolioContextEyebrow'))$('#portfolioContextEyebrow').textContent=currentPortfolio==='descoberta'?'Solicitações / pré-projetos':`Projetos ${pinfo.label.toLowerCase()}`; if($('#portfolioContextTitle'))$('#portfolioContextTitle').textContent=pinfo.title; if($('#portfolioContextCount'))$('#portfolioContextCount').textContent=`${portfolioBase.length} ${currentPortfolio==='descoberta'?(portfolioBase.length===1?'solicitação':'solicitações'):(portfolioBase.length===1?'projeto':'projetos')}`; const discoveryButton=$('#newDiscoveryBtn'); if(discoveryButton)discoveryButton.classList.toggle('hidden',currentPortfolio!=='descoberta'); const discoveryIntro=$('#discoveryIntro'); if(discoveryIntro)discoveryIntro.classList.toggle('hidden',currentPortfolio!=='descoberta'); $('#acompGrid').innerHTML=list.map((i,idx)=>{const st=statusOf(i), d=daysSince(i), key=String(painelId(i)),bucket=portfolioBucket(i); return `<article class="acomp-card portfolio-${bucket} ${(d>=15||/aten|aguard/i.test(st))?'attention':''} ${hasTag(i,'Prioritário')?'is-priority':''}" data-i="${idx}" data-key="${esc(key)}"><div class="acomp-card-top"><div class="acomp-card-head-left"><span class="acomp-drag-handle" draggable="true" data-drag-key="${esc(key)}" title="Arraste para mudar a posição">⠿</span>${tagsHtml(i)}</div><span class="badge ${statusClass(st)}">${esc(bucket==='descoberta'&&st==='Em acompanhamento'?'Em descoberta':st)}</span></div><div class="acomp-title-row"><h3>${esc(titleOf(i))}</h3></div><div><span class="acomp-section-label">Última atualização</span><div class="acomp-update-box"><div class="acomp-update-date"><span class="ico">▣</span><span>${esc(fmt(effectiveUpdateDateKey(i)))}${i.hora?', '+esc(String(i.hora).slice(0,5)):''}</span></div><div class="acomp-update-text">${esc(lastUpdateText(i))}</div></div></div><div><span class="acomp-section-label">Atualizado</span><div class="acomp-updated-box"><span class="ico">◷</span><span>${d===0?'Hoje':'Há '+d+' dia(s)'}</span></div></div><div class="acomp-card-actions"><button class="mini-action primary" data-act="open">Abrir</button><button class="mini-action" data-act="update">Atualizar</button><button class="mini-action" data-act="tags">Classificar</button><button class="mini-action danger" data-act="delete">Excluir</button></div></article>`}).join('')||`<div class="empty">${currentPortfolio==='descoberta'?'Nenhuma solicitação em <strong>Descoberta</strong>. Clique em <strong>Nova solicitação</strong> para registrar uma demanda.':`Nenhum projeto em <strong>${esc(pinfo.label)}</strong> com os filtros atuais.`}</div>`; const attention=(currentPortfolio==='ativo'?portfolioBase:[]).filter(i=>daysSince(i)>=7||/aten|aguard|precisa/i.test(statusOf(i))).slice(0,6); $('#acompAttentionList').innerHTML=attention.map((i,idx)=>`<div class="acomp-alert ${daysSince(i)>=15?'red':''}"><strong>${esc(titleOf(i))}</strong><small>${esc(statusOf(i))}</small><small>${daysSince(i)===0?'Atualizado hoje':'Há '+daysSince(i)+' dia(s) sem atualização'}</small><button class="mini-action primary" data-att="${idx}">Abrir acompanhamento</button></div>`).join('')||`<div class="empty">${currentPortfolio==='ativo'?'Nenhum projeto ativo precisa de atenção.':'Indicadores de atenção são exibidos apenas para projetos ativos.'}</div>`; $$('#acompGrid [data-act]').forEach(btn=>btn.onclick=e=>{e.stopPropagation(); const it=list[Number(btn.closest('[data-i]').dataset.i)]; const act=btn.dataset.act; if(act==='open')detail(it); if(act==='update'){detail(it); setTimeout(()=>openUpdate(it),80);} if(act==='tags')editTags(it); if(act==='delete')deleteAcompanhamento(it,false);}); $$('#acompAttentionList [data-att]').forEach(btn=>btn.onclick=()=>detail(attention[Number(btn.dataset.att)])); bindCardDrag(list);}
+let reloadPromise=null;
+function reload(){
+  if(reloadPromise)return reloadPromise;
+  portfolioLoading=true;portfolioError=false;
+  if(!portfolioReady)render(portfolio);
+  reloadPromise=(async()=>{
+    try{
+      const [next,prefs]=await Promise.all([fetchItems(),fetchPainelPreferences()]);
+      if(!prefs||prefs.ok!==true||!Array.isArray(prefs.items))throw new Error('Classificações indisponíveis');
+      items=applyPainelPreferences(next,prefs);
+      portfolioReady=true;
+      acompCacheWrite(items);
+      render(portfolio);
+      if($('#acompGrid'))setTimeout(()=>{if($('#acompGrid'))window.AE_renderPortfolioPMO?.();},200);
+      return true;
+    }catch(e){
+      console.warn('Falha ao atualizar carteira',e);portfolioError=true;
+      if(!portfolioReady)render(portfolio);else if($('#acompGrid'))alert('Não foi possível atualizar a carteira. Os dados já carregados foram mantidos.');
+      return false;
+    }finally{portfolioLoading=false;document.querySelector('.ae-loading')?.classList.add('hidden');}
+  })().finally(()=>{reloadPromise=null;});
+  return reloadPromise;
+}
+function returnToAcompanhamentosList(){window.location.assign('/acompanhamentos?carteira='+encodeURIComponent(portfolio));}
+
+const AE_DASHBOARD_TTL_MS=45000;
+const aeDashboardCache=new Map();
+function dashboardCacheKey(id){return Number(id||0);}
+function cacheDashboardData(id,data){if(!id||!data)return;aeDashboardCache.set(dashboardCacheKey(id),{data,at:Date.now(),used:new Set()});}
+function getDashboardCache(id){const rec=aeDashboardCache.get(dashboardCacheKey(id));if(!rec)return null;if(Date.now()-rec.at>AE_DASHBOARD_TTL_MS){aeDashboardCache.delete(dashboardCacheKey(id));return null;}return rec;}
+window.AE_invalidateAcompanhamentoDashboard=function(id){if(id)aeDashboardCache.delete(dashboardCacheKey(id));else aeDashboardCache.clear();};
+window.AE_takeAcompanhamentoDashboardSection=function(id,section){const rec=getDashboardCache(id);if(!rec||rec.used.has(section))return null;const d=rec.data||{};let out=null;if(section==='saude')out=d.saude||null;else if(section==='marcos')out=d.marcos||null;else if(section==='pendencias')out=d.pendencias||null;else if(section==='pontos_focais')out={items:d.pontos_focais||[],total:(d.pontos_focais||[]).length};else if(section==='governanca')out={riscos:d.riscos||[],decisoes:d.decisoes||[],dependencias:d.dependencias||[],marcos:d.marcos?.items||[],pendencias:d.pendencias?.items||[]};if(out)rec.used.add(section);return out;};
+function dashboardSkeleton(title,lines=2){return `<section class="panel ae-dashboard-skeleton"><div class="panel-body"><div class="ae-sk-title">${esc(title)}</div>${Array.from({length:lines},()=>'<div class="ae-sk-line"></div>').join('')}</div></section>`;}
+async function preloadAcompanhamentoDashboard(id){const cached=getDashboardCache(id);if(cached){cached.used.clear();return cached.data;}const r=await fetch(`/api/acompanhamentos/${id}/dashboard?_=${Date.now()}`,{cache:'no-store'});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.detail||`Erro ${r.status}`);cacheDashboardData(id,data);return data;}
+
+
+function ensureDashboardSkeletonStyles(){if(document.getElementById('aeDashboardSkeletonStyles'))return;const st=document.createElement('style');st.id='aeDashboardSkeletonStyles';st.textContent=`.ae-dashboard-skeleton{overflow:hidden}.ae-sk-title{font-size:12px;font-weight:800;color:#91a4bf;margin-bottom:12px}.ae-sk-line{height:12px;border-radius:999px;margin:9px 0;background:linear-gradient(90deg,rgba(67,97,135,.16),rgba(96,136,188,.34),rgba(67,97,135,.16));background-size:220% 100%;animation:aeSk 1.25s ease-in-out infinite}.ae-sk-line:nth-child(2){width:82%}.ae-sk-line:nth-child(3){width:64%}@keyframes aeSk{0%{background-position:100% 0}100%{background-position:-100% 0}}.light-mode .ae-sk-line{background:linear-gradient(90deg,#eef3f9,#dfe8f3,#eef3f9);background-size:220% 100%}@media(prefers-reduced-motion:reduce){.ae-sk-line{animation:none}}`;document.head.appendChild(st);}
+
+function detail(it){const isDiscovery=portfolioBucket(it)==='descoberta'; const key=String(acompRecordId(it)||''); if(historyDateProjectKey!==key){historyDateProjectKey=key;historyDateFrom='';historyDateTo='';}selected=it; pendingEditingId=null; window.__ACOMP_SELECTED=selected; window.__ACOMP_SELECTED_ID=acompRecordId(it); window.AE_CURRENT_ACOMPANHAMENTO={id:acompRecordId(it),atividade_id:acompRecordId(it),titulo:String(it?.titulo||''),projeto:String(it?.projeto||'')}; focalPointEditingId=null; const meta=readAcompMeta(it); const resumoBase=meta.summary||`${daysSince(it)} dia(s) desde a última atualização.`; $('.ae-main').innerHTML=`<header class="ae-header"><div class="ae-title"><p><button class="btn ghost small" id="backBtn" data-acomp-back="1">← Voltar</button> Acompanhamentos › ${esc(titleOf(it))}</p><h1>${esc(titleOf(it))}</h1><p>${esc(it.titulo)}</p></div><div class="ae-actions"><button class="btn" id="renameProjectBtn" type="button">Editar nome</button><button class="btn" id="executiveReportBtn">▤ Gerar report executivo</button>${isDiscovery?'':'<button class="btn" id="completeProjectBtn">✓ Concluir projeto</button>'}<button class="btn danger" id="deleteBtn">${isDiscovery?'Excluir solicitação':'Excluir projeto'}</button></div></header><section class="acomp-detail"><div><section class="panel"><div class="panel-body"><span class="badge purple">${isDiscovery?'Solicitação · Descoberta':'Acompanhamento'}</span> <span class="badge ${statusClass(statusOf(it))}">${esc(statusOf(it))}</span><div class="acomp-detail-cards"><div class="acomp-detail-mini"><div class="acomp-detail-head"><h3>Escopo</h3><span class="badge blue">Editável</span></div><textarea id="detailScope" class="acomp-detail-editor" rows="6" placeholder="Descreva o escopo do acompanhamento...">${esc(meta.scope||'')}</textarea><div class="acomp-detail-help">Deixe aqui somente o escopo/objetivo do projeto, sem data, hora ou próximos passos.</div><div class="acomp-detail-save"><button class="mini-action primary" data-save-detail="scope">Salvar escopo</button></div></div><div class="acomp-detail-mini"><div class="acomp-detail-head"><h3>Resumo</h3><span class="badge blue">Editável</span></div><textarea id="detailResumo" class="acomp-detail-editor" rows="6" placeholder="Registre um resumo objetivo do acompanhamento...">${esc(resumoBase)}</textarea><div class="acomp-detail-help">Use este campo para deixar um resumo executivo do acompanhamento.</div><div class="acomp-detail-save"><button class="mini-action primary" data-save-detail="summary">Salvar resumo</button></div></div></div></div></section><div id="healthSection"></div><div id="milestonesSection"></div><div id="risksSection"></div><div id="decisionsSection"></div><div id="dependenciesSection"></div><div id="focalPointsSection"></div><div id="pendingSection"></div><section class="panel acomp-history-panel-v3"><div class="panel-body"><div class="acomp-history-titlebar-v3"><div><h2>Histórico de atualizações</h2><p class="acomp-detail-help">Atualize o projeto diretamente nesta página. O editor abaixo substitui a antiga barra lateral.</p></div><button class="mini-action primary" id="historyInlineNewBtn" type="button">+ Nova atualização</button></div>${updateDrawer()}<div class="acomp-history-filter-v4224" role="group" aria-label="Filtrar atualizações por período"><div class="acomp-history-filter-fields-v4224"><label for="historyDateFrom"><span>Atualizações de</span><input type="date" id="historyDateFrom" aria-label="Data inicial das atualizações" value="${esc(historyDateFrom)}"></label><label for="historyDateTo"><span>Até</span><input type="date" id="historyDateTo" aria-label="Data final das atualizações" value="${esc(historyDateTo)}"></label><button type="button" class="mini-action acomp-history-filter-clear-v4224" id="historyClearDates">Limpar filtro</button></div><div class="acomp-history-filter-summary-v4224"><span id="historyDateCount" role="status" aria-live="polite">Carregando atualizações...</span></div></div><div id="historyList"><div class="ae-sk-title">Carregando histórico...</div><div class="ae-sk-line"></div><div class="ae-sk-line"></div></div></div></section></div></section>`; $('#renameProjectBtn').onclick=async()=>{const nome=prompt('Novo nome do projeto',titleOf(it)); if(nome===null)return; const value=nome.trim(); if(!value||value.length>250){alert('Informe um nome de 1 a 250 caracteres.');return;} const btn=$('#renameProjectBtn');btn.disabled=true;try{const r=await api('/api/acompanhamentos/'+acompRecordId(it)+'/nome',null,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:value})});if(!r||!r.ok){alert('Não foi possível renomear o projeto.');return;} const fresh=Object.assign({},it,{titulo:value,projeto:value}); items=items.map(x=>String(acompRecordId(x))===String(acompRecordId(it))?fresh:x); acompCacheWrite(items); detail(fresh);}finally{btn.disabled=false;}}; styles(); ensureDashboardSkeletonStyles(); const healthSlot=$('#healthSection'); const milestonesSlot=$('#milestonesSection'); const riskSlot=$('#risksSection'); const decisionSlot=$('#decisionsSection'); const dependencySlot=$('#dependenciesSection'); const focalSlot=$('#focalPointsSection'); const pendingSlot=$('#pendingSection'); if(healthSlot)healthSlot.innerHTML=dashboardSkeleton('Saúde do projeto',3); if(milestonesSlot)milestonesSlot.innerHTML=dashboardSkeleton('Plano de Entregas',3); if(riskSlot)riskSlot.innerHTML=dashboardSkeleton('Governança do projeto',2); if(decisionSlot)decisionSlot.innerHTML=''; if(dependencySlot)dependencySlot.innerHTML=''; if(focalSlot)focalSlot.innerHTML=dashboardSkeleton('Pontos focais',2); if(pendingSlot)pendingSlot.innerHTML=dashboardSkeleton('Pendências',2); const detailId=acompRecordId(it); requestAnimationFrame(async()=>{if(selected!==it)return;try{await preloadAcompanhamentoDashboard(detailId);}catch(e){console.warn('Carga agregada do projeto falhou; usando fallback dos módulos.',e)} if(selected!==it||!$('#healthSection'))return;const jobs=[]; try{if(window.AE_renderSaudeAcompanhamento)jobs.push(window.AE_renderSaudeAcompanhamento())}catch(e){console.warn('Saúde do projeto falhou',e)} try{if(window.AE_renderMarcosAcompanhamento)jobs.push(window.AE_renderMarcosAcompanhamento())}catch(e){console.warn('Plano de Entregas falhou',e)} try{if(window.AE_renderGovernancaAcompanhamento)jobs.push(window.AE_renderGovernancaAcompanhamento())}catch(e){console.warn('Governança PMO falhou',e)} try{if(window.AE_renderPendenciasAcompanhamento)jobs.push(window.AE_renderPendenciasAcompanhamento())}catch(e){console.warn('Pendências v2 falhou',e)} try{if(window.AE_renderPontosFocaisV2)jobs.push(window.AE_renderPontosFocaisV2())}catch(e){console.warn('Pontos focais v2 falhou',e)} await Promise.allSettled(jobs);}); window.AcompanhamentosApp=Object.assign(window.AcompanhamentosApp||{},{returnToAcompanhamentosList}); $('#backBtn').onclick=returnToAcompanhamentosList; const topUpdateBtn=$('#updateBtn'); if(topUpdateBtn) topUpdateBtn.onclick=()=>openUpdate(it);  const completeProjectBtn=$('#completeProjectBtn'); if(completeProjectBtn)completeProjectBtn.onclick=()=>concludeAcompanhamento(it); $('#deleteBtn').onclick=()=>deleteAcompanhamento(it,true);  bindUpdateInlineTools(); bindHistoryDateFilter(); $$('[data-save-detail]').forEach(btn=>btn.onclick=()=>saveDetailBlock(btn.dataset.saveDetail));  setTimeout(()=>{const hl=$('#historyList');if(!hl||selected!==it)return;hl.innerHTML=historyHtml(it);},180);}
+// Filtro de consulta local: nao altera nem grava registros no backend.
+let historyDateFrom='';
+let historyDateTo='';
+let historyDateProjectKey='';
+
+function descricaoSegments(it){const root=readAcompMeta(it).root; root.querySelectorAll('[data-acomp-meta="1"]').forEach(n=>n.remove()); const html=(root.innerHTML||'').trim(); return html?html.split(/<hr\s*\/?\s*>/i).filter(Boolean):[]}
+
+function historyTitleFromText(desc,titulo){
+  const t=String(titulo||'').trim();
+  if(t)return t;
+  const first=plain(String(desc||'')).split(/\n+/).map(x=>x.trim()).filter(Boolean)[0]||'';
+  return first.length>95?first.slice(0,95).trim()+'...':first;
+}
+function sanitizeRichHtml(html){
+  const root=descRoot(String(html||''));
+
+  // Normaliza a formatação visual gerada pelo contenteditable/execCommand.
+  // Alguns navegadores usam <span style="font-weight:700"> em vez de <b>/<strong>.
+  // Antes, esses spans eram removidos e o negrito desaparecia ao salvar.
+  [...root.querySelectorAll('span')].forEach(span=>{
+    const style=(span.getAttribute('style')||'').toLowerCase();
+    const weight=(span.style&&span.style.fontWeight)||'';
+    const italic=(span.style&&span.style.fontStyle)||'';
+    const deco=(span.style&&span.style.textDecoration)||'';
+    const isBold=/bold|[6-9]00/.test(String(weight).toLowerCase()) || /font-weight\s*:\s*(bold|[6-9]00)/.test(style);
+    const isItalic=String(italic).toLowerCase()==='italic' || /font-style\s*:\s*italic/.test(style);
+    const isUnderline=String(deco).toLowerCase().includes('underline') || /text-decoration(?:-line)?\s*:[^;]*underline/.test(style);
+
+    let node=span;
+    if(isBold){const el=document.createElement('strong'); while(node.firstChild)el.appendChild(node.firstChild); node.replaceWith(el); node=el;}
+    if(isItalic){const el=document.createElement('em'); while(node.firstChild)el.appendChild(node.firstChild); node.replaceWith(el); node=el;}
+    if(isUnderline){const el=document.createElement('u'); while(node.firstChild)el.appendChild(node.firstChild); node.replaceWith(el); node=el;}
+    if(node===span)span.replaceWith(...span.childNodes);
+  });
+
+  // Normaliza tags FONT eventualmente criadas pelo navegador.
+  [...root.querySelectorAll('font')].forEach(font=>font.replaceWith(...font.childNodes));
+
+  const allowed=new Set(['B','STRONG','I','EM','U','UL','OL','LI','P','DIV','BR']);
+  [...root.querySelectorAll('*')].forEach(el=>{
+    if(!allowed.has(el.tagName)){el.replaceWith(...el.childNodes);return;}
+    [...el.attributes].forEach(a=>el.removeAttribute(a.name));
+  });
+  return root.innerHTML.replace(/<div><br><\/div>/gi,'<br>').trim();
+}
+function richEditorHtml(){return sanitizeRichHtml($('#auDesc')?.innerHTML||'')}
+function richEditorText(){return plain(richEditorHtml()).trim()}
+function setRichEditorHtml(html){const el=$('#auDesc');if(el){el.innerHTML=sanitizeRichHtml(html||'');auSavedRange=null;updateRichToolbarState();}}
+function extractHistoryDescHtml(html){
+  const root=descRoot(html);
+  const body=root.querySelector('.acomp-history-text');
+  if(body){const content=body.cloneNode(true);content.querySelector('.acomp-history-first-prefix')?.remove();return sanitizeRichHtml(content.innerHTML||'');}
+  const ps=[...root.querySelectorAll('p')];
+  for(const p of ps){
+    if(p.closest('.acomp-history-meta-v2'))continue;
+    if(/^escopo\s*\/\s*objetivo\s*:/i.test(plain(p.textContent||''))){
+      const clone=p.cloneNode(true); const st=clone.querySelector('strong'); if(st)st.remove(); return sanitizeRichHtml(clone.innerHTML||'');
+    }
+    if(!/^(pr[oó]ximo passo|respons[aá]vel)\s*:/i.test(plain(p.textContent||'')))return sanitizeRichHtml(p.innerHTML||'');
+  }
+  return '';
+}
+function historyBulletsHtml(text){
+  const lines=String(text||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  if(lines.length<=1)return textToFormattedHtml(text||'');
+  const first=lines[0];
+  const rest=lines.slice(1).map(x=>x.replace(/^[*•\-–]+\s*/,'').trim()).filter(Boolean);
+  if(!rest.length)return textToFormattedHtml(text||'');
+  return `<p>${textToFormattedHtml(first)}</p><ul class="acomp-history-points">${rest.map(x=>`<li>${textToFormattedHtml(x)}</li>`).join('')}</ul>`;
+}
+function historyBadgeClass(tipo){
+  const s=plain(tipo||'').toLowerCase();
+  if(s.includes('risco')||s.includes('imped'))return 'red';
+  if(s.includes('decis'))return 'blue';
+  if(s.includes('conclus'))return 'green';
+  if(s.includes('próximo')||s.includes('proximo'))return 'amber';
+  return 'purple';
+}
+function entryInfo(html){const root=descRoot(html); const header=plain(root.querySelector('strong')?.innerHTML||''); const badge=plain(root.querySelector('.badge')?.innerHTML||'Atualização geral')||'Atualização geral'; const title=plain(root.querySelector('.acomp-history-title-v2')?.innerHTML||root.querySelector('h3')?.innerHTML||''); const ps=[...root.querySelectorAll('p,.acomp-history-text')]; let desc='', prox='', resp='', prazo=''; ps.forEach(p=>{const t=htmlToEditableText(p.innerHTML); if(!t)return; if(/^pr[oó]ximo passo\s*:/i.test(t)){prox=t.replace(/^pr[oó]ximo passo\s*:\s*/i,'').replace(/\s+—\s+Prazo:\s+.*$/i,'').trim(); const pm=t.match(/Prazo:\s*([^—]+)$/i); if(pm)prazo=pm[1].trim(); return;} if(/^respons[aá]vel\s*:/i.test(t)){resp=t.replace(/^respons[aá]vel\s*:\s*/i,'').trim(); return;} if(/^escopo\s*\/\s*objetivo\s*:/i.test(t)){desc=t.replace(/^escopo\s*\/\s*objetivo\s*:\s*/i,'').trim(); return;} if(p.closest('.acomp-history-meta-v2'))return; if(!p.querySelector('.badge')&&!desc)desc=t;}); if(!desc){const txt=htmlToEditableText(root.querySelector('.acomp-history-text')?.innerHTML||''); if(txt)desc=txt;} return {header,badge,title,desc,prox,resp,prazo};}
+function buildHistoryEntryHtml({header,tipo,titulo,desc,prox,resp,prazo},isFirst=false){const h=header||`${new Date().toLocaleString('pt-BR')} — Agenda Executiva`; const tag=tipo||'Atualização geral'; const title=historyTitleFromText(desc,titulo); const badgeClass=historyBadgeClass(tag); const descHtml=/<[a-z][\s\S]*>/i.test(String(desc||''))?sanitizeRichHtml(desc||''):historyBulletsHtml(desc||''); const meta=[]; if(prox)meta.push(`<div><span>Próximo passo</span><strong>${textToFormattedHtml(prox)}${prazo?' <em>Prazo: '+esc(fmt(prazo))+'</em>':''}</strong></div>`); if(resp)meta.push(`<div><span>Responsável</span><strong>${textToFormattedHtml(resp)}</strong></div>`); const metaHtml=meta.length?`<div class="acomp-history-meta-v2">${meta.join('')}</div>`:''; if(isFirst){return `<section class="note-history-entry acomp-history-card-v2"><div class="note-history-entry-body"><strong>${esc(h)}</strong><h3 class="acomp-history-title-v2">${esc(title||'Registro inicial')}</h3><div class="acomp-history-text"><strong class="acomp-history-first-prefix">Escopo / Objetivo:</strong> ${descHtml||'Não informado.'}</div>${metaHtml}</div></section>`} return `<section class="note-history-entry acomp-history-card-v2"><div class="note-history-entry-body"><div class="acomp-history-head-v2"><strong>${esc(h)}</strong><span class="badge ${badgeClass}">${esc(tag)}</span></div>${title?`<h3 class="acomp-history-title-v2">${esc(title)}</h3>`:''}<div class="acomp-history-text">${descHtml}</div>${metaHtml}</div></section>`}
+function historySortValue(html,idx){const info=entryInfo(html); const raw=String(info.header||''); const m=raw.match(/(\d{2})\/(\d{2})\/(\d{4})(?:,?\s*(\d{2}):(\d{2})(?::(\d{2}))?)?/); if(m){return new Date(Number(m[3]),Number(m[2])-1,Number(m[1]),Number(m[4]||'0'),Number(m[5]||'0'),Number(m[6]||'0')).getTime()} return idx===0?0:idx;}
+function historyDateKey(html,idx,it){
+  // Use a data do cabecalho, e nao datas citadas no texto da atualizacao.
+  const header=String(entryInfo(html).header||'');
+  const br=header.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  if(br){const iso=`${br[3]}-${br[2]}-${br[1]}`; if(isValidHistoryDate(iso))return iso;}
+  const iso=header.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if(iso){const key=`${iso[1]}-${iso[2]}-${iso[3]}`; if(isValidHistoryDate(key))return key;}
+  // Registro inicial legado pode nao conter data no titulo.
+  const fallback=idx===0?String(it?.criado_em||it?.data||'').slice(0,10):'';
+  return isValidHistoryDate(fallback)?fallback:'';
+}
+function isValidHistoryDate(value){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(value||'')))return false;
+  const [year,month,day]=value.split('-').map(Number);
+  const date=new Date(Date.UTC(year,month-1,day));
+  return date.getUTCFullYear()===year&&date.getUTCMonth()===month-1&&date.getUTCDate()===day;
+}
+function bindHistoryDateFilter(){
+  const from=$('#historyDateFrom'),to=$('#historyDateTo'),clear=$('#historyClearDates');
+  if(!from||!to||!clear)return;
+  const changed=()=>{
+    historyDateFrom=from.value;
+    historyDateTo=to.value;
+    const list=$('#historyList');
+    if(list&&selected){
+      list.innerHTML=historyHtml(selected);
+    }
+  };
+  from.addEventListener('change',changed);
+  to.addEventListener('change',changed);
+  clear.addEventListener('click',()=>{from.value='';to.value='';changed();});
+}
+function historyHtml(it){
+  const segs=descricaoSegments(it);
+  const rows=segs.map((p,idx)=>({html:p,idx,sort:historySortValue(p,idx),date:historyDateKey(p,idx,it)}));
+  rows.sort((a,b)=>{if(a.idx===0&&b.idx!==0)return 1; if(b.idx===0&&a.idx!==0)return -1; return (b.sort-a.sort)||(b.idx-a.idx)});
+  const invalid=historyDateFrom&&historyDateTo&&historyDateFrom>historyDateTo;
+  const visible=invalid?[]:rows.filter(row=>(!historyDateFrom||row.date>=historyDateFrom)&&(!historyDateTo||row.date<=historyDateTo));
+  const counter=$('#historyDateCount');
+  if(counter)counter.textContent=`Exibindo ${visible.length} de ${rows.length} ${rows.length===1?'registro':'registros'}`;
+  if(invalid)return '<div class="acomp-history-filter-empty-v4224">A data inicial não pode ser posterior à data final. Ajuste o período para consultar as atualizações.</div>';
+  if(!rows.length)return noteHtml('');
+  if(!visible.length)return '<div class="acomp-history-filter-empty-v4224"><strong>Nenhuma atualização encontrada neste período.</strong><span>Altere as datas ou clique em “Limpar filtro”. O histórico completo continua preservado.</span></div>';
+  return visible.map(row=>`<div class="acomp-history-entry" data-history-index="${row.idx}"><div class="acomp-history-entry-top"><strong>${row.idx?'Atualização':'Registro inicial'}</strong><div class="acomp-history-actions"><span>${row.idx?'':fmt(it.data)}</span><button class="mini-action" data-edit-history="${row.idx}">Editar</button><button class="mini-action danger" data-delete-history="${row.idx}">Excluir</button></div></div>${row.html}</div>`).join('');
+}
+function openModal(mode='ativo'){
+  newItemPortfolio=mode==='descoberta'?'descoberta':'ativo';
+  const isDiscovery=newItemPortfolio==='descoberta';
+  ['naProjeto','naEscopo','naProximo','naPrazo','naObs'].forEach(id=>{const el=$('#'+id); if(el)el.value=''});
+  $('#naStatus').value='Em acompanhamento';
+  $('#newAcompModalTitle').textContent=isDiscovery?'+ Nova solicitação':'+ Novo acompanhamento';
+  $('#newAcompModalSubtitle').textContent=isDiscovery?'Registre a demanda para discovery, antes da aprovação e da priorização.':'Crie um acompanhamento de projeto independente da agenda do dia.';
+  $('#newAcompNameLabel').textContent=isDiscovery?'Nome da solicitação':'Projeto';
+  $('#naProjeto').placeholder=isDiscovery?'Ex.: Adequação da rede — Filial X':'Nome do projeto';
+  $('#naEscopo').placeholder=isDiscovery?'Descreva a necessidade, problema e resultado esperado...':'Descreva o objetivo deste acompanhamento...';
+  $('#newAcompModeHelp').innerHTML=isDiscovery?'Esta <strong>solicitação ficará em Descoberta</strong>, fora dos indicadores de projetos ativos. Registre atividades e atualizações e classifique-a apenas após a decisão de priorização.':'Este item será salvo em <strong>Acompanhamentos</strong> como módulo independente da Agenda Executiva.';
+  $('#saveNewAcompBtn').textContent=isDiscovery?'Registrar solicitação':'Criar acompanhamento';
+  $('#newAcompModal').classList.remove('hidden');
+}
+function closeModal(){$('#newAcompModal').classList.add('hidden')}
+async function saveNew(){
+  const btn=$('#saveNewAcompBtn');
+  const isDiscovery=newItemPortfolio==='descoberta';
+  const targetPortfolio=isDiscovery?'descoberta':'ativo';
+  const targetTag=isDiscovery?'Descoberta':'Ativo';
+  const projeto=$('#naProjeto').value.trim();
+  if(!projeto){alert(isDiscovery?'Informe o nome da solicitação.':'Informe o nome do projeto.');$('#naProjeto').focus();return;}
+  // A consolidacao do backend e por titulo. Evitar nomes identicos entre fases
+  // para nao associar um registro novo a outro acompanhamento existente.
+  const duplicate=items.find(it=>String(titleOf(it)).trim().toLocaleLowerCase('pt-BR')===projeto.toLocaleLowerCase('pt-BR'));
+  if(duplicate){alert('Ja existe um registro com esse nome em '+portfolioInfo(portfolioBucket(duplicate)).label+'. Abra o card e use Classificar para mudar de fase, sem perder o historico.');return;}
+  if(btn){btn.disabled=true;btn.textContent='Salvando...';}
+  try{
+    const escopo=$('#naEscopo').value.trim();
+    const prox=$('#naProximo').value.trim();
+    const prazo=$('#naPrazo').value;
+    const obs=$('#naObs').value.trim();
+    let desc=`<section class="note-history-entry"><div class="note-history-entry-body"><strong>${new Date().toLocaleString('pt-BR')} — Agenda Executiva</strong><p><strong>Escopo / Objetivo:</strong> ${esc(escopo||'Não informado.')}</p><p><strong>Próximo passo:</strong> ${esc(prox||'Não informado.')}${prazo?' — Prazo: '+esc(fmt(prazo)):''}</p>${obs?'<p>'+esc(obs)+'</p>':''}</div></section>`;
+    desc=upsertAcompMeta(desc,{scope:escopo||'',summary:obs||''});
+    const payload={data:today(),hora_inicio:null,hora_fim:null,titulo:projeto,projeto,tipo:'Acompanhamento',status:$('#naStatus').value,prioridade:'Média',pessoas:'',responsaveis:'',descricao:desc,origem:'Acompanhamentos',tags:[targetTag]};
+    // Dados e tag sao persistidos na mesma transacao pelo backend V4240.
+    const r=await api('/api/acompanhamentos/salvar',null,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(!r||r.ok!==true){alert('Não foi possível salvar o registro no banco.');return;}
+    const saved=normalizeItem(r.item||r.card||r.atividade||r.registro||Object.assign({},payload,{id:r.id||r.atividade_id,atividade_id:r.atividade_id||r.id}));
+    if(!painelId(saved)){alert('O registro foi salvo, mas o servidor não retornou um ID válido. Atualize a lista antes de cadastrar outro.');return;}
+    const persistedTags=tagList(saved);
+    if(!persistedTags.some(t=>t.toLocaleLowerCase('pt-BR')===targetTag.toLocaleLowerCase('pt-BR'))){
+      alert('O cadastro foi recebido, mas a etapa '+targetTag+' não foi confirmada. Verifique se main.py da V4240 foi publicado e atualize a lista antes de repetir.');
+      await reload();
+      return;
+    }
+    recordFreshness(saved,saved.descricao,saved.status);
+    closeModal();portfolio=targetPortfolio;tab='todos';
+    $$('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='todos'));
+    items=items.filter(x=>painelId(x)!==painelId(saved));
+    items.unshift(saved);render(targetPortfolio);
+    reload().catch(e=>console.warn('Atualização em segundo plano falhou',e));
+  }finally{if(btn){btn.disabled=false;btn.textContent=isDiscovery?'Registrar solicitação':'Criar acompanhamento';}}
+}
+async function saveDetailBlock(kind){if(!selected)return; const btn=$(`[data-save-detail="${kind}"]`); if(btn){btn.disabled=true; btn.textContent='Salvando...';} try{const scope=($('#detailScope')?.value||'').trim(); const responsaveis=String(selected.responsaveis||''); const resumo=($('#detailResumo')?.value||'').trim(); const descricao=upsertAcompMeta(selected.descricao||'',{scope,summary:resumo}); const payload={id:selected.id,atividade_id:selected.atividade_id,data:selected.data||today(),hora_inicio:selected.hora||null,hora_fim:null,titulo:selected.titulo,projeto:selected.projeto,tipo:'Acompanhamento',status:selected.status||'Em acompanhamento',prioridade:'Média',pessoas:responsaveis,responsaveis,descricao,origem:selected.origem||'Agenda Executiva'}; const r=await api('/api/acompanhamentos/salvar',null,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); if(!r||r.ok!==true){alert('Não foi possível salvar as informações do acompanhamento.');return;} const fresh=normalizeItem(r.item||Object.assign({},selected,{descricao,responsaveis})); const matchId=String(selected.id||selected.atividade_id||''); selected=Object.assign({},selected,fresh,{descricao,responsaveis}); recordFreshness(selected,descricao,selected.status); items=items.map(x=>String(x.id||x.atividade_id||'')===matchId?selected:x); acompCacheWrite(items); detail(selected);} finally{if(btn){btn.disabled=false; btn.textContent=kind==='scope'?'Salvar escopo':'Salvar resumo';}}}
+function replaceSelectedDescricao(descricao){selected=Object.assign({},selected,{descricao,data:today()}); items=items.map(x=>String(x.id||x.atividade_id||'')===String(selected.id||selected.atividade_id||'')?selected:x); acompCacheWrite(items);}
+async function persistDescricao(descricao,successMessage){const currentStatus=String(selected.status||''); const nextStatus=/precisa atualiza|em andamento|em acompanhamento/i.test(currentStatus)?'Em acompanhamento':(currentStatus||'Em acompanhamento'); const payload={id:selected.id,atividade_id:selected.atividade_id,data:today(),hora_inicio:null,hora_fim:null,titulo:selected.titulo,projeto:selected.projeto,tipo:'Acompanhamento',status:nextStatus,prioridade:'Média',pessoas:selected.responsaveis||'',responsaveis:selected.responsaveis||'',descricao,origem:selected.origem||'Agenda Executiva'}; const r=await api('/api/acompanhamentos/salvar',null,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); if(!r||r.ok!==true){alert('Não foi possível salvar a alteração no banco.');return false;} const saved=normalizeItem(r.item||Object.assign({},selected,{descricao,status:nextStatus,data:today(),atualizado_em:new Date().toISOString()})); selected=Object.assign({},selected,saved,{descricao,status:nextStatus,data:today(),atualizado_em:saved.atualizado_em||new Date().toISOString()}); recordFreshness(selected,descricao,nextStatus); items=items.map(x=>String(x.id||x.atividade_id||'')===String(selected.id||selected.atividade_id||'')?selected:x); acompCacheWrite(items); return true;}
+async function deleteHistoryEntry(idx){if(!selected)return; if(!window.confirm('Deseja excluir este registro do histórico?'))return; const root=readAcompMeta(selected).root; const metaNode=root.querySelector('[data-acomp-meta="1"]'); const metaHtml=metaNode?metaNode.outerHTML:''; if(metaNode)metaNode.remove(); const segs=(root.innerHTML||'').trim()?root.innerHTML.split(/<hr\s*\/?\s*>/i).filter(Boolean):[]; if(idx<0||idx>=segs.length)return; segs.splice(idx,1); const descricao=metaHtml+(segs.length?segs.join('<hr>'):''); const ok=await persistDescricao(descricao); if(!ok)return; detail(selected); reload().catch(e=>console.warn('Atualização em segundo plano falhou',e));}
+function openUpdate(it){selected=it; editingHistoryIndex=null; setRichEditorHtml(''); $('#auTipo').value='Atualização geral'; $('#acompUpdateTitle').textContent='Nova atualização'; $('#acompUpdateSubtitle').textContent='Registre a atualização do projeto com clareza e objetividade.'; $('#saveAcompUpdateBtn').textContent='Salvar atualização'; const box=$('#acompUpdateDrawer'); box?.classList.remove('hidden'); const nb=$('#historyInlineNewBtn'); if(nb){nb.disabled=true; nb.textContent='Editor aberto';} box?.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>$('#auDesc')?.focus(),120);}
+function openEditHistory(idx){if(!selected)return; editingHistoryIndex=idx; const segs=descricaoSegments(selected); const info=entryInfo(segs[idx]||''); $('#auTipo').value=info.badge||'Atualização geral'; setRichEditorHtml(extractHistoryDescHtml(segs[idx]||'')||textToFormattedHtml(info.desc||'')); $('#acompUpdateTitle').textContent='Editar atualização'; $('#acompUpdateSubtitle').textContent='Atualize o registro sem perder o formato executivo do histórico.'; $('#saveAcompUpdateBtn').textContent='Salvar alteração'; const box=$('#acompUpdateDrawer'); box?.classList.remove('hidden'); const nb=$('#historyInlineNewBtn'); if(nb){nb.disabled=true; nb.textContent='Editando atualização';} box?.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>$('#auDesc')?.focus(),120);}
+function closeUpdate(){$('#acompUpdateDrawer')?.classList.add('hidden'); const nb=$('#historyInlineNewBtn'); if(nb){nb.disabled=false; nb.textContent='+ Nova atualização';} editingHistoryIndex=null;}
+window.AE_ACOMP_HISTORY_OPEN_NEW=function(){const current=selected||window.__ACOMP_SELECTED;if(!current){console.warn('Acompanhamento atual não identificado.');return false;}openUpdate(current);return true;};
+window.AE_ACOMP_HISTORY_CLOSE=closeUpdate;
+// O clique em uma barra externa ao contenteditable perde o Range nativo.
+ // Guardamos a selecao do editor para reaplica-la antes do comando de formatacao.
+ let auSavedRange=null;
+ const AU_FORMAT_COMMANDS=new Set(['bold','italic','underline','insertUnorderedList','insertOrderedList']);
+ function isAuEditorRange(range){
+   const el=$('#auDesc');
+   return !!(el&&range&&el.isConnected&&el.contains(range.commonAncestorContainer));
+ }
+ function rememberAuSelection(){
+   const sel=window.getSelection();
+   if(sel&&sel.rangeCount&&isAuEditorRange(sel.getRangeAt(0)))auSavedRange=sel.getRangeAt(0).cloneRange();
+ }
+ function restoreAuSelection(){
+   const el=$('#auDesc'); if(!el)return false;
+   const sel=window.getSelection(); if(!sel)return false;
+   if(auSavedRange&&isAuEditorRange(auSavedRange)&&auSavedRange.startContainer.isConnected&&auSavedRange.endContainer.isConnected){
+     el.focus({preventScroll:true});
+     sel.removeAllRanges();
+     sel.addRange(auSavedRange.cloneRange());
+     return true;
+   }
+   // Sem selecao anterior, inserir ou formatar no final do campo (nunca fora dele).
+   el.focus({preventScroll:true});
+   const range=document.createRange();range.selectNodeContents(el);range.collapse(false);
+   sel.removeAllRanges();sel.addRange(range);
+   auSavedRange=range.cloneRange();
+   return false;
+ }
+ function updateRichToolbarState(){
+   const el=$('#auDesc'); if(!el)return;
+   const sel=window.getSelection();
+   const active=!!(sel&&sel.rangeCount&&isAuEditorRange(sel.getRangeAt(0)));
+   document.querySelectorAll('#acompUpdateDrawer [data-au-cmd]').forEach(btn=>{
+     let pressed=false;
+     if(active){try{pressed=!!document.queryCommandState(btn.dataset.auCmd)}catch(e){}}
+     btn.setAttribute('aria-pressed',String(pressed));
+   });
+ }
+ function applyRichCommand(cmd){
+   if(!AU_FORMAT_COMMANDS.has(cmd)||!$('#auDesc'))return;
+   restoreAuSelection();
+   try{
+     // Forca marcacao semantica (<b>, <i>, <u>), em vez de spans inline
+     // que podem perder aparencia quando o historico e salvo/reaberto.
+     document.execCommand('styleWithCSS',false,false);
+     const applied=document.execCommand(cmd,false,null);
+     if(!applied)console.warn('Formatacao nao aplicada pelo navegador:',cmd);
+   }catch(e){console.warn('Comando de formatacao nao suportado:',cmd,e)}
+   rememberAuSelection();
+   updateRichToolbarState();
+ }
+ function bindUpdateInlineTools(){
+   if(document.documentElement.dataset.auToolbarBound==='1')return;
+   document.documentElement.dataset.auToolbarBound='1';
+   document.addEventListener('selectionchange',()=>{rememberAuSelection();updateRichToolbarState();});
+   // pointerdown tambem cobre toque; preventDefault evita que o botao roube o foco.
+   ['pointerdown','mousedown'].forEach(type=>document.addEventListener(type,function(ev){
+     const btn=ev.target.closest?.('#acompUpdateDrawer [data-au-cmd]');
+     if(!btn)return;
+     rememberAuSelection();
+     ev.preventDefault();
+   },true));
+   document.addEventListener('click',function(ev){
+     const btn=ev.target.closest?.('#acompUpdateDrawer [data-au-cmd]');
+     if(!btn)return;
+     ev.preventDefault();ev.stopPropagation();
+     applyRichCommand(btn.dataset.auCmd||'');
+   },true);
+   document.addEventListener('keyup',function(ev){if(ev.target.closest?.('#auDesc')){rememberAuSelection();updateRichToolbarState();}},true);
+   document.addEventListener('mouseup',function(ev){if(ev.target.closest?.('#auDesc')){rememberAuSelection();updateRichToolbarState();}},true);
+   document.addEventListener('paste',function(ev){
+     const el=ev.target.closest?.('#auDesc'); if(!el)return;
+     ev.preventDefault();
+     const text=(ev.clipboardData||window.clipboardData)?.getData('text/plain')||'';
+     try{
+       if(!document.execCommand('insertText',false,text))throw new Error('insertText indisponivel');
+     }catch(e){
+       const sel=window.getSelection();
+       if(sel&&sel.rangeCount&&isAuEditorRange(sel.getRangeAt(0))){
+         const range=sel.getRangeAt(0);range.deleteContents();
+         const node=document.createTextNode(text);range.insertNode(node);
+         range.setStartAfter(node);range.collapse(true);sel.removeAllRanges();sel.addRange(range);
+       }else{el.appendChild(document.createTextNode(text));}
+     }
+     rememberAuSelection();
+   },true);
+ }
+async function saveUpdate(){
+  if(!selected){alert('Acompanhamento não identificado. Volte à lista e abra o projeto novamente.');return;}
+  const btn=$('#saveAcompUpdateBtn');
+  // V4239: titulo fixo para novos registros; nao reescreve titulos historicos.
+  const desc=richEditorHtml();
+  if(!richEditorText()){alert('Informe a descrição da atualização.'); $('#auDesc')?.focus(); return;}
+  const tipo=String($('#auTipo')?.value||'Atualização geral').trim()||'Atualização geral';
+  const wasEditing=Number.isInteger(editingHistoryIndex);
+  if(btn){btn.disabled=true;btn.textContent='Salvando...';}
+  try{
+    let descricaoAtual=String(selected.descricao||'');
+    let descricaoNova='';
+    const entryData={tipo,titulo:'Atualização',desc};
+
+    if(wasEditing){
+      const root=descRoot(descricaoAtual);
+      const metaNode=root.querySelector('[data-acomp-meta="1"]');
+      const metaHtml=metaNode?metaNode.outerHTML:'';
+      if(metaNode)metaNode.remove();
+      const segs=String(root.innerHTML||'').split(/<hr\s*\/?\s*>/i).map(x=>x.trim()).filter(Boolean);
+      if(editingHistoryIndex<0||editingHistoryIndex>=segs.length){
+        throw new Error('Registro selecionado para edição não foi localizado.');
+      }
+      const oldHtml=segs[editingHistoryIndex]||'';
+      const current=entryInfo(oldHtml);
+      const oldRoot=descRoot(oldHtml);
+      const existingMeta=oldRoot.querySelector('.acomp-history-meta-v2');
+      // O formulario nao edita mais estas informacoes. Preserva metadados antigos
+      // sem mostrar campos descontinuados e sem apaga-los ao editar descricao.
+      const oldFields=existingMeta?{}:{prox:current.prox,resp:current.resp,prazo:current.prazo};
+      // Ao editar um registro legado, preserva o titulo original sem obrigar o usuario a preenchê-lo.
+      const tituloOriginal=current.title||(editingHistoryIndex===0?'Registro inicial':'Atualização');
+      const updatedHtml=buildHistoryEntryHtml(Object.assign({},entryData,oldFields,{header:current.header,titulo:tituloOriginal}),editingHistoryIndex===0);
+      if(existingMeta){
+        const updatedRoot=descRoot(updatedHtml);
+        const body=updatedRoot.querySelector('.note-history-entry-body');
+        if(body)body.appendChild(existingMeta.cloneNode(true));
+        segs[editingHistoryIndex]=updatedRoot.innerHTML;
+      }else{
+        segs[editingHistoryIndex]=updatedHtml;
+      }
+      descricaoNova=metaHtml+(segs.length?segs.join('<hr>'):'');
+    }else{
+      const novoHtml=buildHistoryEntryHtml(entryData,false);
+      descricaoNova=descricaoAtual.trim()?descricaoAtual+'<hr>'+novoHtml:novoHtml;
+    }
+
+    const currentStatus=String(selected.status||'');
+    const nextStatus=/precisa atualiza|em andamento|em acompanhamento/i.test(currentStatus)?'Em acompanhamento':(currentStatus||'Em acompanhamento');
+    const payload={
+      id:selected.id,
+      atividade_id:selected.atividade_id||selected.id,
+      data:today(),
+      titulo:selected.titulo||selected.projeto||'Acompanhamento',
+      projeto:selected.projeto||selected.titulo||'Acompanhamento',
+      tipo:'Acompanhamento',
+      status:nextStatus,
+      prioridade:'Média',
+      pessoas:selected.responsaveis||'',
+      responsaveis:selected.responsaveis||'',
+      descricao:descricaoNova,
+      origem:selected.origem||'Agenda Executiva'
+    };
+
+    const response=await fetch('/api/acompanhamentos/salvar',{
+      method:'POST',
+      cache:'no-store',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload)
+    });
+    const raw=await response.text();
+    let result={};
+    try{result=raw?JSON.parse(raw):{};}catch(parseError){result={detail:raw};}
+    if(!response.ok||result.ok!==true){
+      throw new Error(result.detail||result.erro||result.mensagem||`Erro HTTP ${response.status}`);
+    }
+
+    const saved=normalizeItem(result.item||Object.assign({},selected,payload,{atualizado_em:new Date().toISOString()}));
+    selected=Object.assign({},selected,saved,{descricao:descricaoNova,status:nextStatus,data:today(),atualizado_em:saved.atualizado_em||new Date().toISOString()});
+    window.__ACOMP_SELECTED=selected;
+    recordFreshness(selected,descricaoNova,nextStatus);
+    items=items.map(x=>String(x.id||x.atividade_id||'')===String(selected.id||selected.atividade_id||'')?selected:x);
+    acompCacheWrite(items);
+    closeUpdate();
+    try{
+      detail(selected);
+    }catch(renderError){
+      console.error('Atualização salva, mas a tela não conseguiu renderizar novamente',renderError);
+      const historyList=document.getElementById('historyList');
+      if(historyList){
+        try{historyList.innerHTML=historyHtml(selected);}catch(ignore){}
+      }
+    }
+  }catch(e){
+    console.error('Falha detalhada ao salvar atualização',e);
+    alert('Não foi possível salvar a atualização. '+(e?.message||'Verifique a conexão e tente novamente.'));
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent=wasEditing?'Salvar alteração':'Salvar atualização';}
+  }
+}
+function selectPortfolio(nextPortfolio){const next=PORTFOLIO_TAGS.some(x=>x.key===nextPortfolio)?nextPortfolio:'ativo'; portfolio=next; tab='todos'; $$('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='todos')); const search=$('#acompSearch'); if(search)search.value=''; render(next);}
+async function load(){try{const bucket=new URLSearchParams(location.search).get('carteira');if(PORTFOLIO_TAGS.some(x=>x.key===bucket))portfolio=bucket;}catch(e){} document.body.className='ae-body'; applyAcompTheme(); document.body.insertAdjacentHTML('afterbegin',window.AE?.loader?window.AE.loader():''); $('#app').innerHTML=shell(); styles(); setupAcompSettingsAccess(); items=[];portfolioReady=false;portfolioError=false;render(portfolio); setTimeout(()=>document.querySelector('.ae-loading')?.classList.add('hidden'),50); if(window.AE&&window.AE.nav){} $('#newAcompBtn').onclick=()=>openModal('ativo'); const createDiscovery=$('#newDiscoveryBtn');if(createDiscovery)createDiscovery.onclick=()=>openModal('descoberta'); $('#closeNewAcompBtn').onclick=closeModal; $('#closeTagModalBtn').onclick=closeTagModal; $('#cancelTagModalBtn').onclick=closeTagModal; $('#saveTagModalBtn').onclick=saveSelectedTags; $('#tagAcompModal').onclick=e=>{if(e.target.dataset.close==='tags')closeTagModal()}; $('#cancelNewAcompBtn').onclick=closeModal; $('#newAcompModal').onclick=e=>{if(e.target.dataset.close==='new')closeModal()}; $('#saveNewAcompBtn').onclick=saveNew; $('#refreshAcompBtn').onclick=reload; $('#acompSearch').oninput=()=>render(portfolio); const portfolioTabs=$('#portfolioTabs'); if(portfolioTabs){portfolioTabs.addEventListener('click',e=>{const b=e.target.closest('[data-portfolio]'); if(!b||!portfolioTabs.contains(b))return; e.preventDefault(); selectPortfolio(b.dataset.portfolio);});} $$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.classList.remove('active')); b.classList.add('active'); tab=b.dataset.tab; render(portfolio);}); reload().then(ok=>{if(!ok)return;try{const openId=Number(new URLSearchParams(location.search).get('open')||0); if(openId){const it=items.find(x=>Number(acompRecordId(x)||0)===openId); if(it)detail(it);}}catch(e){console.warn('Não foi possível abrir o projeto vinculado',e)}}).catch(e=>console.warn('Carregamento de acompanhamentos falhou',e));}
+
+// Controlador único do Histórico. Mantém os botões funcionais após qualquer re-renderização.
+if(document.documentElement.dataset.acompHistoryNativeBound!=='1'){
+  document.documentElement.dataset.acompHistoryNativeBound='1';
+  document.addEventListener('click',function(ev){
+    const target=ev.target.closest('#historyInlineNewBtn,#closeAcompUpdateBtn,#cancelAcompUpdateBtn,#saveAcompUpdateBtn,[data-edit-history],[data-delete-history]');
+    if(!target)return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if(target.id==='historyInlineNewBtn'){if(selected)openUpdate(selected);return;}
+    if(target.id==='closeAcompUpdateBtn'||target.id==='cancelAcompUpdateBtn'){closeUpdate();return;}
+    if(target.id==='saveAcompUpdateBtn'){saveUpdate();return;}
+    if(target.matches('[data-edit-history]')){openEditHistory(Number(target.dataset.editHistory));return;}
+    if(target.matches('[data-delete-history]')){deleteHistoryEntry(Number(target.dataset.deleteHistory));return;}
+  },false);
+}
+window.AcompanhamentosApp={load,returnToAcompanhamentosList,refreshDetail:detail};
+})();
+  </script>
+  <script src="/static/pulseos-produto-v4230.js?v=d9690b421ddc9740"></script>
+  <script src="/static/acompanhamentos-saude.js?v=da6faf27456c0c0e"></script>
+  <script src="/static/acompanhamentos-governanca.js?v=185e51eeb99c5b6d"></script>
+  <script src="/static/pulseos-report-executivo-v4229.js?v=eefb3ddd3d9c8b6f"></script>
+  <script src="/static/acompanhamentos-portfolio-pmo.js?v=281f0444e75aba3f"></script>
+  <script src="/static/acompanhamentos-marcos.js?v=dca5d86ff15c3d5f"></script>
+  <script src="/static/acompanhamentos-pendencias.js?v=e6a617f5f7dc93d9"></script>
+  <script src="/static/acompanhamentos-focais-v2.js?v=3141797bc36c14de"></script>
+  <script src="/static/acompanhamentos-historico.js?v=834b80c0b631bcaf"></script>
+  <script src="/static/acompanhamentos-colapsaveis.js?v=346b8863f0ff020a"></script>
+  <script>
+    (function(){
+      function esc(s){return String(s||'').replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m]})}
+      function showError(msg){
+        console.error(msg);
+        var app=document.getElementById('app');
+        if(app) app.innerHTML='<main class="ae-main" style="padding:32px"><section class="panel"><div class="panel-body"><h2>Acompanhamentos não carregou</h2><p>Erro: '+esc(msg)+'</p><p>Build: 4030-test-health-agenda.</p></div></section></main>';
+      }
+      function boot(attempt){
+        attempt=attempt||1;
+        try{
+          if(window.AcompanhamentosApp && typeof window.AcompanhamentosApp.load==='function'){
+            window.AcompanhamentosApp.load();
+            return;
+          }
+        }catch(e){showError(e && (e.message||e)); return;}
+        if(attempt<20){setTimeout(function(){boot(attempt+1)},100); return;}
+        showError('AcompanhamentosApp.load não encontrado no script inline.');
+      }
+      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){boot(1)}); else boot(1);
+    })();
+  </script>
+<script src="/static/pulseos-sidebar-brand.js?v=e040ce3a3484563c"></script></body>
+</html>

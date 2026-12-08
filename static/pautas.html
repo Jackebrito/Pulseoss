@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno Executivo | Jackeline</title>
+<link rel="icon" href="/static/favicon.svg?v=0ae919d04c490ee2" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico?v=3204" sizes="any">
+<link rel="stylesheet" href="/static/clean-layout-v143032.css?v=d76cf11343f9d265">
+<meta name="theme-color" content="#071326">
+<style>
+:root{
+  --bg:#071326;--panel:#0d1c37;--panel-2:#0a1830;--card:#10203d;--card-2:#13284a;
+  --line:rgba(83,126,196,.22);--line-strong:rgba(91,153,255,.34);--text:#E3D8C8;--title:#F0E7D8;
+  --soft:#B4A999;--muted:#8F8578;--cyan:#00E5FF;--blue:#2E7DFF;--purple:#8B5CF6;--orange:#F97316;
+  --yellow:#FACC15;--green:#22C55E;--red:#EF4444;--shadow:0 28px 70px rgba(2,10,25,.34)
+}
+*{box-sizing:border-box}
+body.clean-pautas-page{margin:0;min-height:100vh;background:
+  radial-gradient(circle at 0 0,rgba(0,229,255,.10),transparent 30vw),
+  radial-gradient(circle at 100% 0,rgba(46,125,255,.10),transparent 28vw),
+  linear-gradient(180deg,#071326,#08111f 55%,#060d19)!important;
+  color:var(--text)!important;font-family:Gellix,Inter,"Segoe UI",system-ui,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none}
+.page{padding:14px;min-height:100vh}
+.workspace-shell{display:grid;grid-template-columns:78px 500px minmax(0,1fr);gap:0;min-height:calc(100vh - 28px);border:1px solid rgba(83,126,196,.18);border-radius:28px;overflow:hidden;background:linear-gradient(180deg,rgba(10,25,49,.96),rgba(7,16,31,.98));box-shadow:var(--shadow)}
+.left-rail{display:grid;grid-template-rows:auto 1fr auto;gap:16px;padding:16px 12px;border-right:1px solid rgba(83,126,196,.14);background:linear-gradient(180deg,rgba(8,20,40,.98),rgba(8,18,34,.98))}
+.rail-logo{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;margin:2px auto 0;background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.24);color:var(--cyan);font-size:24px;font-weight:900}
+.rail-nav{display:grid;gap:10px;align-content:start}
+.rail-btn{display:grid;gap:6px;justify-items:center;padding:12px 8px;border-radius:16px;color:#B6C7E8;background:transparent;border:1px solid transparent;font-size:12px;font-weight:800}
+.rail-btn.active{background:rgba(0,229,255,.10);border-color:rgba(0,229,255,.22);color:var(--cyan)}
+.rail-btn span.icon{font-size:18px;line-height:1}
+.rail-user{display:grid;justify-items:center;gap:8px;color:#9CB0CE;font-size:11px;text-align:center}
+.rail-user .avatar{width:34px;height:34px;border-radius:999px;background:linear-gradient(135deg,#c7a26a,#6e5333);display:grid;place-items:center;color:#0a1830;font-weight:900}
+.list-panel{display:grid;grid-template-rows:auto auto auto 1fr auto;min-height:0;border-right:1px solid rgba(83,126,196,.14)}
+.list-head{padding:18px 20px 14px;border-bottom:1px solid rgba(83,126,196,.14);background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0))}
+.list-head h1{margin:0 0 6px;color:var(--title)!important;font-size:18px;letter-spacing:-.02em}
+.list-head p{margin:0;color:var(--soft)!important;line-height:1.45;font-size:14px}
+.search-wrap{padding:14px 20px 12px;display:grid;gap:12px;min-width:0;overflow:hidden}
+.search-box{position:relative;min-width:0}.search-box input{padding-left:42px}.search-box:before{content:'⌕';position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8FB1D1;font-size:18px;font-weight:700}
+.filters{display:grid;grid-template-columns:1fr;gap:10px;align-items:end;min-width:0}.field{display:grid;gap:7px;min-width:0}.field label{font-size:11px;font-weight:900;color:#C4B8A6!important}.filter-actions{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}.filter-btn{border:1px solid rgba(0,229,255,.22);background:rgba(0,229,255,.08);color:#BFEFFF;border-radius:10px;padding:9px 11px;font-size:11.5px;font-weight:850;white-space:nowrap}.filter-btn.secondary{background:rgba(255,255,255,.04)}.filter-state{grid-column:1/-1;font-size:11.5px;color:#8FA4C0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input,select,textarea{width:100%;max-width:100%;min-width:0;border:1px solid rgba(126,156,205,.24)!important;background:linear-gradient(180deg,rgba(31,45,70,.96),rgba(23,37,61,.96))!important;color:var(--text)!important;border-radius:12px!important;padding:11px 12px;outline:none}
+textarea{resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus{border-color:rgba(0,229,255,.46)!important;box-shadow:0 0 0 3px rgba(0,229,255,.10)}
+.list-tabs{display:flex;gap:12px;padding:0 20px 12px;border-bottom:1px solid rgba(83,126,196,.12)}
+.tab{border:0;background:transparent;color:var(--soft);padding:8px 0 10px;font-weight:900;position:relative}.tab.active{color:#7BD3FF}.tab.active:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#7BD3FF}.count{display:inline-flex;min-width:24px;height:22px;align-items:center;justify-content:center;border-radius:8px;background:rgba(46,125,255,.22);color:#BFE3FF;font-size:12px;margin-left:6px;padding:0 6px}
+.record-list{padding:14px 16px 18px;display:grid;gap:10px;overflow:auto}
+.record-card{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid rgba(83,126,196,.18);border-radius:18px;background:linear-gradient(180deg,rgba(18,34,64,.94),rgba(8,21,42,.96));padding:12px 12px 12px 12px;color:var(--text);transition:.15s ease;border-color .15s ease}.record-card:hover,.record-card.active{border-color:rgba(0,229,255,.36);box-shadow:0 14px 26px rgba(4,18,35,.28)}
+.record-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.04);border:1px solid rgba(148,183,255,.10)}
+.record-main{min-width:0}.record-main strong{display:block;font-size:15px;color:#F0E7D8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:7px}.record-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:#AFA69A;font-size:12px}.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(148,183,255,.16);color:var(--soft)!important;font-size:11px;font-weight:850}.chip.type-reuniao{color:#5CFFBD!important;background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.22)}.chip.type-projeto{color:#CFA9FF!important;background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.22)}.chip.type-decisao{color:#FFB072!important;background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.22)}.chip.type-acompanhamento{color:#84B9FF!important;background:rgba(46,125,255,.12);border-color:rgba(46,125,255,.22)}.chip.type-risco{color:#FFE66D!important;background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.22)}
+.record-side{display:grid;justify-items:end;gap:8px}.record-date{font-size:12px;font-weight:900;color:#B7AC9F}.record-actions{display:flex;gap:6px;align-items:center}.mini-btn{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(148,183,255,.16);color:#BBD3EF}.mini-btn:hover{border-color:rgba(0,229,255,.34);color:#fff}.mini-btn.danger{color:#FF7777;border-color:rgba(239,68,68,.24)}.mini-btn.warning{color:#F0C987;border-color:rgba(168,116,32,.24)}
+.list-footer{padding:10px 16px 14px;border-top:1px solid rgba(83,126,196,.12);display:flex;align-items:center;justify-content:space-between;gap:8px;color:#9CB0CE;font-size:12px}.pager{display:flex;gap:8px;align-items:center}.pager button{width:28px;height:28px;border-radius:9px;border:1px solid rgba(148,183,255,.14);background:rgba(255,255,255,.04);color:#BBD3EF}.pager .current{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#0d2b55;border:1px solid rgba(0,229,255,.22)}
+.editor-panel{display:grid;grid-template-rows:auto auto 1fr auto;min-height:0}
+.editor-topbar{padding:16px 22px;border-bottom:1px solid rgba(83,126,196,.14);display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0))}
+.editor-title-wrap{display:flex;align-items:center;gap:14px;min-width:0}.back-chip{width:40px;height:40px;border-radius:12px;border:1px solid rgba(148,183,255,.14);background:rgba(255,255,255,.04);display:grid;place-items:center;color:#BBD3EF;font-size:18px}.title-copy{min-width:0}.title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.title-row h2{margin:0;font-size:20px;color:var(--title)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:560px}.title-sub{margin:6px 0 0;color:var(--soft);font-size:13px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.btn{border:0;border-radius:13px;min-height:40px;padding:0 14px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#fff;background:linear-gradient(135deg,#2563EB,#0B6DDB);box-shadow:0 10px 22px rgba(37,99,235,.18)}.btn.secondary{background:rgba(255,255,255,.06);border:1px solid rgba(148,183,255,.18);color:var(--text)!important;box-shadow:none}.btn.success{background:linear-gradient(135deg,#0B7B63,#0E9F7B)}.btn.warning{background:rgba(168,116,32,.12);border:1px solid rgba(168,116,32,.35);color:#F0C987!important;box-shadow:none}.btn.danger{background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.42);color:#FF7777!important;box-shadow:none}.btn.ghost{background:transparent;border:1px solid rgba(148,183,255,.18);color:#BBD3EF!important;box-shadow:none}
+.meta-strip{padding:18px 22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border-bottom:1px solid rgba(83,126,196,.12)}.meta-item{display:grid;gap:6px;padding-right:10px;border-right:1px solid rgba(83,126,196,.10)}.meta-item:last-child{border-right:0}.meta-label{font-size:12px;color:#9FD3E7;font-weight:900}.meta-value{font-size:15px;color:#F0E7D8;line-height:1.4}
+.editor-body{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;padding:14px 16px 16px;overflow:auto}
+.primary-column{display:grid;grid-template-rows:minmax(420px,1fr) 190px;gap:14px;min-height:0}.panel-card{border:1px solid rgba(83,126,196,.16);border-radius:20px;background:linear-gradient(180deg,rgba(18,34,64,.92),rgba(10,22,42,.95));display:grid;min-height:0}.panel-card-head{padding:14px 16px;border-bottom:1px solid rgba(83,126,196,.12);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-card-head h3{margin:0;font-size:15px;color:#F0E7D8}.toolbar-inline{display:flex;gap:8px;flex-wrap:wrap;color:#B4A999}.tool-pill{padding:4px 7px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(148,183,255,.08);font-size:12px;font-weight:900}.panel-card-body{padding:0;min-height:0;display:grid}.panel-card textarea,.panel-card input,.panel-card select{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}.panel-card textarea{padding:18px!important;height:100%;min-height:100%;font-size:16px}
+.secondary-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0}.secondary-row .panel-card textarea{font-size:14px}
+.side-column{display:grid;gap:14px;align-content:start}.side-card{border:1px solid rgba(83,126,196,.16);border-radius:20px;background:linear-gradient(180deg,rgba(18,34,64,.92),rgba(10,22,42,.95));padding:14px}.side-card h3{margin:0 0 12px;font-size:15px;color:#F0E7D8}.side-stack{display:grid;gap:12px}.help-text{font-size:12px;color:#8FA4C0;line-height:1.45}.ghost-note{display:grid;place-items:center;text-align:center;padding:42px;color:#98A8BF;border:1px dashed rgba(83,126,196,.22);border-radius:20px;background:rgba(255,255,255,.02);min-height:380px}
+.editor-footer{padding:14px 20px;border-top:1px solid rgba(83,126,196,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;color:#9CB0CE;font-size:12px}
+.status-dot{display:inline-flex;align-items:center;gap:8px}.status-dot:before{content:'';width:10px;height:10px;border-radius:999px;background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.12)}
+.hidden{display:none!important}
+.toast{position:fixed;right:20px;bottom:20px;background:rgba(7,19,38,.98);border:1px solid rgba(0,229,255,.24);color:var(--text);border-radius:16px;padding:12px 14px;box-shadow:0 18px 44px rgba(0,0,0,.34);z-index:3000;display:none}.toast.show{display:block}
+.empty{border:1px dashed rgba(83,126,196,.24);border-radius:18px;padding:28px;color:var(--muted)!important;text-align:center;background:rgba(255,255,255,.025)}
+body.ce-loading #refreshBtn{opacity:.78;cursor:progress}
+@media (max-width:1480px){.workspace-shell{grid-template-columns:78px 430px minmax(0,1fr)}.editor-body{grid-template-columns:minmax(0,1fr) 290px}.meta-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.meta-item:nth-child(2){border-right:0}}
+@media (max-width:1220px){.workspace-shell{grid-template-columns:78px minmax(320px,420px) minmax(0,1fr)}.editor-body{grid-template-columns:1fr}.side-column{grid-template-columns:1fr 1fr;display:grid}.primary-column{grid-template-rows:minmax(340px,1fr) 190px}.filters{grid-template-columns:1fr}.meta-strip{grid-template-columns:1fr 1fr}.top-actions .btn span.hide-md{display:none}}
+@media (max-width:980px){.page{padding:0}.workspace-shell{min-height:100vh;border-radius:0;border:0;grid-template-columns:1fr}.left-rail{display:none}.list-panel{border-right:0;border-bottom:1px solid rgba(83,126,196,.14)}.editor-panel{min-height:0}.editor-topbar{padding:16px}.title-row h2{max-width:none;white-space:normal}.top-actions{justify-content:flex-start}.meta-strip{grid-template-columns:1fr}.meta-item{border-right:0;padding-right:0}.editor-body{padding:12px}.primary-column{grid-template-rows:minmax(300px,1fr) auto}.secondary-row{grid-template-columns:1fr}.side-column{grid-template-columns:1fr}.list-panel{max-height:52vh}.record-list{max-height:calc(52vh - 220px)}.filters{grid-template-columns:1fr}}
+@media (max-width:680px){.search-wrap,.list-head,.list-tabs,.record-list,.list-footer,.editor-topbar,.meta-strip,.editor-footer{padding-left:14px;padding-right:14px}.filters{grid-template-columns:1fr}.filter-actions{grid-template-columns:1fr;align-items:stretch}.filter-btn{width:100%}.filter-state{width:100%}.editor-body{padding:10px}.top-actions .btn{width:100%}}
+
+/* v2.9.34 - consistencia visual da area dedicada */
+.workspace-shell{grid-template-columns:72px 420px minmax(0,1fr)!important;min-height:calc(100vh - 18px)}
+.left-rail{padding:14px 10px}.rail-logo{width:48px;height:48px}.rail-btn{padding:10px 7px;border-radius:14px}.rail-btn span.icon{font-size:17px}
+.list-head{padding:18px 18px 12px}.search-wrap{padding:12px 18px}.list-tabs{padding:0 18px 10px}.record-list{padding:12px 14px 14px;align-content:start;grid-auto-rows:auto;gap:10px}.list-footer{padding:10px 14px 12px}
+.record-card{min-height:88px!important;grid-template-columns:44px minmax(0,1fr) 82px!important;gap:11px!important;padding:11px!important;align-items:start!important;border-radius:16px!important}.record-icon{width:42px!important;height:42px!important;border-radius:13px!important;font-size:18px!important}.record-main strong{font-size:14px!important;margin-bottom:6px!important;line-height:1.25}.record-meta{gap:6px;font-size:11px}.chip{font-size:10.5px!important;padding:4px 7px!important}.record-side{align-self:start!important;gap:7px!important}.record-date{font-size:11px!important}.record-actions{gap:4px!important}.mini-btn{width:26px!important;height:26px!important;border-radius:8px!important;font-size:12px!important}
+.editor-panel{min-width:0}.editor-topbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:start!important;padding:14px 18px!important;gap:12px!important}.editor-title-wrap{min-width:0}.title-row h2{font-size:20px!important;max-width:520px!important}.title-sub{font-size:12px!important}.top-actions{max-width:620px;gap:8px!important;align-items:start}.top-actions .btn{min-height:36px!important;padding:0 11px!important;border-radius:11px!important;font-size:12.5px!important}.back-chip{width:36px!important;height:36px!important;border-radius:11px!important}
+.meta-strip{padding:13px 18px!important;grid-template-columns:1fr .9fr .8fr 1.15fr!important;gap:12px!important}.meta-item{min-width:0}.meta-label{font-size:11px!important}.meta-value{font-size:13px!important;overflow-wrap:anywhere;line-height:1.35}.status-dot:before{width:8px!important;height:8px!important}
+.editor-body{grid-template-columns:minmax(0,1fr) 300px!important;gap:12px!important;padding:12px!important;overflow:hidden!important}.primary-column{grid-template-rows:minmax(430px,1fr) 170px!important;gap:12px!important;min-height:0}.panel-card{grid-template-rows:auto minmax(0,1fr)!important;overflow:hidden!important;border-radius:18px!important}.panel-card-head{min-height:46px!important;padding:11px 14px!important}.panel-card-head h3{font-size:14px!important}.toolbar-inline{gap:6px}.tool-pill{font-size:10.5px!important;padding:3px 6px!important}.panel-card-body{min-height:0!important;display:block!important}.panel-card textarea{display:block!important;width:100%!important;height:100%!important;min-height:0!important;background:linear-gradient(180deg,rgba(10,24,45,.96),rgba(7,18,35,.96))!important;border:0!important;border-radius:0!important;padding:16px!important;color:#F0E7D8!important}.primary-column>.panel-card:first-child textarea{font-size:15px!important;line-height:1.65!important}.secondary-row{gap:12px!important}.secondary-row .panel-card textarea{font-size:13px!important}
+.side-column{gap:12px!important;overflow:auto!important;min-height:0}.side-card{padding:12px!important;border-radius:18px!important}.side-card h3{font-size:14px!important;margin-bottom:10px!important}.side-stack{gap:10px!important}.field label{font-size:10.5px!important}.side-card input,.side-card select,.side-card textarea{padding:10px 11px!important;border-radius:11px!important}.side-card textarea{min-height:96px!important;max-height:170px}.help-text{font-size:11px!important;margin:0}
+.editor-footer{padding:10px 16px!important;font-size:11.5px!important}
+@media(max-width:1560px){.filters{grid-template-columns:1fr!important}.search-wrap{padding-right:16px!important;padding-left:16px!important}.list-head{padding-left:16px!important;padding-right:16px!important}.list-tabs{padding-left:16px!important;padding-right:16px!important}}
+@media(max-width:1480px){.workspace-shell{grid-template-columns:70px 390px minmax(0,1fr)!important}.editor-body{grid-template-columns:minmax(0,1fr) 280px!important}.top-actions{max-width:520px}.top-actions .btn{font-size:12px!important;padding:0 10px!important}.title-row h2{max-width:420px!important}}
+@media(max-width:1220px){.workspace-shell{grid-template-columns:70px 360px minmax(0,1fr)!important}.editor-body{grid-template-columns:1fr!important;overflow:auto!important}.side-column{grid-template-columns:1fr 1fr!important;display:grid}.record-card{grid-template-columns:40px minmax(0,1fr)!important}.record-side{grid-column:1/-1;display:flex!important;align-items:center;justify-content:space-between!important}.record-actions{justify-content:flex-end}.meta-strip{grid-template-columns:1fr 1fr!important}.top-actions{max-width:none;justify-content:flex-start}}
+
+
+/* v2.9.38 - layout final conforme imagem aprovada + filtros corrigidos */
+.page{padding:10px!important;overflow:hidden}.workspace-shell{height:calc(100vh - 20px)!important;min-height:calc(100vh - 20px)!important;grid-template-columns:76px 430px minmax(0,1fr)!important;border-radius:22px!important;overflow:hidden!important}.left-rail{padding:12px 9px!important}.rail-logo{width:48px!important;height:48px!important;border-radius:16px!important}.rail-nav{gap:9px!important}.rail-btn{padding:10px 6px!important;border-radius:14px!important}.rail-btn span.icon{font-size:17px!important}.rail-user .avatar{width:38px!important;height:38px!important}.list-panel{min-width:0!important;max-width:430px!important;overflow:hidden!important;grid-template-rows:auto auto auto minmax(0,1fr) auto!important}.list-head{padding:18px 18px 12px!important}.list-head h1{font-size:19px!important}.list-head p{font-size:13px!important;line-height:1.45!important}.search-wrap{padding:12px 16px 12px!important;gap:12px!important;overflow:hidden!important}.search-box,.filters,.filter-actions{width:100%!important;max-width:100%!important;min-width:0!important}.search-box input{height:42px!important}.filters{grid-template-columns:1fr!important;gap:10px!important}.filters .field:last-child{grid-column:auto!important}.filters input,.filters select{height:42px!important;padding:9px 28px 9px 10px!important;font-size:12.5px!important;white-space:nowrap!important;text-overflow:ellipsis!important;overflow:hidden!important}.filter-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}.filter-state{grid-column:1/-1!important;min-height:16px!important;line-height:1.25!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}.filter-btn{height:38px!important;border-radius:12px!important;font-size:12px!important}.filter-btn:first-child{background:linear-gradient(135deg,rgba(0,184,216,.95),rgba(0,116,162,.95))!important;color:#EFFFFF!important;border-color:rgba(0,229,255,.24)!important}.filter-btn.secondary{background:rgba(255,255,255,.92)!important;color:#10213a!important;border-color:rgba(255,255,255,.34)!important}.list-tabs{padding:0 18px 10px!important;gap:22px!important}.tab{font-size:14px!important}.record-list{padding:14px 16px 14px!important;gap:12px!important;align-content:start!important;overflow:auto!important}.record-card{grid-template-columns:50px minmax(0,1fr) 98px!important;min-height:108px!important;padding:13px!important;border-radius:17px!important;align-items:center!important}.record-icon{width:44px!important;height:44px!important;border-radius:14px!important}.record-main strong{font-size:14.5px!important;line-height:1.25!important}.record-meta{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;gap:6px!important}.record-meta span:not(.chip){white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}.record-side{gap:8px!important}.record-actions{gap:6px!important}.mini-btn{width:28px!important;height:28px!important;border-radius:8px!important}.list-footer{height:54px!important;padding:10px 16px!important}.editor-panel{min-width:0!important;overflow:hidden!important}.editor-topbar{grid-template-columns:minmax(0,1fr) auto!important;padding:16px 20px!important;gap:16px!important}.title-row h2{font-size:22px!important;max-width:620px!important}.title-sub{font-size:13px!important}.top-actions{max-width:none!important;display:flex!important;gap:10px!important}.top-actions .btn{height:42px!important;min-height:42px!important;padding:0 16px!important;border-radius:13px!important;font-size:13px!important}.meta-strip{padding:16px 22px!important;grid-template-columns:1fr .75fr .7fr 1.2fr!important}.editor-body{grid-template-columns:minmax(0,1fr) 350px!important;gap:14px!important;padding:14px!important;overflow:hidden!important}.primary-column{grid-template-rows:minmax(470px,1fr) 170px!important;gap:14px!important}.panel-card,.side-card{border-radius:18px!important}.panel-card-head{padding:13px 16px!important}.panel-card textarea{background:linear-gradient(180deg,rgba(9,23,43,.98),rgba(6,17,33,.98))!important;color:#EDE3D3!important}.primary-column>.panel-card:first-child textarea{font-size:16px!important;line-height:1.7!important}.side-column{gap:14px!important;overflow:auto!important}.side-card{padding:16px!important}.side-card h3{font-size:16px!important}.side-stack{gap:12px!important}.side-card input,.side-card select,.side-card textarea{font-size:14px!important}.editor-footer{height:44px!important}.toast{right:18px!important;bottom:18px!important}
+@media(max-width:1500px){.workspace-shell{grid-template-columns:72px 400px minmax(0,1fr)!important}.editor-body{grid-template-columns:minmax(0,1fr) 320px!important}.top-actions .btn{padding:0 12px!important}.title-row h2{max-width:480px!important}}
+@media(max-width:1280px){.workspace-shell{grid-template-columns:70px 380px minmax(0,1fr)!important}.filters{grid-template-columns:1fr!important}.editor-body{grid-template-columns:1fr!important;overflow:auto!important}.side-column{grid-template-columns:1fr 1fr!important;display:grid!important}.primary-column{grid-template-rows:minmax(380px,1fr) auto!important}.meta-strip{grid-template-columns:1fr 1fr!important}.record-card{grid-template-columns:44px minmax(0,1fr)!important}.record-side{grid-column:1/-1!important;display:flex!important;justify-content:space-between!important;align-items:center!important}}
+@media(max-width:980px){.page{padding:0!important}.workspace-shell{height:100vh!important;min-height:100vh!important;grid-template-columns:1fr!important;border-radius:0!important}.left-rail{display:none!important}.list-panel{max-width:none!important;max-height:48vh!important;border-right:0!important}.editor-panel{min-height:52vh!important}.record-list{max-height:none!important}.editor-topbar{grid-template-columns:1fr!important}.top-actions{justify-content:flex-start!important}.filters{grid-template-columns:1fr!important}.filter-actions{grid-template-columns:1fr!important}.side-column{grid-template-columns:1fr!important}}
+
+
+/* v2.9.40 - correcao definitiva da rail lateral */
+.workspace-shell{grid-template-columns:92px 420px minmax(0,1fr)!important;}
+.left-rail{width:92px!important;min-width:92px!important;max-width:92px!important;padding:12px 8px!important;overflow:hidden!important;}
+.rail-logo{width:48px!important;height:48px!important;margin-left:auto!important;margin-right:auto!important;}
+.rail-nav{width:100%!important;display:grid!important;justify-items:center!important;gap:9px!important;overflow:hidden!important;}
+.rail-btn{width:68px!important;max-width:68px!important;min-width:0!important;padding:10px 4px!important;margin:0 auto!important;border-radius:15px!important;overflow:hidden!important;white-space:normal!important;text-align:center!important;}
+.rail-btn span{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+.rail-btn span.icon{font-size:17px!important;line-height:1!important;}
+.rail-user{width:100%!important;overflow:hidden!important;}
+@media(max-width:1500px){.workspace-shell{grid-template-columns:88px 400px minmax(0,1fr)!important}.left-rail{width:88px!important;min-width:88px!important;max-width:88px!important}.rail-btn{width:64px!important;max-width:64px!important}}
+@media(max-width:1280px){.workspace-shell{grid-template-columns:84px 380px minmax(0,1fr)!important}.left-rail{width:84px!important;min-width:84px!important;max-width:84px!important}.rail-btn{width:62px!important;max-width:62px!important;font-size:11px!important}}
+
+
+/* v2.9.41 - hierarquia clara do cabeçalho do registro */
+.project-context{margin-top:5px;color:#BFE3FF;font-size:15px;font-weight:850;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:720px}.project-context .context-label{color:#7BD3FF;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-right:8px}.project-context .context-value{color:#F0E7D8}.project-context.empty .context-value{color:#B4A999}.title-sub{display:flex!important;gap:10px!important;align-items:center!important;flex-wrap:wrap!important}.editor-topbar .title-copy{display:grid!important;gap:2px!important}.editor-topbar .title-row{align-items:center!important}.editor-topbar .title-row h2{font-size:24px!important;line-height:1.15!important;letter-spacing:-.03em!important}.meta-strip{margin-top:0!important}.meta-value#metaProjeto{font-weight:900!important;color:#F0E7D8!important}
+@media(max-width:1500px){.project-context{max-width:520px;font-size:14px}.editor-topbar .title-row h2{font-size:22px!important}}
+@media(max-width:980px){.project-context{white-space:normal;max-width:none}.title-sub{font-size:12px!important}}
+</style>
+<link rel="stylesheet" href="/static/pulseos-light-full-v4218.css?v=4ca48010e2c42845">
+<link rel="stylesheet" href="/static/pulseos-light-audit-v4237.css?v=6bd2d31591820328">
+<script src="/static/pulseos-theme-gtf-v4215.js?v=21dd3eed343071bd"></script>
+<link rel="stylesheet" href="/static/pulseos-signature-v4244.css?v=c0a4ea7bd6be9aca">
+<link rel="stylesheet" href="/static/pulseos-ux-04a.css?v=3ac78a4ea0b0aa2e"><link rel="stylesheet" href="/static/pulseos-tipografia-04a2.css?v=3fec6354618f015a">
+</head>
+<body class="clean-pautas-page jackeline-aurora-ui">
+<div class="page">
+  <div class="workspace-shell">
+    <aside class="left-rail">
+      <div class="rail-logo">✦</div>
+      <nav class="rail-nav">
+        <a class="rail-btn active" href="/pautas"><span class="icon">📝</span><span>Registros</span></a>
+        <a class="rail-btn" href="/"><span class="icon">◫</span><span>Agenda</span></a>
+        <button class="rail-btn" type="button"><span class="icon">📁</span><span>Projetos</span></button>
+        <button class="rail-btn" type="button"><span class="icon">📊</span><span>Relatórios</span></button>
+        <button class="rail-btn" type="button"><span class="icon">⚙</span><span>Ajustes</span></button>
+      </nav>
+      <div class="rail-user">
+        <div class="avatar">JR</div>
+        <div>Jackeline R. Brito</div>
+      </div>
+    </aside>
+
+    <section class="list-panel">
+      <div class="list-head">
+        <h1>Caderno Executivo</h1>
+        <p>Registros executivos, decisões e anotações em um só lugar.</p>
+      </div>
+      <div class="search-wrap">
+        <div class="search-box"><input id="searchInput" placeholder="Buscar registros..."></div>
+        <div class="filters">
+          <div class="field"><label>Projeto</label><select id="projectInput"><option value="">Todos os projetos</option></select></div>
+          <div class="field"><label>Tipo</label><select id="typeInput"><option value="">Todos os tipos</option><option>Pauta de reunião</option><option>Anotação de projeto</option><option>Decisão</option><option>Acompanhamento</option><option>Risco / ponto de atenção</option><option>Próximo passo</option><option>Nota avulsa</option></select></div>
+          <div class="field"><label>Data</label><input id="dateInput" type="date"></div>
+        </div>
+        <div class="filter-actions">
+          <button class="filter-btn" id="applyFiltersBtn" type="button">Aplicar filtros</button>
+          <button class="filter-btn secondary" id="clearFiltersBtn" type="button">Limpar filtros</button>
+          <span class="filter-state" id="filterState">Sem filtros aplicados</span>
+        </div>
+      </div>
+      <div class="list-tabs">
+        <button class="tab active" data-view="ativas">Ativos <span class="count" id="activeCount">0</span></button>
+        <button class="tab" data-view="arquivadas">Arquivados <span class="count" id="archivedCount">0</span></button>
+      </div>
+      <div class="record-list" id="recordList"></div>
+      <div class="list-footer">
+        <span id="listSummary">Mostrando registros</span>
+        <div class="pager"><button type="button">‹</button><span class="current">1</span><button type="button">›</button></div>
+      </div>
+    </section>
+
+    <section class="editor-panel">
+      <div class="editor-topbar">
+        <div class="editor-title-wrap">
+          <div class="back-chip">←</div>
+          <div class="title-copy">
+            <div class="title-row">
+              <h2 id="editorTitle">Novo registro</h2>
+              <span class="chip" id="editorTypeChip">Nota avulsa</span>
+            </div>
+            <div class="project-context empty" id="editorProjectContext"><span class="context-label">Projeto:</span><span class="context-value">Registro avulso</span></div>
+            <p class="title-sub" id="editorSubtitle">Escreva pautas, anotações de projeto, decisões e acompanhamentos com mais espaço e menos clique.</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="btn ghost" id="newRecordBtn" type="button">Novo registro</button>
+          <button class="btn success" id="saveBtn" type="button">Salvar</button>
+          <button class="btn secondary" id="saveCloseBtn" type="button">Salvar e limpar</button>
+          <button class="btn warning" id="archiveBtn" type="button">Arquivar</button>
+          <button class="btn secondary hidden" id="reopenBtn" type="button">Reabrir</button>
+          <button class="btn danger" id="deleteBtn" type="button">Excluir</button>
+          <button class="btn ghost" id="refreshBtn" type="button">Atualizar</button>
+        </div>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-item"><span class="meta-label">Projeto</span><span class="meta-value" id="metaProjeto">Avulso</span></div>
+        <div class="meta-item"><span class="meta-label">Data</span><span class="meta-value" id="metaData">—</span></div>
+        <div class="meta-item"><span class="meta-label">Status</span><span class="meta-value"><span class="status-dot" id="metaStatus">Ativo</span></span></div>
+        <div class="meta-item"><span class="meta-label">Responsáveis</span><span class="meta-value" id="metaResponsaveis">—</span></div>
+      </div>
+
+      <form id="recordForm" class="editor-body">
+        <input type="hidden" id="recordId">
+        <input type="hidden" id="recordAtividadeId">
+        <input type="hidden" id="recordStatus" value="Aberta">
+        <div class="primary-column">
+          <section class="panel-card">
+            <div class="panel-card-head">
+              <h3>Registro principal</h3>
+              <div class="toolbar-inline">
+                <span class="tool-pill">Texto livre</span>
+                <span class="tool-pill">Mais espaço</span>
+              </div>
+            </div>
+            <div class="panel-card-body">
+              <textarea id="recordPrincipal" placeholder="Registre aqui o conteúdo principal. Este é o coração do Caderno Executivo."></textarea>
+            </div>
+          </section>
+          <div class="secondary-row">
+            <section class="panel-card">
+              <div class="panel-card-head"><h3>Próximos passos</h3></div>
+              <div class="panel-card-body"><textarea id="recordProximos" placeholder="Ações, encaminhamentos e próximos movimentos."></textarea></div>
+            </section>
+            <section class="panel-card">
+              <div class="panel-card-head"><h3>Decisões / observações</h3></div>
+              <div class="panel-card-body"><textarea id="recordDecisoes" placeholder="Decisões tomadas, observações importantes ou alinhamentos definidos."></textarea></div>
+            </section>
+          </div>
+        </div>
+
+        <aside class="side-column">
+          <section class="side-card">
+            <h3>Dados do registro</h3>
+            <div class="side-stack">
+              <div class="field"><label>Título</label><input id="recordTitulo" maxlength="220" placeholder="Dê um nome objetivo ao registro"></div>
+              <div class="field"><label>Tipo</label><select id="recordTipo"><option>Pauta de reunião</option><option>Anotação de projeto</option><option>Decisão</option><option>Acompanhamento</option><option>Risco / ponto de atenção</option><option>Próximo passo</option><option>Nota avulsa</option></select></div>
+              <div class="field"><label>Projeto (se houver)</label><input id="recordProjeto" placeholder="Ex.: Salesforce, Portal Capex"></div>
+              <div class="field"><label>Data</label><input id="recordData" type="date"></div>
+              <div class="field"><label>Responsáveis / envolvidos</label><input id="recordResponsaveis" placeholder="Pessoas relacionadas ao registro"></div>
+            </div>
+          </section>
+          <section class="side-card">
+            <h3>Contexto e classificação</h3>
+            <div class="side-stack">
+              <div class="field"><label>Resumo / contexto</label><textarea id="recordContexto" rows="6" placeholder="Contexto rápido para ajudar na leitura do registro."></textarea></div>
+              <div class="field"><label>Tags</label><input id="recordTags" placeholder="Ex.: treinamento | atacado | comercial"></div>
+              <div class="field"><label>Prioridade</label><select id="recordPrioridade"><option value="">Não definida</option><option>Baixa</option><option>Média</option><option>Alta</option><option>Crítica</option></select></div>
+              <div class="field"><label>Local / ambiente</label><input id="recordLocal" placeholder="Ex.: Teams, Matriz, Filial, Campo"></div>
+              <p class="help-text">Use o <strong>Registro principal</strong> para o conteúdo rico e deixe este bloco como apoio de contexto.</p>
+            </div>
+          </section>
+        </aside>
+      </form>
+
+      <div class="editor-footer">
+        <span id="footerHint">Área de trabalho dedicada: menos clique, mais foco e mais espaço útil.</span>
+        <span id="footerWords">0 caracteres no registro principal</span>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const state={items:[],view:'ativas',query:'',project:'',type:'',date:'',seq:0,abort:null,counts:{ativas:0,arquivadas:0},selected:null,filterTimer:null};
+const typeIcons={"Pauta de reunião":"👥","Anotação de projeto":"📝","Decisão":"⚖","Acompanhamento":"📈","Risco / ponto de atenção":"⚠","Próximo passo":"☑","Nota avulsa":"✦"};
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2400)}
+async function api(url,opts={}){const res=await fetch(url,opts);const txt=await res.text();let data={};try{data=txt?JSON.parse(txt):{}}catch(e){data={raw:txt}}if(!res.ok) throw new Error(data.erro||data.detail||('Erro '+res.status));return data}
+function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function today(){return new Date().toISOString().slice(0,10)}
+function fmtDate(v){if(!v)return '—'; const d=String(v).slice(0,10).split('-'); return d.length===3?`${d[2]}/${d[1]}/${d[0]}`:String(v)}
+function normalizeDateValue(v){if(!v)return ''; const s=String(v).trim(); const iso=s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(iso)return `${iso[1]}-${iso[2]}-${iso[3]}`; const br=s.match(/^(\d{2})\/(\d{2})\/(\d{4})/); if(br)return `${br[3]}-${br[2]}-${br[1]}`; const dt=new Date(s); if(!Number.isNaN(dt.getTime()))return dt.toISOString().slice(0,10); return s.slice(0,10)}
+function normalizeProject(p){return String(p||'').trim()||'Avulso'}
+function normalizeTipo(t){const v=String(t||'').trim().toLowerCase(); if(!v)return 'Nota avulsa'; if(v.includes('reuni')||v.includes('pauta'))return 'Pauta de reunião'; if(v.includes('projeto'))return 'Anotação de projeto'; if(v.includes('decis'))return 'Decisão'; if(v.includes('acomp'))return 'Acompanhamento'; if(v.includes('risco'))return 'Risco / ponto de atenção'; if(v.includes('próximo')||v.includes('proximo'))return 'Próximo passo'; return t}
+function typeClass(tipo){if(tipo==='Pauta de reunião')return 'type-reuniao'; if(tipo==='Anotação de projeto')return 'type-projeto'; if(tipo==='Decisão')return 'type-decisao'; if(tipo==='Acompanhamento'||tipo==='Próximo passo'||tipo==='Nota avulsa')return 'type-acompanhamento'; if(tipo==='Risco / ponto de atenção')return 'type-risco'; return 'type-acompanhamento'}
+function combinedPrincipal(item){return item?.anotacoes || item?.pauta || ''}
+function payload(statusOverride){const status=statusOverride||$('#recordStatus').value||'Aberta'; const principal=$('#recordPrincipal').value.trim(); const contexto=$('#recordContexto').value.trim(); const tags=[$('#recordTags').value.trim(),$('#recordPrioridade').value.trim(),$('#recordLocal').value.trim()].filter(Boolean).join(' | '); return {projeto:$('#recordProjeto').value.trim(),titulo:$('#recordTitulo').value.trim(),data:$('#recordData').value||today(),tipo:$('#recordTipo').value||'Nota avulsa',status,pauta:contexto,anotacoes:principal,decisoes:$('#recordDecisoes').value.trim(),proximos_passos:$('#recordProximos').value.trim(),responsaveis:$('#recordResponsaveis').value.trim(),tags,atividade_id:$('#recordAtividadeId').value?Number($('#recordAtividadeId').value):null,origem:$('#recordAtividadeId').value?'Agenda':'Manual'}}
+function matches(item){const q=state.query.toLowerCase().trim(); const p=state.project.trim(); const t=state.type; const d=state.date; const tipo=normalizeTipo(item.tipo); const projeto=normalizeProject(item.projeto); const data=normalizeDateValue(item.data); const hay=`${item.titulo||''} ${projeto} ${item.responsaveis||''} ${item.tags||''} ${item.pauta||''} ${item.anotacoes||''} ${tipo}`.toLowerCase(); if(q&&!hay.includes(q))return false; if(p&&projeto!==p)return false; if(t&&tipo!==t)return false; if(d&&data!==d)return false; return true}
+function getFilteredItems(){return state.items.filter(matches)}
+function hasActiveFilters(){return !!(state.query.trim()||state.project.trim()||state.type||state.date)}
+function updateFilterState(count){const parts=[]; if(state.query.trim())parts.push(`Busca: "${state.query.trim()}"`); if(state.project.trim())parts.push(`Projeto: ${state.project.trim()}`); if(state.type)parts.push(`Tipo: ${state.type}`); if(state.date)parts.push(`Data: ${fmtDate(state.date)}`); $('#filterState').textContent=parts.length?`${parts.join(' • ')} • ${count} resultado(s)`:'Sem filtros aplicados';}
+function syncProjectFilterOptions(){const sel=$('#projectInput'); if(!sel)return; const current=state.project||sel.value||''; const projects=[...new Set(state.items.map(i=>normalizeProject(i.projeto)).filter(v=>v&&v!=='Avulso'))].sort((a,b)=>a.localeCompare(b,'pt-BR')); sel.innerHTML='<option value="">Todos os projetos</option>'+projects.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join(''); if(projects.includes(current)){sel.value=current; state.project=current;} else {sel.value=''; state.project='';}}
+function applyFilters(options={}){const items=getFilteredItems(); render(); updateFilterState(items.length); if(options.syncSelection!==false){ const selectedId=String(state.selected?.id||''); const stillVisible=items.some(i=>String(i.id)===selectedId); if(!items.length){ if(hasActiveFilters()) openEditor(null); return; } if(!stillVisible){ openEditor(items[0]); render(); } }}
+
+function updateCounters(){ $('#activeCount').textContent=state.counts.ativas||0; $('#archivedCount').textContent=state.counts.arquivadas||0; }
+function render(){ $$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view)); updateCounters(); const list=$('#recordList'); const items=getFilteredItems(); $('#listSummary').textContent=`Mostrando ${items.length} registro(s)`; updateFilterState(items.length); if(!items.length){list.innerHTML=`<div class="empty">${state.view==='arquivadas'?'Nenhum registro arquivado encontrado.':'Nenhum registro ativo encontrado.'}</div>`;return} list.innerHTML=items.map(item=>{const id=Number(item.id); const tipo=normalizeTipo(item.tipo); const archived=state.view==='arquivadas'||/arquiv/i.test(String(item.status||''))||!!item.arquivada; return `<article class="record-card ${String(state.selected?.id||'')===String(id)?'active':''}" data-id="${id}"><div class="record-icon">${esc(typeIcons[tipo]||'✦')}</div><div class="record-main"><strong>${esc(item.titulo||'Registro sem título')}</strong><div class="record-meta"><span class="chip ${typeClass(tipo)}">${esc(tipo)}</span><span>${esc(normalizeProject(item.projeto))}</span></div></div><div class="record-side"><div class="record-date">${esc(fmtDate(item.data))}</div><div class="record-actions"><button class="mini-btn" type="button" data-action="open" data-id="${id}" title="Acessar">◉</button>${archived?`<button class="mini-btn warning" type="button" data-action="reopen" data-id="${id}" title="Reabrir">↺</button>`:`<button class="mini-btn warning" type="button" data-action="archive" data-id="${id}" title="Arquivar">⌁</button>`}<button class="mini-btn danger" type="button" data-action="delete" data-id="${id}" title="Excluir">⌫</button></div></div></article>`}).join('')}
+async function refreshCounts(){try{const [a,b]=await Promise.all([api('/api/caderno-executivo/v2/pautas?resumo=1'),api('/api/caderno-executivo/v2/arquivo')]); state.counts.ativas=(a.items||[]).length; state.counts.arquivadas=(b.items||[]).length; updateCounters();}catch(e){}}
+async function load(openId=null){const seq=++state.seq; if(state.abort)state.abort.abort(); state.abort=new AbortController(); document.body.classList.add('ce-loading'); $('#refreshBtn').textContent='Carregando...'; try{const url=state.view==='arquivadas'?'/api/caderno-executivo/v2/arquivo':'/api/caderno-executivo/v2/pautas?resumo=1'; const data=await api(url,{signal:state.abort.signal}); if(seq!==state.seq)return; state.items=data.items||[]; if(state.view==='ativas')state.counts.ativas=state.items.length; else state.counts.arquivadas=state.items.length; if(data.erro)toast(data.erro); syncProjectFilterOptions(); applyFilters({syncSelection:false}); refreshCounts(); const filtered=getFilteredItems(); const targetId=openId||state.selected?.id||(filtered[0]&&filtered[0].id); if(targetId) await openExisting(targetId); else openEditor(null);}catch(e){if(e.name!=='AbortError'){$('#recordList').innerHTML=`<div class="empty">${esc(e.message)}</div>`;toast('Erro ao carregar registros.')}}finally{document.body.classList.remove('ce-loading');$('#refreshBtn').textContent='Atualizar'}}
+async function openExisting(id){let item=state.items.find(x=>String(x.id)===String(id)); try{const data=await api('/api/caderno-executivo/v2/pautas?pauta_id='+encodeURIComponent(id)); item=(data.items||[])[0]||item}catch(e){} if(!item)return toast('Registro não encontrado.'); openEditor(item); render();}
+function updateHeaderMeta(){ const titulo=$('#recordTitulo').value.trim()||'Novo registro'; const projetoBruto=$('#recordProjeto').value.trim(); const projeto=projetoBruto||'Registro avulso'; $('#editorTitle').textContent=titulo; const ctx=$('#editorProjectContext'); ctx.classList.toggle('empty',!projetoBruto); ctx.innerHTML=`<span class="context-label">Projeto:</span><span class="context-value">${esc(projeto)}</span>`; const tipo=normalizeTipo($('#recordTipo').value); const chip=$('#editorTypeChip'); chip.textContent=tipo; chip.className='chip '+typeClass(tipo); $('#metaProjeto').textContent=projetoBruto||'Avulso'; $('#metaData').textContent=fmtDate($('#recordData').value||today()); $('#metaResponsaveis').textContent=$('#recordResponsaveis').value.trim()||'—'; const archived=/arquiv/i.test($('#recordStatus').value||''); $('#metaStatus').textContent=archived?'Arquivado':'Ativo'; $('#metaStatus').parentElement.classList.toggle('status-dot',!archived); if(archived){$('#metaStatus').parentElement.style.color='#F0C987'} else {$('#metaStatus').parentElement.style.color=''} $('#footerWords').textContent=`${($('#recordPrincipal').value||'').length} caracteres no registro principal`; }
+function openEditor(item=null){state.selected=item; $('#recordForm').reset(); $('#recordId').value=item?.id||''; $('#recordAtividadeId').value=item?.atividade_id||''; $('#recordStatus').value=item?.status||(/arquiv/i.test(String(item?.status||''))||item?.arquivada?'Arquivada':'Aberta'); $('#recordTitulo').value=item?.titulo||''; $('#recordTipo').value=normalizeTipo(item?.tipo)||'Nota avulsa'; $('#recordProjeto').value=normalizeProject(item?.projeto)==='Avulso'?'':item?.projeto||''; $('#recordData').value=item?.data||today(); $('#recordResponsaveis').value=item?.responsaveis||''; $('#recordContexto').value=item?.pauta||''; $('#recordPrincipal').value=combinedPrincipal(item); $('#recordProximos').value=item?.proximos_passos||''; $('#recordDecisoes').value=item?.decisoes||''; $('#recordTags').value=item?.tags||''; $('#recordPrioridade').value=''; $('#recordLocal').value=''; const archived=/arquiv/i.test(String($('#recordStatus').value||''))||!!item?.arquivada; $('#editorSubtitle').textContent=item?.id?`${normalizeTipo(item?.tipo)} • ${fmtDate(item?.data)}${item?.origem?` • Origem: ${item.origem}`:''}`:'Escreva pautas, anotações de projeto, decisões e acompanhamentos com mais espaço e menos clique.'; $('#archiveBtn').classList.toggle('hidden',!item?.id||archived); $('#reopenBtn').classList.toggle('hidden',!item?.id||!archived); $('#deleteBtn').classList.toggle('hidden',!item?.id); updateHeaderMeta(); }
+async function save(closeAfter=false){const id=$('#recordId').value; const body=payload(); if(!body.titulo)return toast('Informe o título do registro.'); if(!body.data)return toast('Informe a data.'); $('#saveBtn').disabled=true; $('#saveCloseBtn').disabled=true; try{let currentId=id; if(id){await api('/api/caderno-executivo/v2/pautas/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); toast('Registro salvo.');}else{const created=await api('/api/caderno-executivo/v2/pautas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); currentId=created.id||''; $('#recordId').value=currentId; toast('Registro criado.');} if(closeAfter){openEditor(null);} await load(currentId);}catch(e){toast(e.message)}finally{$('#saveBtn').disabled=false;$('#saveCloseBtn').disabled=false}}
+async function archiveCurrent(idFromList=null){const id=idFromList||$('#recordId').value; if(!id)return; try{await api('/api/caderno-executivo/v2/pautas/'+id+'/arquivar',{method:'PATCH'}); toast('Registro arquivado.'); if(String(id)===String($('#recordId').value)) openEditor(null); await load()}catch(e){toast(e.message)}}
+async function reopenCurrent(idFromList=null){const id=idFromList||$('#recordId').value; if(!id)return; try{await api('/api/caderno-executivo/v2/pautas/'+id+'/reabrir',{method:'PATCH'}); toast('Registro reaberto.'); await load(id)}catch(e){toast(e.message)}}
+async function deleteCurrent(idFromList=null){const id=idFromList||$('#recordId').value; if(!id)return; if(!confirm('Excluir este registro permanentemente? Esta ação não poderá ser desfeita.'))return; try{await api('/api/caderno-executivo/v2/pautas/'+id,{method:'DELETE'}); toast('Registro excluído.'); if(String(id)===String($('#recordId').value)) openEditor(null); await load()}catch(e){toast(e.message)}}
+function clearFilters(){state.query=''; state.project=''; state.type=''; state.date=''; $('#searchInput').value=''; $('#projectInput').value=''; $('#typeInput').value=''; $('#dateInput').value=''; applyFilters();}
+function bind(){ $('#newRecordBtn').onclick=()=>openEditor(null); $('#saveBtn').onclick=e=>{e.preventDefault();save(false)}; $('#saveCloseBtn').onclick=e=>{e.preventDefault();save(true)}; $('#archiveBtn').onclick=()=>archiveCurrent(); $('#reopenBtn').onclick=()=>reopenCurrent(); $('#deleteBtn').onclick=()=>deleteCurrent(); $('#refreshBtn').onclick=()=>load(); $('#applyFiltersBtn').onclick=()=>applyFilters(); $('#clearFiltersBtn').onclick=()=>clearFilters(); $('#searchInput').oninput=e=>{clearTimeout(state.filterTimer); state.filterTimer=setTimeout(()=>{state.query=e.target.value; applyFilters();},80)}; $('#projectInput').onchange=e=>{state.project=e.target.value;applyFilters()}; $('#typeInput').onchange=e=>{state.type=e.target.value;applyFilters()}; $('#dateInput').onchange=e=>{state.date=e.target.value;applyFilters()}; $$('.tab').forEach(b=>b.onclick=()=>{state.view=b.dataset.view;load()}); $('#recordList').onclick=e=>{const btn=e.target.closest('[data-action]'); if(btn){const id=btn.dataset.id; const action=btn.dataset.action; if(action==='open')openExisting(id); else if(action==='archive')archiveCurrent(id); else if(action==='reopen')reopenCurrent(id); else if(action==='delete')deleteCurrent(id); return;} const card=e.target.closest('[data-id]'); if(card)openExisting(card.dataset.id)}; ['recordTitulo','recordTipo','recordProjeto','recordData','recordResponsaveis','recordPrincipal'].forEach(id=>$('#'+id).addEventListener('input',updateHeaderMeta)); $('#recordTipo').addEventListener('change',updateHeaderMeta); }
+async function openFromUrl(){const params=new URLSearchParams(location.search); const id=params.get('pauta_id'); if(id) await load(id); else await load();}
+bind(); openEditor(null); openFromUrl();
+})();
+</script>
+<script src="/static/pulseos-sidebar-brand.js?v=e040ce3a3484563c"></script></body>
+</html>

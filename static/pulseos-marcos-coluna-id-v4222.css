@@ -1,0 +1,96 @@
+/* PulseOS V4222 - ID em coluna propria no Plano de Entregas.
+   Altera apenas a apresentacao; preserva dados, filtros, ordenacao e hierarquia. */
+#aeMilestonesPanel .ae-ms-tablehead,
+#aeMilestonesPanel .ae-ms-row-main {
+  grid-template-columns: 70px minmax(210px, 2.1fr) 136px 118px 145px 145px minmax(218px, 244px);
+  column-gap: 12px;
+}
+#aeMilestonesPanel .ae-ms-tablehead > span:first-child {
+  padding-left: 2px;
+}
+#aeMilestonesPanel .ae-ms-id-cell {
+  min-width: 0;
+  align-self:center;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+#aeMilestonesPanel .ae-ms-id-cell .ae-ms-id-badge {
+  box-sizing:border-box;
+  justify-content:center;
+  font-variant-numeric:tabular-nums;
+  min-width:44px;
+  max-width:100%;
+  padding:5px 9px;
+  font-size:11px;
+  letter-spacing:0;
+}
+@media(max-width:1320px) and (min-width:1101px) {
+  #aeMilestonesPanel .ae-ms-tablehead,
+  #aeMilestonesPanel .ae-ms-row-main {
+    grid-template-columns:64px minmax(190px, 2fr) 110px 99px 118px 130px 200px;
+    column-gap:9px;
+  }
+}
+@media(max-width:1100px) {
+  #aeMilestonesPanel .ae-ms-row-main {
+    grid-template-columns:64px repeat(3,minmax(0,1fr));
+    column-gap:12px;
+    row-gap:9px;
+  }
+  #aeMilestonesPanel .ae-ms-id-cell {grid-column:1;grid-row:1/3;align-self:start}
+  #aeMilestonesPanel .ae-ms-name {grid-column:2/-1;grid-row:1}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(3){grid-column:2;grid-row:2}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(4){grid-column:3;grid-row:2}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(5){grid-column:4;grid-row:2}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(6){grid-column:2/-1;grid-row:3}
+  #aeMilestonesPanel .ae-ms-actions {grid-column:2/-1;grid-row:4;justify-content:flex-start}
+}
+@media(max-width:680px) {
+  #aeMilestonesPanel .ae-ms-row-main {
+    grid-template-columns:56px minmax(0,1fr);
+    column-gap:10px;
+    row-gap:8px;
+  }
+  #aeMilestonesPanel .ae-ms-id-cell {grid-column:1;grid-row:1/3;align-self:start}
+  #aeMilestonesPanel .ae-ms-name {grid-column:2;grid-row:1}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(3){grid-column:2;grid-row:2}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(4){grid-column:2;grid-row:3}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(5){grid-column:2;grid-row:4}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(6){grid-column:2;grid-row:5}
+  #aeMilestonesPanel .ae-ms-actions {grid-column:2;grid-row:6;justify-content:flex-start}
+}
+
+
+/* Compatibilidade com o alinhamento legado v4133: a segunda celula agora e o nome.
+   Impede que a regra antiga de nth-child(2) transforme o titulo em grid de status. */
+body.ae-body #aeMilestonesPanel .ae-ms-row-main > .ae-ms-name{
+  display:block!important;
+  grid-template-rows:none!important;
+  min-height:0!important;
+  align-content:normal!important;
+  align-items:normal!important;
+  justify-content:normal!important;
+  flex-direction:initial!important;
+  padding-top:2px!important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-row-main > .ae-ms-status-cell{
+  display:grid!important;
+  grid-template-rows:28px auto!important;
+  align-items:center!important;
+  justify-items:start!important;
+  align-content:start!important;
+  gap:4px!important;
+  min-height:28px!important;
+  padding:0!important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-row-main > .ae-ms-status-cell .ae-ms-status{
+  grid-row:1!important;
+  align-self:center!important;
+  margin:0!important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-row-main > .ae-ms-status-cell .ae-ms-overdue{
+  grid-row:2!important;
+  align-self:start!important;
+  margin:0!important;
+}

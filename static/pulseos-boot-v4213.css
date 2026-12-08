@@ -1,0 +1,26 @@
+/* PulseOS V4213: marca unica em transicoes, sem flash de splash legado. */
+.ae-loading.pulseos-boot{
+  opacity:0!important; visibility:hidden!important; pointer-events:none!important;
+  transition:opacity .18s ease!important;
+  background:radial-gradient(circle at 25% 20%,rgba(13,116,213,.22),transparent 33vw),
+             radial-gradient(circle at 75% 60%,rgba(87,212,119,.11),transparent 30vw),
+             linear-gradient(135deg,#041b3a,#04111f)!important;
+}
+.ae-loading.pulseos-boot.is-visible:not(.hidden){opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+.ae-loading.pulseos-boot.hidden{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.pulseos-boot .pulseos-boot-logo{
+  width:82px;height:82px;margin:0 auto 19px;display:grid;place-items:center;
+  border-radius:23px;color:#fff;background:linear-gradient(140deg,#0d74d5,#00a9d9 58%,#57d477);
+  box-shadow:0 14px 36px rgba(0,22,62,.35);border:1px solid rgba(255,255,255,.18);
+}
+.pulseos-boot .pulseos-boot-logo svg{width:57px;height:57px}
+.pulseos-boot .pulseos-boot-wordmark{font:900 37px/1.05 system-ui,-apple-system,sans-serif;letter-spacing:-.055em;color:#faffff}
+.pulseos-boot .pulseos-boot-wordmark span{color:#82e55b}
+.pulseos-boot .loading-inner h1{margin-top:17px!important}
+.pulseos-boot .loading-bar{height:7px!important}
+.pulseos-boot .loading-fill{background:linear-gradient(90deg,#0d74d5,#00b6ed,#79d853)!important}
+body.light-mode .ae-loading.pulseos-boot{
+  background:radial-gradient(circle at 25% 20%,rgba(13,116,213,.08),transparent 33vw),linear-gradient(135deg,#edf6fc,#fff)!important;
+}
+body.light-mode .pulseos-boot .pulseos-boot-wordmark{color:#073b63}
+@media (prefers-reduced-motion: reduce){.ae-loading.pulseos-boot{transition:none!important}}

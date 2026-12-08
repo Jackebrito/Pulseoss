@@ -1,0 +1,402 @@
+/* PulseOS v4221 | Identificadores, filtros e ordenacao no Plano de Entregas.
+   Apenas apresentacao. Nenhuma gravacao, mudanca no banco ou na API.
+   Paleta GTF: azul #00358E, ciano #00B6ED, verde #79D853.
+*/
+#aeMilestonesPanel .ae-ms-controls{
+  display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:0 0 10px;
+  padding:12px;border:1px solid #2b4869;border-radius:12px;background:#101f34;
+}
+#aeMilestonesPanel .ae-ms-filter-group{display:flex;gap:10px;flex:1 1 470px;min-width:0;flex-wrap:wrap;align-items:end}
+#aeMilestonesPanel .ae-ms-control{display:flex;flex:1 1 140px;min-width:125px;flex-direction:column;gap:5px;
+  color:#b8cce3;font-size:10px;font-weight:800;letter-spacing:.025em;text-transform:uppercase}
+#aeMilestonesPanel .ae-ms-control select,
+#aeMilestonesPanel .ae-ms-control input{
+  width:100%;min-height:39px;margin:0;box-sizing:border-box;padding:8px 10px;border:1px solid #426185;
+  border-radius:9px;color:#e4f1ff;background:#0b1829;font-family:inherit;font-size:12px;font-weight:600;color-scheme:dark;
+}
+#aeMilestonesPanel .ae-ms-control select:focus-visible,
+#aeMilestonesPanel .ae-ms-control input:focus-visible,
+#aeMilestonesPanel .ae-ms-sort-btn:focus-visible,
+#aeMilestonesPanel .ae-ms-clear:focus-visible{outline:2px solid #00b6ed;outline-offset:2px}
+#aeMilestonesPanel .ae-ms-sort-group{display:flex;flex:0 1 auto;gap:6px;align-items:end;flex-wrap:wrap}
+#aeMilestonesPanel .ae-ms-sort-label{width:100%;color:#b8cce3;font-size:10px;font-weight:800;letter-spacing:.025em;text-transform:uppercase}
+#aeMilestonesPanel .ae-ms-sort-btn,
+#aeMilestonesPanel .ae-ms-clear{min-height:39px;padding:8px 10px;border:1px solid #426185;border-radius:9px;
+  background:#172a43;color:#dcecff;cursor:pointer;font-size:12px;font-weight:800;white-space:nowrap}
+#aeMilestonesPanel .ae-ms-sort-btn:hover,
+#aeMilestonesPanel .ae-ms-clear:not(:disabled):hover{background:#1e3c60;border-color:#5c8ec6}
+#aeMilestonesPanel .ae-ms-sort-btn.active{border-color:#00b6ed;background:#0e3e65;color:#c3efff}
+#aeMilestonesPanel .ae-ms-sort-btn span{padding-left:4px;font-size:14px}
+#aeMilestonesPanel .ae-ms-clear:disabled{opacity:.45;cursor:default}
+#aeMilestonesPanel .ae-ms-results{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:0 3px 12px;color:#a8bdd4;font-size:11px;line-height:1.35}
+#aeMilestonesPanel .ae-ms-results strong{color:#e7f0fc;font-weight:800}
+#aeMilestonesPanel .ae-ms-range-warning{color:#ffca75;font-weight:800}
+#aeMilestonesPanel .ae-ms-name-line{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;min-width:0}
+#aeMilestonesPanel .ae-ms-name-line strong{overflow-wrap:anywhere}
+#aeMilestonesPanel .ae-ms-id-badge{display:inline-flex;align-items:center;width:max-content;flex:0 0 auto;
+  padding:3px 7px;border:1px solid #345878;border-radius:6px;background:#17324c;color:#9edfff;
+  font-size:10px;font-weight:900;letter-spacing:.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#aeMilestonesPanel .ae-ms-child-code{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#aeMilestonesPanel .ae-ms-child-hierarchy{color:#6abfa9;font-size:10px;font-weight:800}
+#aeMilestonesPanel .ae-ms-child-head,
+#aeMilestonesPanel .ae-ms-child-row{grid-template-columns:88px minmax(175px,1.8fr) 125px 105px minmax(130px,1fr) 105px 105px 120px}
+@media(max-width:1280px){
+  #aeMilestonesPanel .ae-ms-child-head,#aeMilestonesPanel .ae-ms-child-row{
+    grid-template-columns:88px minmax(155px,1.8fr) 115px 95px 120px 95px 95px 105px}
+}
+@media(max-width:1100px){
+  #aeMilestonesPanel .ae-ms-child-row{grid-template-columns:88px 1fr 120px}
+  #aeMilestonesPanel .ae-ms-sort-group{flex:1 1 230px}
+}
+@media(max-width:680px){
+  #aeMilestonesPanel .ae-ms-controls{padding:10px}
+  #aeMilestonesPanel .ae-ms-filter-group{flex:1 1 100%}
+  #aeMilestonesPanel .ae-ms-control{flex:1 1 145px}
+  #aeMilestonesPanel .ae-ms-sort-group{flex:1 1 100%}
+  #aeMilestonesPanel .ae-ms-sort-btn{flex:1 1 auto}
+  #aeMilestonesPanel .ae-ms-child-row{grid-template-columns:82px minmax(0,1fr)}
+}
+/* Modo claro: controles e identificadores contrastantes; nao interfere no escuro. */
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-controls{
+  background:#f4f8fd!important;border-color:#cadced!important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-control,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-sort-label{color:#35546f!important}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-control select,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-control input{
+  background:#ffffff!important;border-color:#b9d1e6!important;color:#193854!important;color-scheme:light!important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-sort-btn,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-clear{
+  background:#fff!important;color:#00358e!important;border-color:#b9d1e6!important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-sort-btn:hover,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-clear:not(:disabled):hover{background:#e7f3ff!important}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-sort-btn.active{
+  background:#dff3ff!important;color:#00358e!important;border-color:#00b6ed!important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-results{color:#526d85!important}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-results strong{color:#00358e!important}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-range-warning{color:#a55500!important}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-id-badge{
+  background:#eaf4fe!important;border-color:#b9d9f1!important;color:#00358e!important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-child-hierarchy{color:#21704a!important}
+
+/* PulseOS V4222 - ID em coluna propria no Plano de Entregas.
+   Altera apenas a apresentacao; preserva dados, filtros, ordenacao e hierarquia. */
+#aeMilestonesPanel .ae-ms-tablehead,
+#aeMilestonesPanel .ae-ms-row-main {
+  grid-template-columns: 70px minmax(210px, 2.1fr) 136px 118px 145px 145px minmax(218px, 244px);
+  column-gap: 12px;
+}
+#aeMilestonesPanel .ae-ms-tablehead > span:first-child {
+  padding-left: 2px;
+}
+#aeMilestonesPanel .ae-ms-id-cell {
+  min-width: 0;
+  align-self:center;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+#aeMilestonesPanel .ae-ms-id-cell .ae-ms-id-badge {
+  box-sizing:border-box;
+  justify-content:center;
+  font-variant-numeric:tabular-nums;
+  min-width:44px;
+  max-width:100%;
+  padding:5px 9px;
+  font-size:11px;
+  letter-spacing:0;
+}
+@media(max-width:1320px) and (min-width:1101px) {
+  #aeMilestonesPanel .ae-ms-tablehead,
+  #aeMilestonesPanel .ae-ms-row-main {
+    grid-template-columns:64px minmax(190px, 2fr) 110px 99px 118px 130px 200px;
+    column-gap:9px;
+  }
+}
+@media(max-width:1100px) {
+  #aeMilestonesPanel .ae-ms-row-main {
+    grid-template-columns:64px repeat(3,minmax(0,1fr));
+    column-gap:12px;
+    row-gap:9px;
+  }
+  #aeMilestonesPanel .ae-ms-id-cell {grid-column:1;grid-row:1/3;align-self:start}
+  #aeMilestonesPanel .ae-ms-name {grid-column:2/-1;grid-row:1}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(3){grid-column:2;grid-row:2}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(4){grid-column:3;grid-row:2}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(5){grid-column:4;grid-row:2}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(6){grid-column:2/-1;grid-row:3}
+  #aeMilestonesPanel .ae-ms-actions {grid-column:2/-1;grid-row:4;justify-content:flex-start}
+}
+@media(max-width:680px) {
+  #aeMilestonesPanel .ae-ms-row-main {
+    grid-template-columns:56px minmax(0,1fr);
+    column-gap:10px;
+    row-gap:8px;
+  }
+  #aeMilestonesPanel .ae-ms-id-cell {grid-column:1;grid-row:1/3;align-self:start}
+  #aeMilestonesPanel .ae-ms-name {grid-column:2;grid-row:1}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(3){grid-column:2;grid-row:2}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(4){grid-column:2;grid-row:3}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(5){grid-column:2;grid-row:4}
+  #aeMilestonesPanel .ae-ms-row-main > div:nth-child(6){grid-column:2;grid-row:5}
+  #aeMilestonesPanel .ae-ms-actions {grid-column:2;grid-row:6;justify-content:flex-start}
+}
+
+
+/* Compatibilidade com o alinhamento legado v4133: a segunda celula agora e o nome.
+   Impede que a regra antiga de nth-child(2) transforme o titulo em grid de status. */
+body.ae-body #aeMilestonesPanel .ae-ms-row-main > .ae-ms-name{
+  display:block!important;
+  grid-template-rows:none!important;
+  min-height:0!important;
+  align-content:normal!important;
+  align-items:normal!important;
+  justify-content:normal!important;
+  flex-direction:initial!important;
+  padding-top:2px!important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-row-main > .ae-ms-status-cell{
+  display:grid!important;
+  grid-template-rows:28px auto!important;
+  align-items:center!important;
+  justify-items:start!important;
+  align-content:start!important;
+  gap:4px!important;
+  min-height:28px!important;
+  padding:0!important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-row-main > .ae-ms-status-cell .ae-ms-status{
+  grid-row:1!important;
+  align-self:center!important;
+  margin:0!important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-row-main > .ae-ms-status-cell .ae-ms-overdue{
+  grid-row:2!important;
+  align-self:start!important;
+  margin:0!important;
+}
+
+/* PulseOS V4223 - Filtros coesos com os componentes do PulseOS.
+   Este arquivo REUNE as regras do V4221 + V4222: nao depende de CSS anterior.
+   Apenas apresentacao; nao altera dados, endpoints ou identificadores. */
+
+/* Barra de filtros e ordenacao, com dimensoes semelhantes as demais barras de filtros. */
+body.ae-body #aeMilestonesPanel .ae-ms-controls {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) max-content max-content !important;
+  align-items: end !important;
+  column-gap: 14px !important;
+  row-gap: 12px !important;
+  margin: 0 0 8px !important;
+  padding: 14px 16px !important;
+  border: 1px solid #2b4869 !important;
+  border-radius: 14px !important;
+  background: #101f34 !important;
+  box-shadow: none !important;
+  font-family: var(--pulseos-font, "Gellix", Helvetica, Arial, sans-serif) !important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-filter-group {
+  display: grid !important;
+  grid-template-columns: minmax(165px, 1.05fr) repeat(2, minmax(160px, .9fr)) !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  flex: initial !important;
+  align-items: end !important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-control {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #b8cce3 !important;
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  letter-spacing: .055em !important;
+  text-transform: uppercase !important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-control select,
+body.ae-body #aeMilestonesPanel .ae-ms-control input {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border: 1px solid #426185 !important;
+  border-radius: 10px !important;
+  background: #0b1829 !important;
+  color: #eef6ff !important;
+  box-shadow: none !important;
+  font-family: var(--pulseos-font, "Gellix", Helvetica, Arial, sans-serif) !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color-scheme: dark !important;
+  cursor: pointer !important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-control input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-sort-group {
+  display: grid !important;
+  grid-template-columns: auto auto !important;
+  grid-template-rows: min-content 42px !important;
+  gap: 7px 7px !important;
+  flex: none !important;
+  min-width: 0 !important;
+  align-items: end !important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-sort-label {
+  display: block !important;
+  width: auto !important;
+  grid-column: 1 / -1 !important;
+  color: #b8cce3 !important;
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  letter-spacing: .055em !important;
+  text-transform: uppercase !important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-sort-btn,
+body.ae-body #aeMilestonesPanel .ae-ms-clear {
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 3px !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  padding: 0 13px !important;
+  margin: 0 !important;
+  border: 1px solid #426185 !important;
+  border-radius: 10px !important;
+  background: #172a43 !important;
+  color: #e5f1fe !important;
+  box-sizing: border-box !important;
+  font-family: var(--pulseos-font, "Gellix", Helvetica, Arial, sans-serif) !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  font-weight: 750 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-sort-btn span {
+  font-size: 14px !important;
+  line-height: 1 !important;
+  padding-left: 1px !important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-sort-btn.active {
+  background: #123e69 !important;
+  color: #ccefff !important;
+  border-color: #00b6ed !important;
+  box-shadow: inset 0 -2px 0 #79d853 !important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-sort-btn:hover,
+body.ae-body #aeMilestonesPanel .ae-ms-clear:not(:disabled):hover {
+  background: #214367 !important;
+  border-color: #00b6ed !important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-clear { min-width: 80px !important; }
+body.ae-body #aeMilestonesPanel .ae-ms-clear:disabled { opacity: .56 !important; cursor: not-allowed !important; }
+body.ae-body #aeMilestonesPanel .ae-ms-control select:focus-visible,
+body.ae-body #aeMilestonesPanel .ae-ms-control input:focus-visible,
+body.ae-body #aeMilestonesPanel .ae-ms-sort-btn:focus-visible,
+body.ae-body #aeMilestonesPanel .ae-ms-clear:focus-visible {
+  outline: 2px solid #00b6ed !important;
+  outline-offset: 2px !important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-results {
+  display: flex !important;
+  gap: 12px !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  margin: 0 0 5px !important;
+  padding: 0 3px 12px !important;
+  color: #a8bdd4 !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+body.ae-body #aeMilestonesPanel .ae-ms-results strong { color: #e7f0fc !important; }
+body.ae-body #aeMilestonesPanel .ae-ms-range-warning { color: #ffcb80 !important; font-weight: 800 !important; }
+
+/* Tema claro GTF: superficies brancas, divisorias suaves, tipografia contrastante. */
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-controls {
+  background: #f5f9fe !important;
+  border-color: #d3e2f1 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-control,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-sort-label {
+  color: #385779 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-control select,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-control input {
+  background: #ffffff !important;
+  border-color: #bfd1e8 !important;
+  color: #15375e !important;
+  color-scheme: light !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-sort-btn,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-clear {
+  background: #ffffff !important;
+  color: #00358e !important;
+  border-color: #bfd1e8 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-sort-btn:hover,
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-clear:not(:disabled):hover {
+  background: #e9f4ff !important;
+  border-color: #7ab9df !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-sort-btn.active {
+  background: #00358e !important;
+  border-color: #00358e !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 -2px 0 #79d853 !important;
+}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-results {color:#536d88 !important;}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-results strong {color:#00358e !important;}
+html[data-pulse-theme="light"] body.ae-body #aeMilestonesPanel .ae-ms-range-warning {color:#a55b12 !important;}
+
+/* Responsivo: quebrar em linhas coerentes antes dos elementos comprimirem. */
+@media (max-width: 1320px) {
+  body.ae-body #aeMilestonesPanel .ae-ms-controls {
+    grid-template-columns: minmax(0,1fr) auto !important;
+    row-gap: 12px !important;
+  }
+  body.ae-body #aeMilestonesPanel .ae-ms-filter-group {grid-column:1 / -1 !important;}
+  body.ae-body #aeMilestonesPanel .ae-ms-sort-group {grid-column:1 !important;grid-row:2 !important;justify-content:start !important;}
+  body.ae-body #aeMilestonesPanel .ae-ms-clear {grid-column:2 !important;grid-row:2 !important;justify-self:end !important;}
+}
+@media (max-width: 720px) {
+  body.ae-body #aeMilestonesPanel .ae-ms-controls {padding:12px !important;gap:12px !important;}
+  body.ae-body #aeMilestonesPanel .ae-ms-filter-group {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  body.ae-body #aeMilestonesPanel .ae-ms-control:first-child {grid-column:1 / -1 !important;}
+  body.ae-body #aeMilestonesPanel .ae-ms-sort-btn {min-width:0 !important;}
+}
+@media (max-width: 460px) {
+  body.ae-body #aeMilestonesPanel .ae-ms-controls {grid-template-columns:1fr !important;}
+  body.ae-body #aeMilestonesPanel .ae-ms-filter-group {grid-template-columns:1fr !important;}
+  body.ae-body #aeMilestonesPanel .ae-ms-control:first-child {grid-column:auto !important;}
+  body.ae-body #aeMilestonesPanel .ae-ms-sort-group {grid-column:1 !important;grid-row:auto !important;grid-template-columns: auto auto !important;}
+  body.ae-body #aeMilestonesPanel .ae-ms-clear {grid-column:1 !important;grid-row:auto !important;justify-self:start !important;}
+}
+@media (prefers-reduced-motion: reduce) {
+  body.ae-body #aeMilestonesPanel .ae-ms-sort-btn,
+  body.ae-body #aeMilestonesPanel .ae-ms-clear{transition:none !important;}
+}

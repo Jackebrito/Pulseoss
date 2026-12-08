@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>PulseOS | Diagnóstico de Implantação Torniquetes</title>
+  <style>
+    :root {color-scheme:dark;--bg:#081427;--surface:#101f35;--card:#132740;--border:#31445f;--text:#e8f2ff;--muted:#9eb3ca;--blue:#00b6ed;--green:#79d853;--alert:#f6ca63;--danger:#ff98a2;--accent:#00358e}
+    :root.light {color-scheme:light;--bg:#f4f8fc;--surface:#fff;--card:#f5f9ff;--border:#d6e2f0;--text:#17365f;--muted:#536980;--blue:#007fad;--green:#377b25;--alert:#965c10;--danger:#ae283e;--accent:#00358e}
+    *{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0;font:14px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+    .wrap{max-width:1110px;margin:0 auto;padding:24px 22px 60px}
+    header{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:9px 0 24px;border-bottom:1px solid var(--border)}
+    .brand{display:flex;align-items:center;gap:14px}.brand img{width:52px;height:52px;object-fit:contain;border-radius:12px;background:#07152a;padding:7px;border:1px solid #244267}
+    h1{font-size:clamp(24px,3.2vw,32px);line-height:1.14;margin:5px 0 0;font-weight:790;letter-spacing:-.035em}
+    h2{font-size:18px;letter-spacing:-.015em;margin:0 0 12px}p{margin:6px 0 0}.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:850;text-transform:uppercase;color:var(--blue)}
+    .muted{color:var(--muted)}.info{background:var(--card);border-left:4px solid var(--blue);border-radius:10px;padding:14px 17px;margin:24px 0 18px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 27px}.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:11px;padding:12px 17px;font-weight:750;font-size:13px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+    .btn.primary{background:#00358e;border-color:#00358e;color:#fff}.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.btn[disabled]{opacity:.55;cursor:wait}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 22px}.stat{border:1px solid var(--border);border-radius:13px;padding:16px;background:var(--surface)}
+    .stat small{display:block;font-weight:750;color:var(--muted);font-size:11px;letter-spacing:.045em;text-transform:uppercase}.stat strong{font-size:17px;display:block;overflow-wrap:anywhere;margin-top:7px}
+    .stat.ok{border-top:3px solid var(--green)}.stat.warn{border-top:3px solid var(--alert)}.stat.error{border-top:3px solid var(--danger)}
+    .panel{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:21px;margin:15px 0;box-shadow:0 9px 30px #00152b0a}
+    .panel.good{border-left:5px solid var(--green)}.panel.warning{border-left:5px solid var(--alert)}.panel.danger{border-left:5px solid var(--danger)}
+    .panel p{overflow-wrap:anywhere}.reason{font-size:15px;line-height:1.55;margin:0}.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+    .row{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:13px;min-width:0}
+    .row small{display:block;color:var(--muted);font-weight:700;margin-bottom:5px}.row strong{display:block;overflow-wrap:anywhere;font-weight:700}
+    .pill{display:inline-block;border-radius:999px;font-size:12px;padding:3px 9px;border:1px solid var(--border);background:var(--card);color:var(--text);margin:0 6px 6px 0}
+    .empty{color:var(--muted);padding:8px 0}pre{border:1px solid var(--border);padding:16px;border-radius:10px;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .foot{color:var(--muted);font-size:12px;margin-top:25px}.hidden{display:none!important}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.wrap{padding:20px 14px 48px}.rows,.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.panel{padding:16px}}
+  </style>
+<link rel="stylesheet" href="/static/pulseos-signature-v4244.css?v=c0a4ea7bd6be9aca">
+<link rel="stylesheet" href="/static/pulseos-tipografia-04a2.css?v=3fec6354618f015a">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand"><img src="/static/app-icon.png?v=1ca6a71010b539b2" alt="PulseOS"><div><span class="eyebrow">PulseOS / Auditoria somente leitura</span><h1>Diagnóstico do projeto<br>Implantação Torniquetes</h1></div></div>
+      <a class="btn" href="/acompanhamentos">← Voltar aos acompanhamentos</a>
+    </header>
+    <div class="info"><strong>Nenhum registro será alterado.</strong><p>Esta página consulta as APIs já existentes e compara a resposta do servidor com o cache deste navegador. Não recupera, exclui, reclassifica ou salva projetos. Para o diagnóstico completo, entre no PulseOS com perfil administrador.</p></div>
+    <div class="actions"><button type="button" class="btn primary" id="run">Executar diagnóstico</button><button type="button" class="btn" id="copy" disabled>Copiar resultado</button><button type="button" class="btn" id="theme">Alternar tema</button></div>
+    <section class="grid" aria-label="Situação das consultas">
+      <div class="stat" id="statDatabase"><small>Banco do servidor</small><strong>Não consultado</strong></div>
+      <div class="stat" id="statActive"><small>API - projeto ativo</small><strong>Não consultada</strong></div>
+      <div class="stat" id="statPreference"><small>Classificação</small><strong>Não consultada</strong></div>
+      <div class="stat" id="statDiagnostic"><small>Diagnóstico administrativo</small><strong>Não consultado</strong></div>
+    </section>
+    <section class="panel hidden" id="conclusion" aria-live="polite"><h2>Conclusão preliminar</h2><p class="reason" id="reason"></p></section>
+    <section class="panel"><h2>Registros identificados</h2><p class="muted">Somente os registros que contenham “Torniquete” no título ou no nome do projeto são exibidos.</p><div id="records" class="rows"><p class="empty">Execute o diagnóstico para consultar.</p></div></section>
+    <section class="panel"><h2>Dados do navegador</h2><div id="local" class="rows"><p class="empty">Execute o diagnóstico para consultar.</p></div></section>
+    <section class="panel"><h2>Resumo técnico compartilhável</h2><p class="muted">Não inclui descrições, histórico, nomes de terceiros, e-mails, telefones, credenciais ou dados de outros projetos.</p><pre id="summary">Execute o diagnóstico para gerar o resumo.</pre></section>
+    <div class="foot">Ferramenta de verificação V4233, construída sobre o código recebido do GitHub em 17/11/2026. O diagnóstico depende do banco acessado pelo Render no momento da consulta.</div>
+  </main>
+  <script>
+  (()=>{
+    'use strict';
+    const $=id=>document.getElementById(id);
+    const KEYS={cache:'ae-cache-acompanhamentos-v4000',hidden:'ae-acompanhamentos-deleted-v1'};
+    const norm=value=>String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const target=value=>norm(value).includes('torniq');
+    const matches=item=>target(item?.projeto)||target(item?.titulo);
+    const str=value=>String(value??'');
+    const idOf=item=>Number(item?.atividade_id||item?.id||0);
+    const displayStatus=e=>e.ok?'OK':('HTTP '+(e.status||'indisponível'));
+    const safeRead=key=>{try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}};
+    function block(parent,title,value){const box=document.createElement('div');box.className='row';const label=document.createElement('small');label.textContent=title;const strong=document.createElement('strong');strong.textContent=str(value);box.append(label,strong);parent.appendChild(box);}
+    function stat(id,value,tone){const el=$(id);el.className='stat '+tone;el.querySelector('strong').textContent=str(value)}
+    async function get(path){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const response=await fetch(path,{credentials:'same-origin',headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});let data={};try{data=await response.json()}catch{};return {ok:response.ok,status:response.status,data};}catch(error){return {ok:false,status:0,data:{},message:error?.name==='AbortError'?'tempo limite excedido':'falha de rede'};}finally{clearTimeout(timer)}}
+    function category(tags){const lowered=(Array.isArray(tags)?tags:[]).map(norm);return lowered.includes('descartado')?'Descartado':lowered.includes('pausado')?'Pausado':lowered.includes('backlog')?'Backlog':'Ativo'}
+    function anonymizedRecord(r){return {id:Number(r.id||r.atividade_id||0),tipo:str(r.tipo),status:str(r.status),arquivado:Boolean(r.arquivado),categoria_portfolio:str(r.categoria_portfolio||'')||undefined,tags:Array.isArray(r.tags)?r.tags:[],elegivel_listagem_formal:r.elegivel_listagem_formal??undefined,identificado_como_projeto:r.identificado_como_projeto??undefined}}
+    let shared=null;
+    async function run(){
+      $('run').disabled=true;$('run').textContent='Consultando…';$('copy').disabled=true;
+      try{
+        const [health,active,all,prefs,admin]=await Promise.all([
+          get('/health'),get('/api/acompanhamentos/listar?titulo=torniq&limite=500'),
+          get('/api/acompanhamentos/listar?titulo=torniq&incluir_arquivadas=true&limite=500'),
+          get('/api/acompanhamentos/painel-preferencias'),get('/api/acompanhamentos/resgate-torniquetes/diagnostico')
+        ]);
+        const activeItems=active.ok?(active.data.items||[]).filter(matches):[];
+        const allItems=all.ok?(all.data.items||[]).filter(matches):[];
+        const adminRows=admin.ok?(admin.data.candidatos||[]).filter(matches):[];
+        const cache=Array.isArray(safeRead(KEYS.cache))?safeRead(KEYS.cache).filter(matches):[];
+        const hiddenRaw=safeRead(KEYS.hidden)||{};
+        const hidden=Object.values(hiddenRaw).filter(item=>item&&typeof item==='object'&&matches(item));
+        const preferences=prefs.ok?(prefs.data.items||[]):[];
+        const ids=new Set([...activeItems,...allItems,...adminRows,...cache].map(idOf).filter(Boolean));
+        const myPrefs=preferences.filter(p=>ids.has(Number(p.acompanhamento_id||0)));
+        const effectiveTags=activeItems.map(item=>{
+          const match=myPrefs.find(p=>Number(p.acompanhamento_id)===idOf(item));
+          return {id:idOf(item),status:item.status,category:category(match?.tags||item.tags),tags:match?.tags||item.tags||[]};
+        });
+        stat('statDatabase',health.ok?str(health.data.database_mode||'não informado').toUpperCase():displayStatus(health),health.ok?'ok':'error');
+        stat('statActive',active.ok?activeItems.length+' registro(s)':displayStatus(active),active.ok?(activeItems.length?'ok':'warn'):'error');
+        stat('statPreference',prefs.ok?(effectiveTags.length?effectiveTags.map(item=>item.category).join(', '):'Sem projeto na listagem'):displayStatus(prefs),prefs.ok?'ok':'error');
+        stat('statDiagnostic',admin.ok?adminRows.length+' candidato(s)':displayStatus(admin),admin.ok?'ok':admin.status===401||admin.status===403||admin.status===503?'warn':'error');
+
+        const records=$('records');records.replaceChildren();
+        const outputRecords=admin.ok?adminRows:all.ok?allItems:activeItems;
+        if(!outputRecords.length){const p=document.createElement('p');p.className='empty';p.textContent='Nenhum registro correspondente nesta consulta.';records.appendChild(p)}
+        for(const item of outputRecords.slice(0,20)){
+          const el=document.createElement('div');el.className='row';
+          const id=document.createElement('small');id.textContent='ID '+str(idOf(item));
+          const label=document.createElement('strong');label.textContent=str(item.projeto||item.titulo||'Implantação Torniquetes');
+          const info=document.createElement('p');info.className='muted';
+          const pref=myPrefs.find(p=>Number(p.acompanhamento_id)===idOf(item));
+          info.textContent='Tipo: '+str(item.tipo||'não informado')+' · Status: '+str(item.status||'não informado')+' · Carteira: '+(pref?category(pref.tags):str(item.categoria_portfolio||category(item.tags)))+' · Arquivado: '+(item.arquivado?'sim':'não');
+          el.append(id,label,info);records.appendChild(el);
+        }
+        const local=$('local');local.replaceChildren();
+        block(local,'Projetos no cache do navegador',cache.length);
+        block(local,'Marcadores locais de exclusão',hidden.length);
+        block(local,'IDs encontrados no cache',cache.map(idOf).join(', ')||'nenhum');
+        block(local,'IDs marcados como ocultos',hidden.map(idOf).join(', ')||'nenhum');
+
+        let reason='',tone='warning';
+        const nonActive=effectiveTags.filter(item=>item.category!=='Ativo');
+        if(active.ok&&nonActive.length){reason='A API devolve o projeto, mas a preferência do portfólio o classifica em '+nonActive.map(item=>item.category).join('/‌')+'. Ele fica fora da aba Ativos; procure na aba correspondente. Nenhuma alteração foi realizada.';}
+        else if(admin.ok&&adminRows.length&&active.ok&&!activeItems.length&&adminRows.some(item=>['backlog','pausado','descartado'].includes(norm(item.categoria_portfolio)))){reason='O banco encontrou o projeto, mas a classificação registrada é '+adminRows.filter(item=>['backlog','pausado','descartado'].includes(norm(item.categoria_portfolio))).map(item=>item.categoria_portfolio).join(', ')+'. Verifique a aba correspondente e o estado de arquivamento. Não houve reclassificação.';}
+        else if(admin.ok&&adminRows.length&&active.ok&&!activeItems.length){reason='O diagnóstico encontrou registro(s) no banco, mas a consulta de acompanhamentos ativos não os devolve. Verifique o status, o arquivamento e o tipo/fonte. Ainda não é seguro reativar automaticamente.';}
+        else if(admin.ok&&!adminRows.length&&active.ok&&!activeItems.length){reason='O diagnóstico do banco conectado não localizou um registro identificável com esse nome. A presença no cache antigo não comprova que o projeto existe no banco atual. Investigue a origem dos dados e os backups.';tone='danger';}
+        else if(active.ok&&activeItems.length&&hidden.length){reason='O projeto está na API com categoria Ativo, mas há um marcador de exclusão neste navegador. O problema pode estar relacionado ao cache/ocultação local. Não apague dados antes de confirmar o ID original.';}
+        else if(active.ok&&activeItems.length){reason='O projeto aparece na API de acompanhamentos ativos e está classificado como Ativo. Se o card ainda não aparece na tela principal, investigue filtros de pesquisa, cache local, versão de scripts e erros do navegador.';tone='good';}
+        else if(active.ok&&all.ok&&allItems.length){reason='A API de todos os projetos localiza o registro, mas a listagem ativa não. O status/arquivamento do registro precisa ser avaliado antes de qualquer reabertura.';}
+        else if(!active.ok){reason='A API principal falhou ou não autorizou esta consulta. Não é possível concluir se o projeto está presente. Verifique o acesso e os logs do Render.';}
+        else{reason='Não foi possível determinar a origem com as permissões e dados disponíveis. Compartilhe o resumo técnico para aprofundar a investigação.';}
+        $('conclusion').className='panel '+tone;
+        $('reason').textContent=reason;
+        shared={diagnostico:'PulseOS Torniquetes 2026-11-17',momento:new Date().toISOString(),banco:health.ok?str(health.data.database_mode||'desconhecido'):'indisponivel',
+          endpoints:{ativos:displayStatus(active),todos:displayStatus(all),preferencias:displayStatus(prefs),administrativo:displayStatus(admin)},
+          registros_ativos:activeItems.map(anonymizedRecord),registros_todos:allItems.map(anonymizedRecord),registros_admin:adminRows.map(anonymizedRecord),
+          preferencias:myPrefs.map(p=>({id:Number(p.acompanhamento_id),categoria:category(p.tags),tags:p.tags})),
+          navegador:{cache_ids:cache.map(idOf),marcadores_exclusao_ids:hidden.map(idOf)},conclusao:reason};
+        $('summary').textContent=JSON.stringify(shared,null,2);$('copy').disabled=false;
+      } finally{$('run').disabled=false;$('run').textContent='Executar diagnóstico';}
+    }
+    $('run').addEventListener('click',()=>run().catch(err=>{stat('statActive','Falha ao analisar','error');$('reason').textContent='Não foi possível concluir o diagnóstico: '+String(err?.message||'erro inesperado');$('conclusion').className='panel danger';$('run').disabled=false;$('run').textContent='Executar diagnóstico';}));
+    $('copy').addEventListener('click',async()=>{if(!shared)return;try{await navigator.clipboard.writeText(JSON.stringify(shared,null,2));$('copy').textContent='Resultado copiado ✓';setTimeout(()=>$('copy').textContent='Copiar resultado',2200)}catch{$('copy').textContent='Não foi possível copiar'}});
+    const applyTheme=()=>document.documentElement.classList.toggle('light',(localStorage.getItem('ae-theme')||'dark')==='light');
+    $('theme').addEventListener('click',()=>{const next=document.documentElement.classList.contains('light')?'dark':'light';document.documentElement.classList.toggle('light',next==='light')});
+    applyTheme();
+  })();
+  </script>
+</body>
+</html>

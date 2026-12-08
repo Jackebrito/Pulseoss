@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recuperação de Cards</title>
+  <style>
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#07111f;color:#e8eef8;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+    .box{max-width:760px;background:#0d192b;border:1px solid #22324a;border-radius:18px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    h1{margin:0 0 8px;font-size:26px} p{color:#b8c4d6;line-height:1.5} button{border:0;border-radius:12px;padding:13px 18px;font-weight:700;margin:6px 8px 6px 0;cursor:pointer} .primary{background:#2f7df6;color:white}.ghost{background:#18263a;color:#e8eef8;border:1px solid #30435f}.danger{background:#5e1f2f;color:#ffd9e1}.log{margin-top:18px;background:#07111f;border:1px solid #263750;border-radius:12px;padding:14px;white-space:pre-wrap;min-height:80px;color:#cfe0f7}.hint{font-size:13px;color:#91a1b8}
+  </style>
+<link rel="stylesheet" href="/static/pulseos-light-full-v4218.css?v=4ca48010e2c42845">
+<link rel="stylesheet" href="/static/pulseos-light-audit-v4237.css?v=6bd2d31591820328">
+<script src="/static/pulseos-theme-gtf-v4215.js?v=21dd3eed343071bd"></script>
+<link rel="stylesheet" href="/static/pulseos-signature-v4244.css?v=c0a4ea7bd6be9aca">
+<link rel="stylesheet" href="/static/pulseos-ux-04a.css?v=3ac78a4ea0b0aa2e"><link rel="stylesheet" href="/static/pulseos-tipografia-04a2.css?v=3fec6354618f015a">
+</head>
+<body class="pulseos-recovery">
+  <main class="box">
+    <h1>Recuperação de Cards da Agenda</h1>
+    <p>Use esta tela no mesmo navegador onde os cards foram excluídos/arquivados. Ela remove bloqueios do backend e tenta recriar cards a partir dos snapshots salvos no localStorage.</p>
+    <button class="primary" id="recoverAll">Recuperar ocultos + snapshots do navegador</button>
+    <button class="ghost" id="backendOnly">Apenas limpar ocultos no backend</button>
+    <button class="danger" id="exportOnly">Exportar snapshots locais</button>
+    <p class="hint">Depois da recuperação, volte para a Agenda e use Ctrl+F5. Se eram reuniões do Outlook, rode a sincronização novamente caso necessário.</p>
+    <div class="log" id="log">Aguardando ação...</div>
+  </main>
+<script>
+const log = msg => document.getElementById('log').textContent = typeof msg === 'string' ? msg : JSON.stringify(msg,null,2);
+function scalar(v){
+  if(v == null) return '';
+  if(typeof v === 'string') return v;
+  if(typeof v === 'number' || typeof v === 'boolean') return String(v);
+  if(Array.isArray(v)) return v.map(scalar).filter(Boolean).join(', ');
+  if(typeof v === 'object'){
+    for(const k of ['nome','name','titulo','title','label','value','text','email']){
+      if(v[k] != null && v[k] !== '') return scalar(v[k]);
+    }
+    try{return JSON.stringify(v)}catch(e){return String(v)}
+  }
+  return String(v);
+}
+function cleanSnapshot(it){
+  it = it || {};
+  return {
+    id: scalar(it.id),
+    atividade_id: scalar(it.atividade_id || it.activity_id),
+    outlook_entry_id: scalar(it.outlook_entry_id || it.entry_id || it.outlookId || it.outlook_id),
+    titulo: scalar(it.titulo || it.title || it.assunto || it.subject || it.nome),
+    projeto: scalar(it.projeto || it.project),
+    tipo: scalar(it.tipo || it.type) || 'Reunião',
+    data: scalar(it.data || it.date || it.start_date || it.card_data).slice(0,10),
+    hora: scalar(it.hora || it.hora_inicio || it.time || it.start_time).slice(0,5),
+    status: scalar(it.status) || 'Planejada',
+    descricao: scalar(it.descricao || it.description || it.body || it.observacao),
+    responsaveis: scalar(it.responsaveis || it.pessoas || it.participantes || it.attendees),
+    origem: scalar(it.origem || it.source) || 'Recuperação',
+    fonte: scalar(it.fonte || it.source) || 'Recuperação'
+  };
+}
+function snapshots(){
+  const raw = localStorage.getItem('ae-card-state-v1') || '{}';
+  const map = JSON.parse(raw);
+  const seen = new Set();
+  const items = [];
+  Object.values(map).forEach(rec=>{
+    if(!rec || !rec.item) return;
+    const it = cleanSnapshot(rec.item);
+    const key = [it.outlook_entry_id, it.titulo, it.data, it.hora, it.projeto].join('|').toLowerCase();
+    if(seen.has(key)) return;
+    seen.add(key);
+    items.push(it);
+  });
+  return items;
+}
+function errorText(j, fallback){
+  if(!j) return fallback || 'Erro desconhecido';
+  if(typeof j.detail === 'string') return j.detail;
+  if(Array.isArray(j.detail)) return j.detail.map(x=>x && x.msg ? x.msg : JSON.stringify(x)).join('\n');
+  if(j.detail) return JSON.stringify(j.detail,null,2);
+  if(j.raw) return j.raw;
+  return fallback || 'Erro desconhecido';
+}
+async function post(url, body){
+  const r = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body: body ? JSON.stringify(body) : undefined,cache:'no-store'});
+  const t = await r.text();
+  let j; try{j=JSON.parse(t)}catch(e){j={raw:t}}
+  if(!r.ok) throw new Error(errorText(j, r.statusText));
+  return j;
+}
+document.getElementById('recoverAll').onclick = async()=>{
+  try{
+    const items = snapshots();
+    log(`Snapshots encontrados no navegador: ${items.length}\nEnviando recuperação...`);
+    const res = await post('/api/agenda/recuperar-localstorage',{items,limpar_ocultos:true,tornar_visivel:true});
+    log(res);
+  }catch(e){log('Erro: '+(e.message||e));}
+};
+document.getElementById('backendOnly').onclick = async()=>{
+  try{log(await post('/api/agenda/recuperar-ocultos'));}catch(e){log('Erro: '+(e.message||e));}
+};
+document.getElementById('exportOnly').onclick = ()=>{
+  const data = JSON.stringify(snapshots(),null,2);
+  const blob = new Blob([data],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'snapshots-cards-agenda.json';
+  a.click();
+  log(`Exportado. Snapshots: ${snapshots().length}`);
+};
+</script>
+</body>
+</html>

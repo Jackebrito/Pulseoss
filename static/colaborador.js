@@ -1,0 +1,10 @@
+'use strict';
+const api='/api/colaborador/agenda'; const el=id=>document.getElementById(id);
+async function call(url,method='GET',body){const r=await fetch(url,{method,headers:{'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Error('Não foi possível concluir a operação ('+r.status+').');return r.json();}
+async function run(fn){try{el('msg').textContent='';await fn();}catch(e){el('msg').textContent=e.message;}}
+function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=()=>run(fn);return b;}
+async function load(){const data=await call(api);el('tasks').replaceChildren();for(const item of data.items){const li=document.createElement('li');const title=document.createElement('input');title.value=item.titulo;title.maxLength=300;const day=document.createElement('input');day.type='date';day.value=item.data;const done=document.createElement('input');done.type='checkbox';done.checked=!!item.concluida;const label=document.createElement('label');label.append(done,' Concluída');li.append(title,day,label,button('Salvar',async()=>{await call(api+'/'+item.id,'PUT',{titulo:title.value,data:day.value,concluida:done.checked});await load();}),button('Excluir',async()=>{if(confirm('Excluir esta atividade?')){await call(api+'/'+item.id,'DELETE');await load();}}));el('tasks').append(li);}}
+el('form').onsubmit=e=>{e.preventDefault();run(async()=>{await call(api,'POST',{titulo:el('title').value,data:el('day').value});el('title').value='';await load();});};
+run(load);
+async function projects(){const data=await call('/api/colaborador/carteira');el('projects').replaceChildren();for(const item of data.items){const li=document.createElement('li');const title=document.createElement('input');title.value=item.nome;title.maxLength=250;li.append(title,document.createTextNode(' — '+item.status),button('Renomear',async()=>{if(confirm('Alterar o nome do projeto para todos os usuários?')){await call('/api/colaborador/projetos/'+item.id,'PATCH',{nome:title.value});await projects();}}));el('projects').append(li);}}
+run(projects);

@@ -1,0 +1,355 @@
+/* PulseOS V4217 — revisao de contraste do TEMA CLARO.
+   Sobreposicao exclusivamente visual e nao destrutiva sobre V4215/V4216.
+   Azul GTF #00358E | Verde GTF #79D853 | Ciano #00B6ED | Branco #FFFFFF.
+   Os tons institucionais vivos permanecem em acentos, nao como texto claro sobre branco.
+*/
+html[data-pulse-theme="light"] body.ae-body {
+  --pulseos-contrast-ink:#172b46;
+  --pulseos-contrast-subtext:#455e79;
+  --pulseos-contrast-muted:#516982;
+  --pulseos-contrast-outline:#d4e2ef;
+  --pulseos-contrast-accent:#00358e;
+  --pulseos-contrast-success:#246b3c;
+  --pulseos-contrast-cyan:#006d96;
+}
+
+/* 1. Texto e microcopias compartilhados (agenda, carteira, indicadores, paineis). */
+html[data-pulse-theme="light"] body.ae-body .ae-main .kpi span,
+html[data-pulse-theme="light"] body.ae-body .ae-main .kpi.compact span,
+html[data-pulse-theme="light"] body.ae-body .ae-main .kpi label,
+html[data-pulse-theme="light"] body.ae-body .ae-main .muted,
+html[data-pulse-theme="light"] body.ae-body .ae-main .empty,
+html[data-pulse-theme="light"] body.ae-body .ae-main .agenda-empty,
+html[data-pulse-theme="light"] body.ae-body .ae-main .agenda-day-title small,
+html[data-pulse-theme="light"] body.ae-body .ae-main .agenda-group > header p,
+html[data-pulse-theme="light"] body.ae-body .ae-main .agenda-card-project,
+html[data-pulse-theme="light"] body.ae-body .ae-main .original-date,
+html[data-pulse-theme="light"] body.ae-body .ae-main .selected-reminder-empty,
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-detail-help,
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-pending-note {
+  color:var(--pulseos-contrast-muted)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .kpi small,
+html[data-pulse-theme="light"] body.ae-body .ae-main .metrics-kpis .kpi small,
+html[data-pulse-theme="light"] body.ae-body .ae-main .agenda-kpis .kpi small{
+  color:var(--pulseos-contrast-success)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .kpi .icon,
+html[data-pulse-theme="light"] body.ae-body .ae-main .agenda-group .group-icon{
+  color:#005b86!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .week-day:not(.active) span,
+html[data-pulse-theme="light"] body.ae-body .ae-main .week-day:not(.active) small,
+html[data-pulse-theme="light"] body.ae-body .ae-main .agenda-filter-grid span {
+  color:var(--pulseos-contrast-subtext)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .agenda-group h3,
+html[data-pulse-theme="light"] body.ae-body .ae-main .agenda-card-title,
+html[data-pulse-theme="light"] body.ae-body .ae-main .panel-head h2,
+html[data-pulse-theme="light"] body.ae-body .ae-main .panel-head h3{
+  color:var(--pulseos-contrast-ink)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .panel-head small,
+html[data-pulse-theme="light"] body.ae-body .ae-main .agenda-card-project,
+html[data-pulse-theme="light"] body.ae-body .ae-main .note-compose-head small,
+html[data-pulse-theme="light"] body.ae-body .ae-main .note-history-title small{
+  color:var(--pulseos-contrast-muted)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .participant-chip,
+html[data-pulse-theme="light"] body.ae-body .ae-main .reminder-chip,
+html[data-pulse-theme="light"] body.ae-body .ae-main .future-item span,
+html[data-pulse-theme="light"] body.ae-body .ae-main .data-row {
+  color:#294663!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .future-item small,
+html[data-pulse-theme="light"] body.ae-body .ae-main .data-row span:first-child{
+  color:var(--pulseos-contrast-muted)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .item-info-grid label span,
+html[data-pulse-theme="light"] body.ae-body .ae-main .form-grid label span,
+html[data-pulse-theme="light"] body.ae-body .ae-main .responsible-priority h4 {
+  color:#344c69!important;
+}
+
+/* 2. Historico da Agenda Executiva: o JS da V4214 injeta estilos noturnos
+      apos o carregamento do tema. Estes seletores corrigem essa precedencia. */
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor,
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 .note-history-readonly{
+  background:#fafdff!important;
+  color:var(--pulseos-contrast-ink)!important;
+  border-color:#cddfeb!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-entry{
+  background:#fff!important;
+  border-left:3px solid #00358e!important;
+  box-shadow:0 2px 12px rgba(0,53,142,.04)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-entry-head{
+  color:#485f7b!important;
+  border-bottom:1px solid #dbe6f0!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-entry-head span{
+  color:#485f7b!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-entry-head strong{
+  color:#006d96!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-entry .note-history-entry-body{
+  color:#172b46!important;
+  background:#fff!important;
+}
+/* A regra legado define cores diretamente em div/p/spans; corrige texto herdado
+   sem apagar destaques de cor personalizados feitos pelo usuario. */
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-entry-body :is(div,p,span,li,td,th,blockquote,small):not([style*="color:" i]),
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-entry-body :is(strong,b,em,i):not([style*="color:" i]){
+  color:#172b46!important;
+}
+/* Normaliza somente estilos inline *legados* claros sobre branco, quando presentes. */
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-entry-body [style*="color: rgb(223, 232, 255)" i],
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-entry-body [style*="color: #dfe8ff" i],
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-entry-body [style*="color: #e5eef8" i]{
+  color:#172b46!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-actions{
+  border-top:1px solid #dce7f1!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-actions button:not(.edit-history-entry):not(.save-history-entry):not(.cancel-history-entry){
+  background:#fff!important;color:#00358e!important;border-color:#bfd3e7!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-actions .edit-history-entry,
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-actions .save-history-entry{
+  background:#00358e!important;border-color:#00358e!important;color:#fff!important;
+  box-shadow:0 5px 14px rgba(0,53,142,.15)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-actions .cancel-history-entry{
+  background:#fff0f3!important;color:#a3233d!important;border-color:#edbfca!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 #notesEditor .note-history-entry-body[contenteditable="true"]{
+  background:#f3f9ff!important;color:#172b46!important;
+  outline:2px solid #00b6ed!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 .note-history-compose,
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 .note-new-entry{
+  background:#f7fbff!important;
+  color:var(--pulseos-contrast-ink)!important;
+  border-color:#d4e2ef!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 .note-new-entry:empty::before{
+  color:#526c86!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 .note-compose-head strong,
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 .note-history-title strong{
+  color:#142d4c!important;
+}
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 .note-toolbar button:hover,
+html[data-pulse-theme="light"] body.ae-body .agenda-v4011 .note-save-btn:hover{
+  color:#00358e!important;background:#e8f3ff!important;border-color:#7bb8d6!important;
+}
+
+/* 3. Visao de portfol io: preservar o fundo AZUL institucional das abas,
+      que foi indevidamente substituido pelo branco na V4215. */
+html[data-pulse-theme="light"] body.ae-body .ae-main .portfolio-nav.panel{
+  background:linear-gradient(112deg,#00358e 0%,#0c4b96 70%,#0756a1 100%)!important;
+  border-color:#2f69ad!important;
+  color:#fff!important;
+  box-shadow:0 10px 26px rgba(0,53,142,.12)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .portfolio-nav .portfolio-nav-head strong{
+  color:#fff!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .portfolio-nav .portfolio-nav-head small{
+  color:#e0edf9!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .portfolio-nav .portfolio-eyebrow{
+  color:#b1f097!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .portfolio-nav .portfolio-tab:not(.active){
+  color:#edf6ff!important;
+  background:rgba(0,19,56,.28)!important;
+  border-color:rgba(255,255,255,.22)!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .portfolio-nav .portfolio-tab:not(.active) :is(b,span){
+  color:#edf6ff!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .portfolio-nav .portfolio-tab.active{
+  color:#00358e!important;background:#fff!important;border-color:#fff!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .portfolio-nav .portfolio-tab.active span{
+  color:#00358e!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .portfolio-nav .portfolio-tab.active b{
+  color:#073b2c!important;background:#79d853!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-focus-counter,
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-focus-counter:not(.dark){
+  background:#f1f7fd!important;border-color:#cfdeed!important;color:#264461!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-focus-counter :is(strong,span){
+  color:#284665!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main #portfolioContextEyebrow,
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-card .acomp-card-meta,
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-card small{
+  color:#516982!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-card-title,
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-focus-title h2,
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-detail-title,
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-pending-title strong{
+  color:#1a3454!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-pending-row .acomp-pending-meta,
+html[data-pulse-theme="light"] body.ae-body .ae-main .acomp-pending-row .acomp-pending-note{
+  color:#506981!important;
+}
+
+/* 4. Metricas: percentuais e legendas recebiam branco/verde-neon de CSS noturno. */
+html[data-pulse-theme="light"] body.ae-body .metrics-page .metrics-section-title h2,
+html[data-pulse-theme="light"] body.ae-body .metrics-page .balance-card strong,
+html[data-pulse-theme="light"] body.ae-body .metrics-page .day-stack strong{
+  color:#172b46!important;
+}
+html[data-pulse-theme="light"] body.ae-body .metrics-page .metrics-section-title p,
+html[data-pulse-theme="light"] body.ae-body .metrics-page .balance-card :is(span,small),
+html[data-pulse-theme="light"] body.ae-body .metrics-page .metrics-chart-label,
+html[data-pulse-theme="light"] body.ae-body .metrics-page .day-stack small{
+  color:#485f7b!important;
+}
+html[data-pulse-theme="light"] body.ae-body .metrics-page .balance-card > b,
+html[data-pulse-theme="light"] body.ae-body .metrics-page .balance-card > div > b,
+html[data-pulse-theme="light"] body.ae-body .metrics-page .metrics-chart-value{
+  color:#00358e!important;
+}
+html[data-pulse-theme="light"] body.ae-body .metrics-page .metrics-section-title span{
+  color:#006d96!important;
+}
+html[data-pulse-theme="light"] body.ae-body .metrics-page table thead th,
+html[data-pulse-theme="light"] body.ae-body .metrics-page .table th{
+  background:#edf4fc!important;
+  color:#304c69!important;
+  border-color:#cfdeeb!important;
+}
+html[data-pulse-theme="light"] body.ae-body .metrics-page table tbody td,
+html[data-pulse-theme="light"] body.ae-body .metrics-page .table td{
+  color:#243d5c!important;
+  border-bottom-color:#e0eaf3!important;
+}
+html[data-pulse-theme="light"] body.ae-body .metrics-page .day-stack,
+html[data-pulse-theme="light"] body.ae-body .metrics-page .balance-card{
+  color:#1a3553!important;
+}
+html[data-pulse-theme="light"] body.ae-body .metrics-page .balance-meter{
+  background:#e0ebf6!important;
+}
+
+/* 5. Demais painéis informativos, modais, tabela e historicos. */
+html[data-pulse-theme="light"] body.ae-body .ae-main :is(.project-health-panel,.pmo-panel,.pmo-portfolio-panel,.acomp-detail-mini,.acomp-history-entry) :is(p,small),
+html[data-pulse-theme="light"] body.ae-body .ae-modal-card .ae-modal-head p,
+html[data-pulse-theme="light"] body.ae-body .ae-modal-card .ae-modal-body .muted,
+html[data-pulse-theme="light"] body.ae-body .settings-panel p,
+html[data-pulse-theme="light"] body.ae-body .acomp-settings-panel p{
+  color:#506981!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-modal-card .ae-modal-head :is(h2,h3),
+html[data-pulse-theme="light"] body.ae-body .ae-modal-card .ae-modal-body :is(h2,h3,h4),
+html[data-pulse-theme="light"] body.ae-body .settings-panel :is(h2,h3),
+html[data-pulse-theme="light"] body.ae-body .acomp-settings-panel :is(h2,h3){
+  color:#173655!important;
+}
+html[data-pulse-theme="light"] body.ae-body :is(.ae-main,.ae-modal-card) input::placeholder,
+html[data-pulse-theme="light"] body.ae-body :is(.ae-main,.ae-modal-card) textarea::placeholder{
+  color:#586e83!important;opacity:1!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .table th{
+  color:#34516d!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .table td{
+  color:#263e59!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main a:not(.ae-nav a):not(.pulseos-theme-option){
+  text-decoration-color:#277ba8;
+}
+
+/* 6. Telas independentes: Administração/Login. Apenas texto de superfícies claras.
+      Não modifica navegação azul, semântica de ações nem fluxos de acesso. */
+html[data-pulse-theme="light"] body.pulseos-admin .main :is(.muted,.top p,.table th,.table td,.card-body p){
+  color:#455e79!important;
+}
+html[data-pulse-theme="light"] body.pulseos-admin .main label span,
+html[data-pulse-theme="light"] body.pulseos-admin .main .pill{
+  color:#455e79!important;
+}
+html[data-pulse-theme="light"] body.pulseos-admin .main .card-head h2{
+  color:#00358e!important;
+}
+html[data-pulse-theme="light"] body.pulseos-login .login-card label,
+html[data-pulse-theme="light"] body.pulseos-login .login-card p,
+html[data-pulse-theme="light"] body.pulseos-login .security-note{
+  color:#3e5977!important;
+}
+html[data-pulse-theme="light"] body.pulseos-login .login-card input::placeholder{
+  color:#62758e!important;opacity:1!important;
+}
+
+/* 7. Indicador visual de teclado valido nos dois ambientes sem alterar Dark. */
+html[data-pulse-theme="light"] body.ae-body .ae-main :is(button,a,input,select,textarea,[contenteditable="true"]):focus-visible,
+html[data-pulse-theme="light"] body.pulseos-admin :is(button,a,input,select):focus-visible,
+html[data-pulse-theme="light"] body.pulseos-login :is(button,a,input):focus-visible{
+  outline:2px solid #007dad!important;outline-offset:2px!important;
+}
+
+/* Login: textos institucionais no tema claro precisam de pigmento real,
+   mesmo que o verde/ciano permaneçam na ilustracao e nas barras de progresso. */
+html[data-pulse-theme="light"] body.pulseos-login .pulse-login-wordmark span{
+  color:#287d46!important;
+}
+html[data-pulse-theme="light"] body.pulseos-login .pulse-login-eyebrow,
+html[data-pulse-theme="light"] body.pulseos-login .pulse-login-product-head span{
+  color:#246b3c!important;
+}
+html[data-pulse-theme="light"] body.pulseos-login .login-brand > p,
+html[data-pulse-theme="light"] body.pulseos-login .pulse-login-kicker{
+  color:#48627e!important;
+}
+html[data-pulse-theme="light"] body.pulseos-login .login-brand > p + p{
+  color:#526982!important;
+}
+html[data-pulse-theme="light"] body.pulseos-login .login-card a,
+html[data-pulse-theme="light"] body.pulseos-login .login-card a:link{
+  color:#006994!important;
+}
+
+/* 8. Detalhamento de projetos: historicos legados reutilizam marcadores azuis
+      do modo escuro, mesmo em cards brancos. Corrige sem mudar os dados. */
+html[data-pulse-theme="light"] body.ae-body .ae-main #historyList .note-history-entry,
+html[data-pulse-theme="light"] body.ae-body .ae-main #historyList .acomp-history-card-v2{
+  background:#fff!important;
+  color:#172b46!important;
+  border-color:#d5e2ef!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main #historyList .note-history-entry-head{
+  color:#465e79!important;
+  background:#f2f7fc!important;
+  border-bottom-color:#d5e2ef!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main #historyList .note-history-entry-head span{
+  color:#465e79!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main #historyList .note-history-entry-head strong{
+  color:#006d96!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main #historyList .note-history-entry-body,
+html[data-pulse-theme="light"] body.ae-body .ae-main #historyList .acomp-history-text{
+  color:#172b46!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main #historyList .note-history-entry-body :is(p,span,li,div):not(.badge):not([style*="color:" i]){
+  color:#243d5c!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .badge.purple{
+  background:#ede8fc!important;
+  color:#593691!important;
+  border:1px solid #d4c6f8!important;
+}
+html[data-pulse-theme="light"] body.ae-body .ae-main .ae-sk-title{
+  color:#3c5774!important;
+}

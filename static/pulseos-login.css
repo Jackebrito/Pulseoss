@@ -1,0 +1,131 @@
+/* PulseOS | Login identity layer
+   Escopo isolado: apenas body.pulseos-login */
+:root{
+  --pulse-blue:#0D74D5;
+  --pulse-cyan:#00B6ED;
+  --pulse-green:#79D853;
+  --pulse-green-2:#35D9A5;
+  --pulse-navy:#03152e;
+  --pulse-navy-2:#061f43;
+  --pulse-text:#f7fbff;
+  --pulse-muted:#9bb0c7;
+}
+html:has(body.pulseos-login),body.pulseos-login{min-height:100%!important;height:auto!important}
+body.pulseos-login{
+  margin:0!important;
+  min-height:100svh!important;
+  width:100%!important;
+  display:grid!important;
+  grid-template-columns:minmax(460px,680px) minmax(390px,500px)!important;
+  grid-template-areas:"brand card"!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(52px,6vw,104px)!important;
+  padding:clamp(36px,6vh,68px) clamp(40px,7vw,118px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  font-family:Inter,Gellix,"Segoe UI",system-ui,sans-serif!important;
+  color:var(--pulse-text)!important;
+  background:
+    radial-gradient(circle at 12% 16%,rgba(0,182,237,.18),transparent 30vw),
+    radial-gradient(circle at 90% 12%,rgba(13,116,213,.19),transparent 30vw),
+    radial-gradient(circle at 73% 104%,rgba(121,216,83,.13),transparent 34vw),
+    linear-gradient(135deg,#03101f 0%,#051a34 48%,#03091a 100%)!important;
+}
+body.pulseos-login:before{
+  content:""!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+  background:
+    linear-gradient(rgba(121,216,83,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,182,237,.03) 1px,transparent 1px)!important;
+  background-size:48px 48px!important;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 88%,transparent 100%)!important;
+}
+body.pulseos-login:after{
+  content:""!important;position:fixed!important;z-index:0!important;pointer-events:none!important;
+  right:-12vw!important;bottom:-28vw!important;width:62vw!important;height:62vw!important;border-radius:50%!important;
+  background:radial-gradient(circle,rgba(121,216,83,.12),rgba(0,182,237,.06) 38%,transparent 68%)!important;
+}
+.pulseos-login .login-brand{
+  grid-area:brand!important;position:relative!important;z-index:1!important;width:100%!important;max-width:680px!important;
+  min-height:auto!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;text-align:left!important;margin:0!important;padding:0!important;transform:none!important;
+}
+.pulseos-login .pulse-login-brandline{display:flex!important;align-items:center!important;gap:18px!important;margin:0!important}
+.pulseos-login .pulse-login-mark{
+  width:74px!important;height:74px!important;flex:0 0 74px!important;display:grid!important;place-items:center!important;border-radius:22px!important;
+  background:linear-gradient(145deg,var(--pulse-blue) 3%,var(--pulse-cyan) 54%,#57D477 100%)!important;
+  border:1px solid rgba(255,255,255,.19)!important;
+  box-shadow:0 18px 46px rgba(0,53,125,.32),inset 0 1px 0 rgba(255,255,255,.24)!important;
+}
+.pulseos-login .pulse-login-mark svg{width:54px!important;height:54px!important;display:block!important}
+.pulseos-login .pulse-login-mark path{fill:none!important;stroke:#fff!important;stroke-width:2.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.pulseos-login .pulse-login-mark circle{fill:#d9ffc9!important;stroke:#fff!important;stroke-width:1!important}
+.pulseos-login .pulse-login-wordmark{font-size:clamp(44px,4.4vw,68px)!important;line-height:.92!important;font-weight:950!important;letter-spacing:-.065em!important;color:#fff!important;white-space:nowrap!important}
+.pulseos-login .pulse-login-wordmark span{color:#82E55B!important}
+.pulseos-login .pulse-login-kicker{margin-top:10px!important;color:#a9bdd0!important;font-size:12px!important;line-height:1.3!important;font-weight:800!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.pulseos-login .pulse-login-eyebrow{display:inline-flex!important;align-items:center!important;gap:9px!important;margin-top:42px!important;padding:8px 12px!important;border:1px solid rgba(121,216,83,.18)!important;border-radius:999px!important;background:rgba(121,216,83,.07)!important;color:#b9efaa!important;font-size:11px!important;font-weight:900!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+.pulseos-login .pulse-login-eyebrow:before{content:""!important;width:7px!important;height:7px!important;border-radius:50%!important;background:var(--pulse-green)!important;box-shadow:0 0 0 4px rgba(121,216,83,.10),0 0 13px rgba(121,216,83,.38)!important}
+.pulseos-login .login-brand h2{margin:20px 0 0!important;max-width:620px!important;font-size:clamp(30px,2.6vw,44px)!important;line-height:1.12!important;letter-spacing:-.045em!important;color:#f7fbff!important;font-weight:900!important}
+.pulseos-login .login-brand>p{margin:18px 0 0!important;max-width:570px!important;font-size:16px!important;line-height:1.65!important;color:#9eb2c8!important;font-weight:560!important}
+.pulseos-login .pulse-login-product{
+  width:min(590px,100%)!important;margin-top:38px!important;padding:18px 18px 16px!important;border-radius:24px!important;
+  border:1px solid rgba(89,167,231,.20)!important;background:linear-gradient(145deg,rgba(8,32,66,.74),rgba(6,22,47,.54))!important;
+  box-shadow:0 24px 64px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.04)!important;position:relative!important;overflow:hidden!important;
+}
+.pulseos-login .pulse-login-product:before{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(13,116,213,.14),rgba(0,182,237,.06),rgba(121,216,83,.11))!important;pointer-events:none!important}
+.pulseos-login .pulse-login-product>*{position:relative!important;z-index:1!important}
+.pulseos-login .pulse-login-product-head{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;margin-bottom:16px!important}
+.pulseos-login .pulse-login-product-head strong{font-size:14px!important;color:#eef8ff!important;font-weight:900!important}
+.pulseos-login .pulse-login-product-head span{display:inline-flex!important;align-items:center!important;gap:6px!important;color:#a9ed97!important;font-size:11px!important;font-weight:800!important}
+.pulseos-login .pulse-login-product-head span:before{content:""!important;width:6px!important;height:6px!important;border-radius:50%!important;background:#79D853!important}
+.pulseos-login .pulse-login-metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+.pulseos-login .pulse-login-metric{padding:13px 12px!important;border-radius:15px!important;background:rgba(1,14,32,.50)!important;border:1px solid rgba(148,194,230,.10)!important}
+.pulseos-login .pulse-login-metric b{display:block!important;font-size:12px!important;color:#eaf6ff!important;margin-bottom:9px!important;white-space:nowrap!important}
+.pulseos-login .pulse-login-bar{height:6px!important;border-radius:999px!important;background:rgba(151,183,211,.12)!important;overflow:hidden!important}
+.pulseos-login .pulse-login-bar i{display:block!important;height:100%!important;border-radius:999px!important;background:linear-gradient(90deg,#0D74D5,#00B6ED,#79D853)!important}
+.pulseos-login .login-card{
+  grid-area:card!important;position:relative!important;z-index:1!important;width:min(100%,500px)!important;min-height:auto!important;max-height:none!important;
+  align-self:center!important;justify-self:center!important;margin:0!important;padding:clamp(32px,3.5vw,46px)!important;transform:none!important;
+  border-radius:30px!important;border:1px solid rgba(86,158,218,.24)!important;
+  background:linear-gradient(180deg,rgba(10,31,59,.96),rgba(5,18,39,.98))!important;
+  box-shadow:0 36px 100px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.055)!important;text-align:left!important;
+}
+.pulseos-login .login-card:before{content:""!important;position:absolute!important;inset:0!important;border-radius:30px!important;pointer-events:none!important;background:radial-gradient(circle at 50% 0,rgba(0,182,237,.10),transparent 40%),radial-gradient(circle at 100% 100%,rgba(121,216,83,.06),transparent 35%)!important}
+.pulseos-login .login-card>*{position:relative!important;z-index:1!important}
+.pulseos-login .login-icon{width:58px!important;height:58px!important;margin:0 auto 22px!important;display:grid!important;place-items:center!important;border-radius:18px!important;background:linear-gradient(145deg,#0D74D5,#00A9D9 58%,#57D477)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 12px 30px rgba(0,76,145,.25)!important}
+.pulseos-login .login-icon svg{width:39px!important;height:39px!important}
+.pulseos-login .login-icon path{fill:none!important;stroke:#fff!important;stroke-width:2.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.pulseos-login .login-card h1{margin:0 0 10px!important;text-align:center!important;font-size:clamp(27px,2.1vw,33px)!important;line-height:1.1!important;font-weight:950!important;letter-spacing:-.045em!important;color:#f8fbff!important}
+.pulseos-login .login-card>p:not(.security-note){margin:0 auto 27px!important;max-width:390px!important;text-align:center!important;color:#9fb1c4!important;font-size:14px!important;line-height:1.55!important}
+.pulseos-login .login-card label{display:block!important;margin:18px 0 8px!important;color:#dbeafe!important;font-size:13px!important;font-weight:900!important;letter-spacing:.01em!important}
+.pulseos-login .login-card input:not([type="checkbox"]){width:100%!important;height:55px!important;padding:0 16px!important;border-radius:14px!important;border:1px solid rgba(148,163,184,.19)!important;background:#edf5ff!important;color:#0f172a!important;font-size:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)!important}
+.pulseos-login .login-card input:not([type="checkbox"]):focus{outline:none!important;border-color:rgba(0,182,237,.72)!important;box-shadow:0 0 0 4px rgba(0,182,237,.12),inset 0 1px 0 rgba(255,255,255,.8)!important}
+.pulseos-login .login-options{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;margin:18px 0 0!important;font-size:13px!important;color:#dbeafe!important}
+.pulseos-login .login-options label{display:flex!important;align-items:center!important;gap:9px!important;margin:0!important;font-size:13px!important;color:#dbeafe!important;font-weight:800!important}
+.pulseos-login .login-options input[type="checkbox"]{width:18px!important;height:18px!important;padding:0!important;accent-color:#79D853!important}
+.pulseos-login .login-options a{color:#52cbed!important;text-decoration:none!important;font-weight:850!important;white-space:nowrap!important}
+.pulseos-login .login-card .btn.primary{width:100%!important;height:58px!important;margin-top:30px!important;border-radius:15px!important;font-size:16px!important;font-weight:950!important;background:linear-gradient(110deg,#0D67CD 0%,#008FC9 58%,#5DCB61 125%)!important;border:1px solid rgba(121,216,83,.28)!important;color:#fff!important;box-shadow:0 18px 42px rgba(0,100,183,.27)!important;transition:transform .18s ease,box-shadow .18s ease!important}
+.pulseos-login .login-card .btn.primary:hover{transform:translateY(-1px)!important;box-shadow:0 22px 46px rgba(0,100,183,.31),0 0 0 1px rgba(121,216,83,.12)!important}
+.pulseos-login .security-note{margin:27px 0 0!important;padding:22px 0 0!important;border-top:1px solid rgba(148,163,184,.13)!important;display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;gap:13px!important;align-items:center!important;text-align:left!important;color:#91a6bb!important;font-size:12.5px!important;line-height:1.45!important}
+.pulseos-login .security-note .secure-icon{width:46px!important;height:46px!important;border-radius:15px!important;display:grid!important;place-items:center!important;background:rgba(121,216,83,.08)!important;border:1px solid rgba(121,216,83,.20)!important;color:#9ceb85!important;font-size:18px!important}
+.pulseos-login .security-note strong{display:block!important;margin-bottom:3px!important;color:#dcecff!important;font-size:13px!important;font-weight:900!important}
+.pulseos-login .pulse-login-version{margin-top:18px!important;text-align:center!important;color:#617991!important;font-size:10px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+@media(max-width:1180px){
+  body.pulseos-login{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"brand" "card"!important;gap:28px!important;padding:34px 22px!important;align-items:start!important}
+  .pulseos-login .login-brand{max-width:580px!important;margin:0 auto!important;align-items:center!important;text-align:center!important}
+  .pulseos-login .pulse-login-brandline{justify-content:center!important}
+  .pulseos-login .login-brand h2,.pulseos-login .login-brand>p{text-align:center!important}
+  .pulseos-login .pulse-login-eyebrow{margin-top:24px!important}
+  .pulseos-login .pulse-login-product{display:none!important}
+  .pulseos-login .login-card{width:min(100%,500px)!important;margin:0 auto!important}
+}
+@media(max-width:560px){
+  body.pulseos-login{padding:22px 14px!important}
+  .pulseos-login .pulse-login-mark{width:58px!important;height:58px!important;flex-basis:58px!important;border-radius:17px!important}
+  .pulseos-login .pulse-login-mark svg{width:42px!important;height:42px!important}
+  .pulseos-login .pulse-login-wordmark{font-size:42px!important}
+  .pulseos-login .login-brand h2{font-size:28px!important}
+  .pulseos-login .login-card{border-radius:24px!important;padding:24px!important}
+  .pulseos-login .login-options{align-items:flex-start!important;flex-direction:column!important}
+  .pulseos-login .security-note{grid-template-columns:46px minmax(0,1fr)!important}
+}

@@ -1,0 +1,41 @@
+/* PulseOS V4253 - icon colors and timeline signals. Additive CSS, keeps actions and links intact. */
+/* Explicit SVG strokes are also set in JS so a global theme rule cannot make the icons monochrome. */
+.ae-app .pulse-status-trigger[data-status="Planejada"] .pulse-status-glyph{color:#8b3fff!important}
+.ae-app .pulse-status-trigger[data-status="Pendente"] .pulse-status-glyph{color:#71829f!important}
+.ae-app .pulse-status-trigger[data-status="Em andamento"] .pulse-status-glyph{color:#069fe8!important}
+.ae-app .pulse-status-trigger[data-status="Aguardando retorno"] .pulse-status-glyph{color:#e58a12!important}
+.ae-app .pulse-status-trigger[data-status="Concluída"] .pulse-status-glyph{color:#13b873!important}
+.ae-app .pulse-status-choice[data-pulse-status="Planejada"] .pulse-status-glyph{color:#8b3fff!important}
+.ae-app .pulse-status-choice[data-pulse-status="Pendente"] .pulse-status-glyph{color:#71829f!important}
+.ae-app .pulse-status-choice[data-pulse-status="Em andamento"] .pulse-status-glyph{color:#069fe8!important}
+.ae-app .pulse-status-choice[data-pulse-status="Aguardando retorno"] .pulse-status-glyph{color:#e58a12!important}
+.ae-app .pulse-status-choice[data-pulse-status="Concluída"] .pulse-status-glyph{color:#13b873!important}
+.ae-app .pulse-status-glyph svg{stroke:currentColor;fill:none}
+.ae-app .pulse-card-tags{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0}
+.ae-app .pulse-card-signal-row{display:inline-flex;align-items:center;flex-wrap:wrap;gap:7px;color:var(--text,#1b2b49);font-size:12px;line-height:1.4;min-width:0}
+.ae-app .pulse-card-signal{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-weight:600}
+.ae-app .pulse-signal-status svg{width:15px;height:15px;stroke-width:2.2;flex:none}
+.ae-app .pulse-signal-separator{color:#98a3b9;font-weight:400}
+.ae-app .pulse-signal-status[data-status="Planejada"]{color:#8845e8}
+.ae-app .pulse-signal-status[data-status="Pendente"]{color:#697c9a}
+.ae-app .pulse-signal-status[data-status="Em andamento"]{color:#087bd1}
+.ae-app .pulse-signal-status[data-status="Aguardando retorno"]{color:#b86806}
+.ae-app .pulse-signal-status[data-status="Concluída"]{color:#159765}
+.ae-app .pulse-signal-overdue{color:#dc3659}
+.ae-app .pulse-signal-dot{display:inline-block;width:10px;height:10px;background:linear-gradient(135deg,#ff7a92,#da1e49);border-radius:50%;box-shadow:0 0 0 2px rgba(233,50,91,.1)}
+.ae-app .pulse-signal-priority.high{color:#d62c63}
+.ae-app .pulse-signal-priority.medium{color:#a16a00}
+.ae-app .pulse-signal-priority.low{color:#55708e}
+.ae-app .pulse-signal-priority-symbol{font-size:12px;line-height:1;color:inherit}
+.ae-app .pulse-card-tags .agenda-source-chip{margin-right:4px}
+:is(html[data-theme="dark"],body[data-theme="dark"],body.dark-mode,body.theme-dark,html.dark,body.dark) .ae-app .pulse-card-signal-row{color:#edf2ff}
+:is(html[data-theme="dark"],body[data-theme="dark"],body.dark-mode,body.theme-dark,html.dark,body.dark) .ae-app .pulse-signal-status[data-status="Planejada"]{color:#bd9aff}
+:is(html[data-theme="dark"],body[data-theme="dark"],body.dark-mode,body.theme-dark,html.dark,body.dark) .ae-app .pulse-signal-status[data-status="Pendente"]{color:#b4c1da}
+:is(html[data-theme="dark"],body[data-theme="dark"],body.dark-mode,body.theme-dark,html.dark,body.dark) .ae-app .pulse-signal-status[data-status="Em andamento"]{color:#56d8ff}
+:is(html[data-theme="dark"],body[data-theme="dark"],body.dark-mode,body.theme-dark,html.dark,body.dark) .ae-app .pulse-signal-status[data-status="Aguardando retorno"]{color:#ffc477}
+:is(html[data-theme="dark"],body[data-theme="dark"],body.dark-mode,body.theme-dark,html.dark,body.dark) .ae-app .pulse-signal-status[data-status="Concluída"]{color:#64e8aa}
+:is(html[data-theme="dark"],body[data-theme="dark"],body.dark-mode,body.theme-dark,html.dark,body.dark) .ae-app .pulse-signal-overdue{color:#ff839a}
+:is(html[data-theme="dark"],body[data-theme="dark"],body.dark-mode,body.theme-dark,html.dark,body.dark) .ae-app .pulse-signal-priority.high{color:#ff8ca7}
+:is(html[data-theme="dark"],body[data-theme="dark"],body.dark-mode,body.theme-dark,html.dark,body.dark) .ae-app .pulse-signal-priority.medium{color:#ffcf78}
+:is(html[data-theme="dark"],body[data-theme="dark"],body.dark-mode,body.theme-dark,html.dark,body.dark) .ae-app .pulse-signal-priority.low{color:#b5d0ef}
+@media(max-width:650px){.ae-app .pulse-card-signal-row{font-size:11px;gap:5px}.ae-app .pulse-signal-status svg{width:13px;height:13px}}

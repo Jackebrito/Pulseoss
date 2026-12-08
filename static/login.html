@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login | PulseOS</title>
+  <link rel="icon" href="/static/favicon.svg?v=0ae919d04c490ee2">
+  <link rel="stylesheet" href="/static/ae-suite.css?v=d97e37f9486fde51">
+  <link rel="stylesheet" href="/static/pulseos-login.css?v=353ae3f873afefca">
+<link rel="stylesheet" href="/static/pulseos-theme-gtf-v4215.css?v=70f8c92dd5e7db8e">
+<link rel="stylesheet" href="/static/pulseos-light-contrast-v4217.css?v=63b22f97930feab8">
+<link rel="stylesheet" href="/static/pulseos-light-full-v4218.css?v=4ca48010e2c42845">
+<link rel="stylesheet" href="/static/pulseos-light-audit-v4237.css?v=6bd2d31591820328">
+<script src="/static/pulseos-theme-gtf-v4215.js?v=21dd3eed343071bd"></script>
+<link rel="stylesheet" href="/static/pulseos-signature-v4244.css?v=c0a4ea7bd6be9aca">
+<link rel="stylesheet" href="/static/pulseos-ux-04a.css?v=3ac78a4ea0b0aa2e"><link rel="stylesheet" href="/static/pulseos-tipografia-04a2.css?v=3fec6354618f015a">
+</head>
+<body class="login-page pulseos-login">
+  <section class="login-brand" aria-label="PulseOS">
+    <div class="pulse-login-brandline">
+      <div class="pulse-login-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img">
+          <path d="M8 33h9l5-11 7 22 7-31 8 28 5-8h7"/>
+          <circle cx="8" cy="33" r="2.2"/><circle cx="56" cy="33" r="2.2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="pulse-login-wordmark">Pulse<span>OS</span></div>
+        <div class="pulse-login-kicker">Projetos • Portfólio • Agenda • Indicadores</div>
+      </div>
+    </div>
+    <div class="pulse-login-eyebrow">Project Operating System</div>
+    <h2>Transforme estratégia em execução.</h2>
+    <p>Centralize projetos, marcos, atividades, agenda e indicadores em uma experiência única de acompanhamento e decisão.</p>
+    <div class="pulse-login-product" aria-hidden="true">
+      <div class="pulse-login-product-head">
+        <strong>Visão integrada da execução</strong>
+        <span>Operação ativa</span>
+      </div>
+      <div class="pulse-login-metrics">
+        <div class="pulse-login-metric"><b>Portfólio</b><div class="pulse-login-bar"><i style="width:88%"></i></div></div>
+        <div class="pulse-login-metric"><b>Marcos</b><div class="pulse-login-bar"><i style="width:72%"></i></div></div>
+        <div class="pulse-login-metric"><b>Agenda</b><div class="pulse-login-bar"><i style="width:81%"></i></div></div>
+        <div class="pulse-login-metric"><b>Indicadores</b><div class="pulse-login-bar"><i style="width:64%"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <form class="login-card" method="post" action="/login">
+    <div class="login-icon" aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <path d="M8 33h9l5-11 7 22 7-31 8 28 5-8h7"/>
+      </svg>
+    </div>
+    <h1>Bem-vindo ao PulseOS</h1>
+    <p>Acesse seu ambiente para acompanhar projetos, portfólio, agenda e indicadores.</p>
+    <input type="hidden" name="next" value="/">
+    <!-- LOGIN_ERROR -->
+
+    <label for="usuario">E-mail ou usuário</label>
+    <input id="usuario" name="usuario" autocomplete="username" placeholder="seu.email@empresa.com" required>
+
+    <label for="senha">Senha</label>
+    <input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+
+    <div class="login-options">
+      <span>Para recuperar o acesso, consulte o administrador.</span>
+    </div>
+
+    <button class="btn primary" type="submit">Entrar no PulseOS →</button>
+
+    <div class="security-note">
+      <div class="secure-icon" aria-hidden="true">✓</div>
+      <div><strong>Acesso seguro e corporativo</strong>Seus dados são protegidos pelos controles de acesso do ambiente.</div>
+    </div>
+    <div class="pulse-login-version">PulseOS • Strategy to Execution</div>
+  </form>
+</body>
+</html>
