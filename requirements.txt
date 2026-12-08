@@ -1,0 +1,6 @@
+fastapi==0.128.2
+uvicorn[standard]==0.48.0
+psycopg2-binary==2.9.10
+pywin32; platform_system == "Windows"
+python-multipart==0.0.29
+tzdata

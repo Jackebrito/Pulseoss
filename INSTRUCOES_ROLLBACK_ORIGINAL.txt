@@ -1,0 +1,3 @@
+Rollback limpo gerado a partir do pacote original agenda-projetos.zip enviado no inicio da conversa.
+Nao inclui .env, .git, banco .db, planilhas, .venv ou caches.
+Suba todo o conteudo deste ZIP no GitHub para restaurar a base original.
